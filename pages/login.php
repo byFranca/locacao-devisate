@@ -34,7 +34,7 @@ require_once __DIR__ . "/../repositories/clienteRepository.php";
                 <p>Entre na sua conta para continuar.</p>
             </header>
 
-            <form action="../action/login_action.php" method="POST"  class="form-login">
+            <form action="../actions/login_action.php" method="POST"  class="form-login">
 
                 <div class="campo">
                     <label for="email">E-mail</label>

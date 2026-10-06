@@ -4,21 +4,23 @@ class Conexao
 {
     private static $instancia = null;
 
-    private $host = "";
-    private $port = "";
-    private $user = "";
-    private $dbname = "";
-    private $password = "";
-
     private $dbh;
 
-    private function __construct()
-    {
+    private function __construct(){
+        $env = parse_ini_file(__DIR__ . "/../.env");
+
+        $host     = $env["DB_HOST"];
+        $port     = $env["DB_PORT"];
+        $user     = $env["DB_USER"];
+        $dbname   = $env["DB_NAME"];
+        $password = $env["DB_PASS"];
+
+    
         try {
             $this->dbh = new PDO(
-                "mysql:host={$this->host};port={$this->port};dbname={$this->dbname};charset=utf8mb4",
-                $this->user,
-                $this->password
+                "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
+                $user,
+                $password
             );
             $this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
