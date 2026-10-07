@@ -4,14 +4,16 @@ require_once __DIR__ . "/../config/conexao.php";
 
 class ClienteRepository
 {
-    public function login($userEmail, $password)
+   public function buscarPorEmail($email)
     {
         $pdo = Conexao::getInstancia();
 
-        $sql = "SELECT * FROM usuarios WHERE email = ? and senha = ?;";
-        
+        $sql = "SELECT id_usuario, nome, senha, perfil
+                FROM usuarios
+                WHERE email = ? AND ativo = 1";
+
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([$userEmail, $password]);
+        $stmt->execute([$email]);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }

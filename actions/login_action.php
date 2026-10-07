@@ -1,7 +1,6 @@
 <?php
-
-require_once __DIR__ . "/../config/conexao.php";
-require_once __DIR__ . "/../repositories/clienteRepository.php";
+session_start();
+require_once __DIR__ . "/../repositories/ClienteRepository.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../pages/login.php");
@@ -17,13 +16,18 @@ if ($email === "" || $password === "") {
 }
 
 $rp = new ClienteRepository();
+$user = $rp->buscarPorEmail($email);
 
-$user = $rp->login($email, $password);
-
-if ($user === false) {
+if ($user == false || $password !== $user["senha"]) {
     header("Location: ../pages/login.php");
     exit;
 }
+
+$_SESSION["usuario"] = [
+    "id"     => $user["id_usuario"],
+    "nome"   => $user["nome"],
+    "perfil" => $user["perfil"],
+];
 
 header("Location: ../pages/home.php");
 exit;
