@@ -23,7 +23,6 @@ class Conexao
                 $password
             );
             $this->dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-            echo "deu bom";
         } catch (PDOException $e) {
             die("Erro de conexão " . $e->getMessage());
         }

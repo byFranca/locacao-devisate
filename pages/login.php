@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../config/conexao.php";
-require_once __DIR__ . "/../repositories/ClienteRepository.php";
+require_once __DIR__ . "/../config/app.php";
+require_once __DIR__ . "/../repositories/UsuarioRepository.php";
 
 
 ?>
@@ -14,7 +15,7 @@ require_once __DIR__ . "/../repositories/ClienteRepository.php";
 
     <title>Login | Devisate Construções</title>
 
-    <link rel="stylesheet" href="../assets/css/login.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?> /assets/css/login.css">
 </head>
 
 <body>

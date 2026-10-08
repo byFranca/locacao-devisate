@@ -1,3 +1,9 @@
+<?php
+require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../config/conexao.php";
+$user = $_SESSION["usuario"];
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,5 +13,6 @@
 </head>
 <body>
     <h1>ola ola ola, deu certo</h1>
+    <h1>seja bem vindo, <?= $user["nome"] ?></h1>
 </body>
 </html>

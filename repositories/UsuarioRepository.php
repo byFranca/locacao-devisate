@@ -2,9 +2,9 @@
 
 require_once __DIR__ . "/../config/conexao.php";
 
-class ClienteRepository
+class UsuarioRepository
 {
-   public function buscarPorEmail($email)
+    public function buscarPorEmail($email)
     {
         $pdo = Conexao::getInstancia();
 

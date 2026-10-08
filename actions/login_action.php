@@ -1,9 +1,10 @@
 <?php
 session_start();
-require_once __DIR__ . "/../repositories/ClienteRepository.php";
+require_once __DIR__ . "/../repositories/UsuarioRepository.php";
+require_once __DIR__ . "/../config/app.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: ../pages/login.php");
+    header("Location: ". BASE_URL . "/pages/login.php");
     exit;
 }
 
@@ -11,15 +12,15 @@ $email = trim($_POST["email"] ?? "");
 $password = $_POST["senha"] ?? "";
 
 if ($email === "" || $password === "") {
-    header("Location: ../pages/login.php");
+    header("Location:". BASE_URL . "/pages/login.php");
     exit;
 }
 
-$rp = new ClienteRepository();
+$rp = new UsuarioRepository();
 $user = $rp->buscarPorEmail($email);
 
 if ($user == false || $password !== $user["senha"]) {
-    header("Location: ../pages/login.php");
+    header("Location: ". BASE_URL . "/pages/login.php");
     exit;
 }
 
@@ -29,5 +30,5 @@ $_SESSION["usuario"] = [
     "perfil" => $user["perfil"],
 ];
 
-header("Location: ../pages/home.php");
+header("Location: ". BASE_URL . "/pages/home.php");
 exit;
