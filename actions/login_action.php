@@ -19,7 +19,7 @@ if ($email === "" || $password === "") {
 $rp = new UsuarioRepository();
 $user = $rp->buscarPorEmail($email);
 
-if ($user == false || $password !== $user["senha"]) {
+if ($user == false || password_verify($password, $user["senha"])) {
     header("Location: ". BASE_URL . "/pages/login.php");
     exit;
 }
