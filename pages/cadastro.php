@@ -1,43 +1,23 @@
 <?php
 require_once __DIR__ . "/../config/app.php";
+require_once __DIR__ . "/../includes/csrf.php";
 
 $mensagens = [
-    "vazio" => "Preencha todos os campos!",
-    "senha" => "A senha deve ter mais de 8 caracteres!",
-    "confirma" => "As senhas nao sao iguais!",
-    "documento" => "insira um cpf/cnpj valido!",
-    "duplicado" => "Ja existe uma conta com este e-mail ou CPF/CNPJ.",
-    "falha" => "não foi possivel criar a sua conta agora, perdaum!"
+    "vazio"     => "Preencha todos os campos",
+    "senha"     => "A senha deve ter mais de 8 caracteres",
+    "confirma"  => "As senhas não são iguais",
+    "documento" => "Insira um CPF/CNPJ válido",
+    "email"     => "Insira um e-mail válido",
+    "estado"    => "Selecione um estado válido",
+    "csrf"      => "Sessão expirada. Tente novamente",
+    "duplicado" => "Já existe uma conta com este e-mail ou CPF/CNPJ",
+    "falha"     => "Não foi possível criar a sua conta agora, perdaum"
 ];
 
 $estados = [
-    "AC",
-    "AL",
-    "AP",
-    "AM",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MT",
-    "MS",
-    "MG",
-    "PA",
-    "PB",
-    "PR",
-    "PE",
-    "PI",
-    "RJ",
-    "RN",
-    "RS",
-    "RO",
-    "RR",
-    "SC",
-    "SP",
-    "SE",
-    "TO"
+    "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA",
+    "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN",
+    "RS", "RO", "RR", "SC", "SP", "SE", "TO"
 ];
 ?>
 
@@ -66,22 +46,25 @@ $estados = [
         </header>
 
         <?php if (isset($_GET["erro"])): ?>
-                <p class="erro"><?= htmlspecialchars($mensagens[$_GET["erro"]]) ?></p>
-            <?php endif; ?>
+            <?php $chave = (string) $_GET["erro"]; ?>
+            <p class="erro"><?= htmlspecialchars($mensagens[$chave] ?? "Ocorreu um erro inesperado.") ?></p>
+        <?php endif; ?>
 
         <form action="<?= BASE_URL ?>/actions/cadastro_action.php" method="POST">
+
+            <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
 
             <h2>Acesso</h2>
 
             <div class="linha">
                 <div class="campo">
                     <label for="primeiro_nome">Primeiro nome</label>
-                    <input type="text" id="nome" name="primeiro_nome" maxlength="120" required>
+                    <input type="text" id="primeiro_nome" name="primeiro_nome" maxlength="120" required>
                 </div>
 
                 <div class="campo">
                     <label for="ultimo_nome">Último nome</label>
-                    <input type="text" id="nome" name="ultimo_nome" maxlength="120" required>
+                    <input type="text" id="ultimo_nome" name="ultimo_nome" maxlength="120" required>
                 </div>
             </div>
 
@@ -119,12 +102,12 @@ $estados = [
 
             <div class="linha">
                 <div class="campo endereco_rua">
-                    <label for="endereco">Endereço</label>
-                    <input type="text" id="endereco" name="endereco_rua" maxlength="200" placeholder="Rua, avenida..." required>
+                    <label for="endereco_rua">Endereço</label>
+                    <input type="text" id="endereco_rua" name="endereco_rua" maxlength="190" placeholder="Rua, avenida..." required>
                 </div>
-                <div class="campo edereco_numero">
-                    <label for="endereco">Numero</label>
-                    <input type="text" id="endereco" name="endereco_numero" maxlength="200" placeholder="n°267" required>
+                <div class="campo endereco_numero">
+                    <label for="endereco_numero">Número</label>
+                    <input type="text" id="endereco_numero" name="endereco_numero" maxlength="8" placeholder="n°267" required>
                 </div>
             </div>
 
