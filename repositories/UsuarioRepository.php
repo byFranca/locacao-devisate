@@ -15,18 +15,19 @@ class UsuarioRepository
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$email]);
 
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+        return $stmt->fetch();
     }
 
-    public function criar($nome, $email, $senha, $perfil = "CLIENTE"){
+    public function criar($nome, $email, $senhaHash, $perfil = "CLIENTE")
+    {
         $pdo = Conexao::getInstancia();
+
         $sql = "INSERT INTO usuarios (nome, email, senha, perfil)
-            VALUES (?, ?, ?, ?);";
-        
+                VALUES (?, ?, ?, ?)";
+
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([$nome, $email, $senha, $perfil]);
+        $stmt->execute([$nome, $email, $senhaHash, $perfil]);
 
-        return $pdo->lastInsertId();
+        return (int) $pdo->lastInsertId();
     }
-
 }
