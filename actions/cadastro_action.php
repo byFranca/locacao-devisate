@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . "/../config/app.php";
+require_once __DIR__ . "/../repositories/UsuarioRepository.php";
+require_once __DIR__ . "/../repositories/ClienteRepository.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location:" . BASE_URL . "/pages/cadastro.php");
@@ -35,28 +37,58 @@ if (
     exit;
 }
 
-if(strlen($senha) < 8){
+if (strlen($senha) < 8) {
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=senha");
     exit;
 }
 
-if($senha !== $confirmarSenha){
+if ($senha !== $confirmarSenha) {
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=confirma");
     exit;
 }
 
-if(strlen($cpf_cnpj) !==11 && strlen($cpf_cnpj) !== 14){
+if (strlen($cpf_cnpj) !== 11 && strlen($cpf_cnpj) !== 14) {
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=documento");
     exit;
 }
 
-$estados = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG",
-        "PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+$estados = [
+    "AC",
+    "AL",
+    "AP",
+    "AM",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MT",
+    "MS",
+    "MG",
+    "PA",
+    "PB",
+    "PR",
+    "PE",
+    "PI",
+    "RJ",
+    "RN",
+    "RS",
+    "RO",
+    "RR",
+    "SC",
+    "SP",
+    "SE",
+    "TO"
+];
 
-if($estado !== "" && !in_array($estado, $estados)){
-    header("Location: ". BASE_URL . "/pages/cadastro.php?erro=vazio");
+if ($estado !== "" && !in_array($estado, $estados)) {
+    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=vazio");
 }
 
-echo $nome;
-echo $endereco;
-echo strlen($cpf_cnpj);
+$userRepo = new UsuarioRepository();
+$clinteRepo = new ClienteRepository();
+$idUsuario = $userRepo->criar($nome, $email, $senha);
+$clinteRepo->criar($idUsuario, $cpf_cnpj, $telefone, $endereco, $cidade, $estado);
+
+echo "criado";
