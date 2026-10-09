@@ -21,5 +21,6 @@ class ClienteRepository
             $estado,
         ]);
 
+        return (int) $pdo->lastInsertId();
     }
 }
