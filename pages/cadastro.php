@@ -5,7 +5,9 @@ $mensagens = [
     "vazio" => "Preencha todos os campos!",
     "senha" => "A senha deve ter mais de 8 caracteres!",
     "confirma" => "As senhas nao sao iguais!",
-    "documento" => "insira um cpf/cnpj valido!"
+    "documento" => "insira um cpf/cnpj valido!",
+    "duplicado" => "Ja existe uma conta com este e-mail ou CPF/CNPJ.",
+    "falha" => "não foi possivel criar a sua conta agora, perdaum!"
 ];
 
 $estados = [

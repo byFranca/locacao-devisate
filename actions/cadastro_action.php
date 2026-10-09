@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . "/../config/app.php";
+require_once __DIR__ . "/../config/conexao.php";
 require_once __DIR__ . "/../repositories/UsuarioRepository.php";
 require_once __DIR__ . "/../repositories/ClienteRepository.php";
 
@@ -86,9 +87,24 @@ if ($estado !== "" && !in_array($estado, $estados)) {
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=vazio");
 }
 
+$pdo = Conexao::getInstancia();
 $userRepo = new UsuarioRepository();
 $clinteRepo = new ClienteRepository();
-$idUsuario = $userRepo->criar($nome, $email, $senha);
-$clinteRepo->criar($idUsuario, $cpf_cnpj, $telefone, $endereco, $cidade, $estado);
 
-echo "criado";
+try {
+    $pdo->beginTransaction();
+
+    $idUsuario = $userRepo->criar($nome, $email, $senha);
+    $clinteRepo->criar($idUsuario, $cpf_cnpj, $telefone, $endereco, $cidade, $estado);
+    $pdo->commit();
+    header("Location: " . BASE_URL . "/pages/login.php?cadastro=ok");
+    exit;
+} catch (PDOException $e) {
+    $pdo->rollback();
+    
+    if($e->errorInfo[1] = 1062){
+        header("Location: " . BASE_URL . "/pages/cadastro.php?erro=duplicado");
+        exit;
+    }
+    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=falha");
+}

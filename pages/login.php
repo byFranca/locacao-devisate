@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/../config/app.php";
+$cadastroDeuBom = isset($_GET["cadastro"]) && $_GET["cadastro"] == "ok";
 $erro = isset($_GET["erro"]);
-$cadastrado = ($_GET["cadastro"] ?? "") === "ok";
 ?>
 
 <!DOCTYPE html>
@@ -28,7 +28,7 @@ $cadastrado = ($_GET["cadastro"] ?? "") === "ok";
             <p>Entre na sua conta para continuar.</p>
         </header>
 
-        <?php if ($cadastrado): ?>
+        <?php if ($cadastroDeuBom): ?>
             <p class="sucesso">Conta criada! Entre com seu e-mail e senha.</p>
         <?php endif; ?>
 
