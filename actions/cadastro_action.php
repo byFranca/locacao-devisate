@@ -2,43 +2,107 @@
 
 require_once __DIR__ . "/../config/app.php";
 require_once __DIR__ . "/../config/conexao.php";
+require_once __DIR__ . "/../includes/csrf.php";
 require_once __DIR__ . "/../repositories/UsuarioRepository.php";
 require_once __DIR__ . "/../repositories/ClienteRepository.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location:" . BASE_URL . "/pages/cadastro.php");
+    header("Location: " . BASE_URL . "/pages/cadastro.php");
     exit;
 }
 
 function pegar($chave): string
 {
-    $valor =  $_POST[$chave] ?? "";
+    $valor = $_POST[$chave] ?? "";
     return is_string($valor) ? $valor : "";
 }
 
+function cpfValido(string $cpf): bool
+{
+    if (!preg_match('/^\d{11}$/', $cpf)) return false;
+    if (preg_match('/^(\d)\1{10}$/', $cpf)) return false;
 
-$nome = trim(pegar("primeiro_nome")) . " " . trim(pegar("ultimo_nome"));
-$email = mb_strtolower(trim(pegar("email")));
-$senha =  pegar("senha");
+    for ($t = 9; $t < 11; $t++) {
+        $soma = 0;
+        for ($i = 0; $i < $t; $i++) {
+            $soma += (int) $cpf[$i] * (($t + 1) - $i);
+        }
+        $digito = ((10 * $soma) % 11) % 10;
+        if ((int) $cpf[$t] !== $digito) return false;
+    }
+    return true;
+}
+
+function cnpjValido(string $cnpj): bool
+{
+    if (!preg_match('/^\d{14}$/', $cnpj)) return false;
+    if (preg_match('/^(\d)\1{13}$/', $cnpj)) return false;
+
+    $pesos1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+    $pesos2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+
+    $soma = 0;
+    foreach ($pesos1 as $i => $p) {
+        $soma += (int) $cnpj[$i] * $p;
+    }
+    $d1 = $soma % 11;
+    $d1 = $d1 < 2 ? 0 : 11 - $d1;
+    if ((int) $cnpj[12] !== $d1) return false;
+
+    $soma = 0;
+    foreach ($pesos2 as $i => $p) {
+        $soma += (int) $cnpj[$i] * $p;
+    }
+    $d2 = $soma % 11;
+    $d2 = $d2 < 2 ? 0 : 11 - $d2;
+
+    return (int) $cnpj[13] === $d2;
+}
+
+if (!csrfValidar()) {
+    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=csrf");
+    exit;
+}
+
+$primeiroNome = trim(pegar("primeiro_nome"));
+$ultimoNome   = trim(pegar("ultimo_nome"));
+$nome         = $primeiroNome . " " . $ultimoNome;
+$email        = mb_strtolower(trim(pegar("email")));
+$senha        = pegar("senha");
 $confirmarSenha = pegar("confirmar_senha");
-$cpf_cnpj =  preg_replace("/\D/", "", pegar("cpf_cnpj"));
-$telefone =  pegar("telefone");
-$endereco =  pegar("endereco_rua") . ", " .  pegar("endereco_numero");
-$cidade =  pegar("cidade");
-$estado =  mb_strtoupper(pegar("estado"));
+$cpfCnpj      = preg_replace("/\D/", "", pegar("cpf_cnpj"));
+$telefone     = trim(pegar("telefone"));
+$endereco     = trim(pegar("endereco_rua")) . ", " . trim(pegar("endereco_numero"));
+$cidade       = trim(pegar("cidade"));
+$estado       = mb_strtoupper(pegar("estado"));
 
+$estados = [
+    "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA",
+    "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN",
+    "RS", "RO", "RR", "SC", "SP", "SE", "TO"
+];
 
 if (
-    $nome === "" || $email === "" ||
-    $cpf_cnpj === "" || $senha === "" ||
-    $telefone === "" || $endereco === "" ||
-    $cidade === "" || $estado === ""
+    $primeiroNome === "" || $ultimoNome === "" || $email === "" ||
+    $cpfCnpj === "" || $senha === "" || $confirmarSenha === "" ||
+    $telefone === "" || trim(pegar("endereco_rua")) === "" ||
+    trim(pegar("endereco_numero")) === "" || $cidade === "" || $estado === ""
 ) {
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=vazio");
     exit;
 }
 
-if (strlen($senha) < 8) {
+if (mb_strlen($nome) > 120 || mb_strlen($endereco) > 200 || mb_strlen($email) > 120) {
+    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=vazio");
+    exit;
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=email");
+    exit;
+}
+
+if (mb_strlen($senha) < 8) {
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=senha");
     exit;
 }
@@ -48,63 +112,46 @@ if ($senha !== $confirmarSenha) {
     exit;
 }
 
-if (strlen($cpf_cnpj) !== 11 && strlen($cpf_cnpj) !== 14) {
+if (
+    (strlen($cpfCnpj) !== 11 && strlen($cpfCnpj) !== 14) ||
+    (strlen($cpfCnpj) === 11 && !cpfValido($cpfCnpj)) ||
+    (strlen($cpfCnpj) === 14 && !cnpjValido($cpfCnpj))
+) {
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=documento");
     exit;
 }
 
-$estados = [
-    "AC",
-    "AL",
-    "AP",
-    "AM",
-    "BA",
-    "CE",
-    "DF",
-    "ES",
-    "GO",
-    "MA",
-    "MT",
-    "MS",
-    "MG",
-    "PA",
-    "PB",
-    "PR",
-    "PE",
-    "PI",
-    "RJ",
-    "RN",
-    "RS",
-    "RO",
-    "RR",
-    "SC",
-    "SP",
-    "SE",
-    "TO"
-];
-
-if ($estado !== "" && !in_array($estado, $estados)) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=vazio");
+if (!in_array($estado, $estados, true)) {
+    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=estado");
+    exit;
 }
 
 $pdo = Conexao::getInstancia();
-$userRepo = new UsuarioRepository();
-$clinteRepo = new ClienteRepository();
+$usuarioRepo = new UsuarioRepository();
+$clienteRepo = new ClienteRepository();
+
+$senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
 try {
     $pdo->beginTransaction();
 
-    $idUsuario = $userRepo->criar($nome, $email, $senha);
-    $clinteRepo->criar($idUsuario, $cpf_cnpj, $telefone, $endereco, $cidade, $estado);
+    $idUsuario = $usuarioRepo->criar($nome, $email, $senhaHash);
+    $clienteRepo->criar($idUsuario, $cpfCnpj, $telefone, $endereco, $cidade, $estado);
+
     $pdo->commit();
     header("Location: " . BASE_URL . "/pages/login.php?cadastro=ok");
     exit;
 } catch (PDOException $e) {
-    $pdo->rollback();
-    
-    if($e->errorInfo[1] = 1062){
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+    error_log("Erro no cadastro: " . $e->getMessage());
+
+    if ((int) $e->errorInfo[1] === 1062) {
         header("Location: " . BASE_URL . "/pages/cadastro.php?erro=duplicado");
         exit;
     }
+
     header("Location: " . BASE_URL . "/pages/cadastro.php?erro=falha");
+    exit;
 }
