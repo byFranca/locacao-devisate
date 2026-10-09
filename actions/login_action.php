@@ -1,35 +1,64 @@
 <?php
-session_start();
 require_once __DIR__ . "/../config/app.php";
+require_once __DIR__ . "/../includes/csrf.php";
 require_once __DIR__ . "/../repositories/UsuarioRepository.php";
+
+define("MAX_TENTATIVAS", 5);
+define("BLOQUEIO_MINUTOS", 5);
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: " . BASE_URL . "/pages/login.php");
     exit;
 }
 
-$email = trim($_POST["email"] ?? "");
-$password = $_POST["senha"] ?? "";
+if (!isset($_SESSION["login_tentativas"])) {
+    $_SESSION["login_tentativas"] = 0;
+}
+if (!isset($_SESSION["login_bloqueio_ate"])) {
+    $_SESSION["login_bloqueio_ate"] = 0;
+}
 
-if ($email === "" || $password === "") {
-    header("Location: " . BASE_URL . "/pages/login.php?erro=1");
+if ($_SESSION["login_bloqueio_ate"] > time()) {
+    header("Location: " . BASE_URL . "/pages/login.php?erro=bloqueado");
     exit;
 }
 
-$rp = new UsuarioRepository();
-$user = $rp->buscarPorEmail($email);
-
-//!password_verify($password, $user["senha"]
-
-if ($user === false || $password !== $user["senha"]) {
-    header("Location: " . BASE_URL . "/pages/login.php?erro=1");
+if (!csrfValidar()) {
+    header("Location: " . BASE_URL . "/pages/login.php?erro=csrf");
     exit;
 }
 
+$email = mb_strtolower(trim((string) ($_POST["email"] ?? "")));
+$senha = (string) ($_POST["senha"] ?? "");
+
+if ($email === "" || $senha === "") {
+    header("Location: " . BASE_URL . "/pages/login.php?erro=vazio&email=" . urlencode($email));
+    exit;
+}
+
+$repo = new UsuarioRepository();
+$user = $repo->buscarPorEmail($email);
+
+if ($user === false || !password_verify($senha, $user["senha"])) {
+    $_SESSION["login_tentativas"]++;
+
+    if ($_SESSION["login_tentativas"] >= MAX_TENTATIVAS) {
+        $_SESSION["login_tentativas"] = 0;
+        $_SESSION["login_bloqueio_ate"] = time() + (BLOQUEIO_MINUTOS * 60);
+        header("Location: " . BASE_URL . "/pages/login.php?erro=bloqueado");
+        exit;
+    }
+
+    header("Location: " . BASE_URL . "/pages/login.php?erro=1&email=" . urlencode($email));
+    exit;
+}
+
+$_SESSION["login_tentativas"] = 0;
+$_SESSION["login_bloqueio_ate"] = 0;
 session_regenerate_id(true);
 
 $_SESSION["usuario"] = [
-    "id"     => $user["id_usuario"],
+    "id"     => (int) $user["id_usuario"],
     "nome"   => $user["nome"],
     "perfil" => $user["perfil"],
 ];
