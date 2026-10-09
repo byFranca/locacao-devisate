@@ -68,7 +68,8 @@ body {
 }
 
 .erro {
-    background-color: #fdecec;
+    background-color: #fcc3c3;
+    text-align: center;
     border-color: #d93025;
     color: #8a1c14;
 }

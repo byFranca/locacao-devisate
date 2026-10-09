@@ -1,7 +1,12 @@
 <?php
 require_once __DIR__ . "/../config/app.php";
 
-
+$mensagens = [
+    "vazio" => "Preencha todos os campos!",
+    "senha" => "A senha deve ter mais de 8 caracteres!",
+    "confirma" => "As senhas nao sao iguais!",
+    "documento" => "insira um cpf/cnpj valido!"
+];
 
 $estados = [
     "AC",
@@ -58,19 +63,23 @@ $estados = [
             <p>Preencha seus dados para alugar equipamentos.</p>
         </header>
 
+        <?php if (isset($_GET["erro"])): ?>
+                <p class="erro"><?= htmlspecialchars($mensagens[$_GET["erro"]]) ?></p>
+            <?php endif; ?>
+
         <form action="<?= BASE_URL ?>/actions/cadastro_action.php" method="POST">
 
             <h2>Acesso</h2>
 
             <div class="linha">
                 <div class="campo">
-                    <label for="nome">Primeiro nome</label>
-                    <input type="text" id="nome" name="nome" maxlength="120" required>
+                    <label for="primeiro_nome">Primeiro nome</label>
+                    <input type="text" id="nome" name="primeiro_nome" maxlength="120" required>
                 </div>
 
                 <div class="campo">
-                    <label for="nome">Último nome</label>
-                    <input type="text" id="nome" name="nome" maxlength="120" required>
+                    <label for="ultimo_nome">Último nome</label>
+                    <input type="text" id="nome" name="ultimo_nome" maxlength="120" required>
                 </div>
             </div>
 
@@ -109,11 +118,11 @@ $estados = [
             <div class="linha">
                 <div class="campo endereco_rua">
                     <label for="endereco">Endereço</label>
-                    <input type="text" id="endereco" name="endereco" maxlength="200" placeholder="Rua, avenida..." required>
+                    <input type="text" id="endereco" name="endereco_rua" maxlength="200" placeholder="Rua, avenida..." required>
                 </div>
                 <div class="campo edereco_numero">
                     <label for="endereco">Numero</label>
-                    <input type="text" id="endereco" name="endereco" maxlength="200" placeholder="n°267" required>
+                    <input type="text" id="endereco" name="endereco_numero" maxlength="200" placeholder="n°267" required>
                 </div>
             </div>
 
