@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . "/../config/app.php";
 
+
+
 $estados = [
     "AC",
     "AL",
@@ -100,30 +102,30 @@ $estados = [
 
                 <div class="campo">
                     <label for="telefone">Telefone</label>
-                    <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(00) 00000-0000">
+                    <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(00) 00000-0000" required>
                 </div>
             </div>
 
             <div class="linha">
                 <div class="campo endereco_rua">
                     <label for="endereco">Endereço</label>
-                    <input type="text" id="endereco" name="endereco" maxlength="200" placeholder="Rua, avenida...">
+                    <input type="text" id="endereco" name="endereco" maxlength="200" placeholder="Rua, avenida..." required>
                 </div>
                 <div class="campo edereco_numero">
                     <label for="endereco">Numero</label>
-                    <input type="text" id="endereco" name="endereco" maxlength="200" placeholder="n°267">
+                    <input type="text" id="endereco" name="endereco" maxlength="200" placeholder="n°267" required>
                 </div>
             </div>
 
             <div class="linha">
                 <div class="campo">
                     <label for="cidade">Cidade</label>
-                    <input type="text" id="cidade" name="cidade" maxlength="80">
+                    <input type="text" id="cidade" name="cidade" maxlength="80" required>
                 </div>
 
                 <div class="campo">
                     <label for="estado">Estado</label>
-                    <select id="estado" name="estado">
+                    <select id="estado" name="estado" required>
                         <option value="">Selecione</option>
                         <?php foreach ($estados as $uf): ?>
                             <option value="<?= $uf ?>"><?= $uf ?></option>
