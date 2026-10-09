@@ -1,18 +1,17 @@
 <?php
 require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../config/conexao.php";
 $user = $_SESSION["usuario"];
-
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Painel | Devisate Construções</title>
 </head>
 <body>
-    <h1>ola ola ola, deu certo</h1>
-    <h1>seja bem vindo, <?= $user["nome"] ?></h1>
+    <h1>Seja bem-vindo, <?= htmlspecialchars($user["nome"]) ?>!</h1>
+    <p>Perfil: <?= htmlspecialchars($user["perfil"]) ?></p>
+    <p><a href="<?= BASE_URL ?>/pages/logout.php">Sair</a></p>
 </body>
 </html>
