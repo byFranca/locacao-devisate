@@ -1,9 +1,11 @@
-CREATE DATABASE IF NOT EXISTS devisateconstrucao;
+CREATE DATABASE IF NOT EXISTS devisateconstrucao
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
 
 USE devisateconstrucao;
 
-CREATE TABLE categorias (
-    id_categoria INT          AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS categorias (
+    id_categoria INT          NOT NULL AUTO_INCREMENT,
     nome         VARCHAR(100) NOT NULL,
     descricao    VARCHAR(255),
 
@@ -11,36 +13,34 @@ CREATE TABLE categorias (
     CONSTRAINT uq_categorias_nome UNIQUE (nome)
 );
 
-CREATE TABLE marcas (
-    id_marca INT          AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS marcas (
+    id_marca INT          NOT NULL AUTO_INCREMENT,
     nome     VARCHAR(100) NOT NULL,
 
     CONSTRAINT pk_marcas PRIMARY KEY (id_marca),
     CONSTRAINT uq_marcas_nome UNIQUE (nome)
 );
 
--- ---------------------------------------------------------------------
--- Pessoas
--- usuarios = quem faz LOGIN (admin, gerente ou cliente)
--- clientes = dados cadastrais de quem tem perfil CLIENTE
--- ---------------------------------------------------------------------
-CREATE TABLE usuarios (
-    id_usuario   INT          AUTO_INCREMENT,
-    nome         VARCHAR(120) NOT NULL,
-    email        VARCHAR(120) NOT NULL,
-    senha        VARCHAR(255) NOT NULL,  -- guardar o resultado de password_hash()
-    perfil       ENUM('ADMIN', 'GERENTE', 'CLIENTE') NOT NULL DEFAULT 'CLIENTE',
-    ativo        BOOLEAN      NOT NULL DEFAULT TRUE,
-    data_criacao DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE IF NOT EXISTS usuarios (
+    id_usuario         INT          NOT NULL AUTO_INCREMENT,
+    nome               VARCHAR(120) NOT NULL,
+    email              VARCHAR(120) NOT NULL,
+    senha              VARCHAR(255) NOT NULL,
+    perfil             ENUM('ADMIN', 'GERENTE', 'CLIENTE') NOT NULL DEFAULT 'CLIENTE',
+    ativo              BOOLEAN      NOT NULL DEFAULT TRUE,
+    data_criacao       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    data_atualizacao   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
     CONSTRAINT pk_usuarios PRIMARY KEY (id_usuario),
-    CONSTRAINT uq_usuarios_email UNIQUE (email)
+    CONSTRAINT uq_usuarios_email UNIQUE (email),
+    CONSTRAINT ck_usuarios_email CHECK (email LIKE '%_@_%._%'),
+    CONSTRAINT ck_usuarios_nome CHECK (CHAR_LENGTH(TRIM(nome)) > 0)
 );
 
-CREATE TABLE clientes (
-    id_cliente    INT          AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS clientes (
+    id_cliente    INT          NOT NULL AUTO_INCREMENT,
     id_usuario    INT          NOT NULL,
-    cpf_cnpj      VARCHAR(14)  NOT NULL,  -- somente dígitos; a máscara é aplicada na tela
+    cpf_cnpj      VARCHAR(14)  NOT NULL,
     telefone      VARCHAR(20),
     endereco      VARCHAR(200),
     cidade        VARCHAR(80),
@@ -51,25 +51,24 @@ CREATE TABLE clientes (
     CONSTRAINT uq_clientes_usuario UNIQUE (id_usuario),
     CONSTRAINT uq_clientes_cpf_cnpj UNIQUE (cpf_cnpj),
     CONSTRAINT fk_clientes_usuarios
-        FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario)
+        FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario),
+    CONSTRAINT ck_clientes_cpf_cnpj CHECK (cpf_cnpj REGEXP '^([0-9]{11}|[0-9]{14})$'),
+    CONSTRAINT ck_clientes_estado CHECK (estado IS NULL OR estado REGEXP '^[A-Z]{2}$')
 );
 
--- ---------------------------------------------------------------------
--- Catálogo (cada linha é um modelo de equipamento, com estoque por quantidade)
--- ---------------------------------------------------------------------
-CREATE TABLE equipamentos (
-    id_equipamento    INT           AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS equipamentos (
+    id_equipamento    INT           NOT NULL AUTO_INCREMENT,
     nome              VARCHAR(150)  NOT NULL,
     descricao         TEXT,
     modelo            VARCHAR(100),
-    capacidade_litros INT,                         -- só para alguns equipamentos
-    motor             VARCHAR(100),                -- só para alguns equipamentos
+    capacidade_litros INT,
+    motor             VARCHAR(100),
     preco_dia         DECIMAL(10,2) NOT NULL,
-    preco_promocional DECIMAL(10,2),               -- opcional
+    preco_promocional DECIMAL(10,2),
     promocao_inicio   DATE,
     promocao_fim      DATE,
     quantidade_total  INT           NOT NULL DEFAULT 0,
-    ativo             BOOLEAN       NOT NULL DEFAULT TRUE,  -- em vez de apagar, desative
+    ativo             BOOLEAN       NOT NULL DEFAULT TRUE,
     id_categoria      INT           NOT NULL,
     id_marca          INT           NOT NULL,
 
@@ -79,15 +78,20 @@ CREATE TABLE equipamentos (
     CONSTRAINT fk_equipamentos_marcas
         FOREIGN KEY (id_marca) REFERENCES marcas (id_marca),
     CONSTRAINT ck_equipamentos_preco CHECK (preco_dia >= 0),
-    CONSTRAINT ck_equipamentos_promo CHECK (preco_promocional >= 0 AND preco_promocional < preco_dia),
-    CONSTRAINT ck_equipamentos_promo_datas CHECK (promocao_fim >= promocao_inicio),
-    CONSTRAINT ck_equipamentos_qtd CHECK (quantidade_total >= 0),
-    INDEX idx_equipamentos_ativo_nome (ativo, nome)
+    CONSTRAINT ck_equipamentos_capacidade CHECK (capacidade_litros IS NULL OR capacidade_litros > 0),
+    CONSTRAINT ck_equipamentos_promo CHECK (
+        (preco_promocional IS NULL AND promocao_inicio IS NULL AND promocao_fim IS NULL)
+        OR
+        (preco_promocional IS NOT NULL AND promocao_inicio IS NOT NULL AND promocao_fim IS NOT NULL
+         AND preco_promocional >= 0
+         AND preco_promocional < preco_dia
+         AND promocao_fim >= promocao_inicio)
+    ),
+    CONSTRAINT ck_equipamentos_qtd CHECK (quantidade_total >= 0)
 );
 
--- Imagens ficam como arquivo (assets/imgs/...) e o banco guarda só o caminho
-CREATE TABLE imagem_equipamentos (
-    id_imagem      INT          AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS imagem_equipamentos (
+    id_imagem      INT          NOT NULL AUTO_INCREMENT,
     id_equipamento INT          NOT NULL,
     caminho        VARCHAR(255) NOT NULL,
     ordem          INT          NOT NULL DEFAULT 1,
@@ -96,45 +100,37 @@ CREATE TABLE imagem_equipamentos (
     CONSTRAINT uq_imagem_equipamentos_ordem UNIQUE (id_equipamento, ordem),
     CONSTRAINT fk_imagem_equipamentos_equipamentos
         FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento)
-        ON DELETE CASCADE
 );
 
--- ---------------------------------------------------------------------
--- Locações (substitui agendamentos + emprestimos)
--- Fluxo: PENDENTE -> ATIVA -> DEVOLVIDA   (ou CANCELADA)
--- "Atrasada" NÃO é um status: é derivada (ver vw_locacoes_atrasadas)
--- ---------------------------------------------------------------------
-CREATE TABLE locacoes (
-    id_locacao              INT           AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS locacoes (
+    id_locacao              INT           NOT NULL AUTO_INCREMENT,
     id_cliente              INT           NOT NULL,
     id_equipamento          INT           NOT NULL,
     quantidade              INT           NOT NULL,
     data_inicio             DATE          NOT NULL,
     data_prevista_devolucao DATE          NOT NULL,
     data_devolucao          DATE,
-    preco_dia_contratado    DECIMAL(10,2) NOT NULL,  -- preço na data da locação (histórico)
+    preco_dia_contratado    DECIMAL(10,2) NOT NULL,
     valor_total             DECIMAL(12,2) NOT NULL,
-    status ENUM('PENDENTE', 'ATIVA', 'DEVOLVIDA', 'CANCELADA') NOT NULL DEFAULT 'PENDENTE',
+    status                  ENUM('PENDENTE', 'ATIVA', 'DEVOLVIDA', 'CANCELADA') NOT NULL DEFAULT 'PENDENTE',
     observacao_devolucao    VARCHAR(255),
     data_criacao            DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    data_atualizacao        DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
     CONSTRAINT pk_locacoes PRIMARY KEY (id_locacao),
     CONSTRAINT fk_locacoes_clientes
-        FOREIGN KEY (id_cliente)     REFERENCES clientes (id_cliente),
+        FOREIGN KEY (id_cliente) REFERENCES clientes (id_cliente),
     CONSTRAINT fk_locacoes_equipamentos
         FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento),
     CONSTRAINT ck_locacoes_qtd CHECK (quantidade > 0),
     CONSTRAINT ck_locacoes_prazo CHECK (data_prevista_devolucao >= data_inicio),
-    CONSTRAINT ck_locacoes_devolucao CHECK (data_devolucao >= data_inicio),
-    CONSTRAINT ck_locacoes_valores CHECK (preco_dia_contratado >= 0 AND valor_total >= 0),
-    INDEX idx_locacoes_status_prazo (status, data_prevista_devolucao)
+    CONSTRAINT ck_locacoes_devolucao CHECK (data_devolucao IS NULL OR data_devolucao >= data_inicio),
+    CONSTRAINT ck_locacoes_status_devolucao CHECK ((status = 'DEVOLVIDA') = (data_devolucao IS NOT NULL)),
+    CONSTRAINT ck_locacoes_valores CHECK (preco_dia_contratado >= 0 AND valor_total >= 0)
 );
 
--- ---------------------------------------------------------------------
--- Manutenções (só as EM_ANDAMENTO tiram unidades do estoque)
--- ---------------------------------------------------------------------
-CREATE TABLE manutencoes (
-    id_manutencao  INT           AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS manutencoes (
+    id_manutencao  INT           NOT NULL AUTO_INCREMENT,
     id_equipamento INT           NOT NULL,
     quantidade     INT           NOT NULL DEFAULT 1,
     tipo           ENUM('CORRETIVA', 'PREVENTIVA') NOT NULL,
@@ -142,12 +138,56 @@ CREATE TABLE manutencoes (
     data_agendada  DATE          NOT NULL,
     data_conclusao DATE,
     custo          DECIMAL(10,2) NOT NULL DEFAULT 0,
-    status ENUM('AGENDADA', 'EM_ANDAMENTO', 'CONCLUIDA', 'CANCELADA') NOT NULL DEFAULT 'AGENDADA',
+    status         ENUM('AGENDADA', 'EM_ANDAMENTO', 'CONCLUIDA', 'CANCELADA') NOT NULL DEFAULT 'AGENDADA',
 
     CONSTRAINT pk_manutencoes PRIMARY KEY (id_manutencao),
     CONSTRAINT fk_manutencoes_equipamentos
         FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento),
     CONSTRAINT ck_manutencoes_qtd CHECK (quantidade > 0),
     CONSTRAINT ck_manutencoes_custo CHECK (custo >= 0),
-    CONSTRAINT ck_manutencoes_datas CHECK (data_conclusao >= data_agendada)
+    CONSTRAINT ck_manutencoes_datas CHECK (data_conclusao IS NULL OR data_conclusao >= data_agendada),
+    CONSTRAINT ck_manutencoes_status_conclusao CHECK ((status = 'CONCLUIDA') = (data_conclusao IS NOT NULL))
 );
+
+CREATE OR REPLACE VIEW vw_locacoes_atrasadas AS
+SELECT
+    l.id_locacao,
+    c.id_cliente,
+    u.nome                                              AS cliente,
+    e.id_equipamento,
+    e.nome                                              AS equipamento,
+    l.quantidade,
+    l.data_inicio,
+    l.data_prevista_devolucao,
+    DATEDIFF(CURRENT_DATE, l.data_prevista_devolucao)   AS dias_atraso
+FROM locacoes l
+JOIN clientes     c ON c.id_cliente     = l.id_cliente
+JOIN usuarios     u ON u.id_usuario     = c.id_usuario
+JOIN equipamentos e ON e.id_equipamento = l.id_equipamento
+WHERE l.status = 'ATIVA'
+  AND l.data_prevista_devolucao < CURRENT_DATE;
+
+CREATE OR REPLACE VIEW vw_estoque_disponivel AS
+SELECT
+    e.id_equipamento,
+    e.nome,
+    e.quantidade_total,
+    COALESCE(loc.qtd_locada, 0)      AS quantidade_locada,
+    COALESCE(man.qtd_manutencao, 0)  AS quantidade_em_manutencao,
+    e.quantidade_total
+        - COALESCE(loc.qtd_locada, 0)
+        - COALESCE(man.qtd_manutencao, 0) AS quantidade_disponivel
+FROM equipamentos e
+LEFT JOIN (
+    SELECT id_equipamento, SUM(quantidade) AS qtd_locada
+    FROM locacoes
+    WHERE status = 'ATIVA'
+    GROUP BY id_equipamento
+) loc ON loc.id_equipamento = e.id_equipamento
+LEFT JOIN (
+    SELECT id_equipamento, SUM(quantidade) AS qtd_manutencao
+    FROM manutencoes
+    WHERE status = 'EM_ANDAMENTO'
+    GROUP BY id_equipamento
+) man ON man.id_equipamento = e.id_equipamento
+WHERE e.ativo = TRUE;
