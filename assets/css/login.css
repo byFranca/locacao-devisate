@@ -569,3 +569,45 @@ form h2 {
         font-size: 32px;
     }
 }
+
+/* Página 404 */
+
+.pagina-erro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+.caixa-erro {
+    max-width: 460px;
+}
+
+.codigo-erro {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 120px;
+    font-weight: bold;
+    line-height: 1;
+    color: #F48236;
+}
+
+.caixa-erro h1 {
+    margin: 8px 0;
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 36px;
+}
+
+.texto-erro {
+    margin-bottom: 24px;
+    color: #A3AEC2;
+}
+
+.caixa-erro .botao {
+    display: inline-flex;
+}
+
+.caixa-erro .botao:hover {
+    text-decoration: none;
+}
