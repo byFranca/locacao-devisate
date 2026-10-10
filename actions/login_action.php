@@ -39,7 +39,7 @@ if ($email === "" || $senha === "") {
 $repo = new UsuarioRepository();
 $user = $repo->buscarPorEmail($email);
 
-if ($user === false || !password_verify($senha, $user["senha"])) {
+if ($user === false || $senha !== $user["senha"]) {
     $_SESSION["login_tentativas"]++;
 
     if ($_SESSION["login_tentativas"] >= MAX_TENTATIVAS) {

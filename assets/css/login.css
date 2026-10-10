@@ -4,205 +4,568 @@
     box-sizing: border-box;
 }
 
+html {
+    color-scheme: dark;
+}
+
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    background-color: #14183a;
-    align-items: center;
-    padding: 20px;
     font-family: "Barlow", Arial, sans-serif;
-    color: #14183a;
+    font-size: 15px;
+    color: #F5F6FA;
+
+    /* fundo escuro com um brilho laranja bem leve embaixo */
     background:
-        radial-gradient(circle at 15% 95%, rgba(255, 106, 26, 0.15), transparent 45%),
-        linear-gradient(160deg, #1b1236, #0c0919);
+        radial-gradient(ellipse at 50% 115%, rgba(244, 130, 54, 0.14), transparent 55%),
+        linear-gradient(180deg, #0B0E16 0%, #141A27 100%);
+    background-attachment: fixed;
 }
 
-/* Card */
-
-.card {
-    width: 100%;
-    max-width: 420px;
-    padding: 40px 36px 30px;
-
-    background-color: white;
-    border-top: 6px solid #ff6a1a;
-    border-radius: 14px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+a {
+    color: #F48236;
+    text-decoration: none;
 }
 
-.card-grande {
-    max-width: 560px;
+a:hover {
+    text-decoration: underline;
 }
 
-/* Topo do card */
+/* ícones (svg inline) */
 
-.topo {
-    text-align: center;
-    margin-bottom: 25px;
+.icone {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icone.pequeno {
+    width: 13px;
+    height: 13px;
+}
+
+/* Estrutura da página: dois lados */
+
+.pagina {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* ========== Lado esquerdo ========== */
+
+.lado-esquerdo {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 40px 50px;
+    border-right: 1px solid #1B2232;
 }
 
 .logo {
-    width: 90px;
-    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.topo h1 {
+.logo strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.logo small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #A3AEC2;
+}
+
+.logo img {
+    width: 60px;
+    height: 60px;
+}
+
+.etiqueta {
+    margin-bottom: 16px;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #F48236;
+}
+
+.titulo-grande {
+    margin-bottom: 18px;
+
     font-family: "Barlow Condensed", Arial, sans-serif;
-    font-size: 40px;
+    font-size: 58px;
+    font-weight: bold;
+    line-height: 1.02;
 }
 
-.topo p {
-    color: #5b6078;
+.texto {
+    max-width: 420px;
+    margin-bottom: 32px;
+
+    line-height: 1.55;
+    color: #A3AEC2;
 }
 
-/* Mensagens */
+/* card das etapas */
+
+.card-etapas {
+    max-width: 440px;
+    padding: 20px;
+
+    background-color: rgba(20, 26, 39, 0.7);
+    border: 1px solid #2A3243;
+    border-radius: 14px;
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+
+    font-size: 10.5px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #707D94;
+}
+
+.card-topo .icone {
+    color: #F48236;
+}
+
+.etapas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 14px;
+}
+
+.etapas>.icone {
+    width: 16px;
+    height: 16px;
+    color: #707D94;
+}
+
+.etapa {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #1B2232;
+    border: 1px solid #2A3243;
+    border-radius: 10px;
+
+    color: #A3AEC2;
+}
+
+.etapa .icone {
+    width: 24px;
+    height: 24px;
+}
+
+.etapa.ativa {
+    border-color: #F48236;
+    color: #F48236;
+}
+
+.legenda {
+    font-size: 12px;
+    color: #A3AEC2;
+}
+
+/* selo de baixo */
+
+.selo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 6px;
+
+    font-size: 13px;
+    color: #A3AEC2;
+}
+
+.selo .icone {
+    width: 16px;
+    height: 16px;
+    color: #3ecf8e;
+}
+
+.nota {
+    font-size: 11px;
+    color: #707D94;
+}
+
+/* ========== Lado direito ========== */
+
+.lado-direito {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    padding: 28px 50px;
+}
+
+.barra-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #707D94;
+}
+
+.barra-topo a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.conteudo {
+    flex: 1;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 30px 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.conteudo.larga {
+    max-width: 520px;
+}
+
+.conteudo h1 {
+    margin-bottom: 8px;
+
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.subtitulo {
+    margin-bottom: 26px;
+
+    font-size: 14px;
+    color: #A3AEC2;
+}
+
+/* mensagens */
 
 .erro,
 .sucesso {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     padding: 12px 15px;
+
     border-left: 4px solid;
     border-radius: 6px;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .erro {
-    background-color: #fcc3c3;
-    text-align: center;
-    border-color: #d93025;
-    color: #8a1c14;
+    background-color: rgba(255, 107, 107, 0.1);
+    border-color: #ff6b6b;
+    color: #ffd5d5;
 }
 
 .sucesso {
-    background-color: #b0fad0;
-    border-color: #1e8e5a;
-    color: #14573a;
+    background-color: rgba(62, 207, 142, 0.1);
+    border-color: #3ecf8e;
+    color: #d4f5e6;
 }
 
-/* Formulário */
+/* formulário */
 
 form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
 form h2 {
-    padding-bottom: 6px;
-    border-bottom: 1px solid #e7e9f2;
+    margin-top: 8px;
 
-    font-family: "Barlow Condensed", Arial, sans-serif;
-    font-size: 24px;
-    color: #c2410c;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #F48236;
 }
 
 .campo {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+    padding: 10px 14px;
+
+    background-color: #101623;
+    border: 1px solid #2A3243;
+    border-radius: 8px;
+}
+
+.campo:focus-within {
+    border-color: #F48236;
 }
 
 .campo label {
-    font-size: 15px;
-    font-weight: bold;
+    display: block;
+    margin-bottom: 2px;
+
+    font-size: 12px;
+    color: #A3AEC2;
 }
 
 .campo input,
 .campo select {
     width: 100%;
-    padding: 12px 14px;
+    padding: 2px 0;
 
-    background-color: #f4f5fa;
-    border: 1px solid #d5d8e6;
-    border-radius: 8px;
+    background: transparent;
+    border: none;
+    outline: none;
 
-    font-size: 16px;
-    color: #14183a;
+    font-family: inherit;
+    font-size: 15px;
+    color: #F5F6FA;
 }
 
-.campo input:focus,
-.campo select:focus {
-    outline: none;
-    background-color: white;
-    border-color: #ff6a1a;
-    box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.25);
+.campo input::placeholder {
+    color: #707D94;
+}
+
+.campo option {
+    background-color: #141A27;
+    color: #F5F6FA;
 }
 
 .dica {
-    font-size: 13px;
-    color: #5b6078;
+    display: block;
+    margin-top: 4px;
+
+    font-size: 12px;
+    color: #707D94;
+}
+
+/* o autopreenchimento do Chrome pinta o campo de branco, isso corrige */
+.campo input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 40px #101623 inset;
+    -webkit-text-fill-color: #F5F6FA;
+}
+
+/* senha com o olhinho */
+
+.senha-olho {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.senha-olho button {
+    display: flex;
+
+    background: none;
+    border: none;
+    color: #707D94;
+    cursor: pointer;
+}
+
+.senha-olho button:hover {
+    color: #F5F6FA;
 }
 
 /* dois campos lado a lado */
 
 .linha {
     display: flex;
-    gap: 16px;
+    gap: 14px;
 }
 
 .linha .campo {
     flex: 1;
+    min-width: 0;
 }
 
-/* Botão */
+/* rua ocupa mais espaço que o número */
+
+.linha .endereco_rua {
+    flex: 3;
+}
+
+.linha .endereco_numero {
+    flex: 1;
+}
+
+/* manter conectado / esqueci a senha */
+
+.opcoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 13px;
+}
+
+.opcoes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #A3AEC2;
+    cursor: pointer;
+}
+
+.opcoes input {
+    width: 16px;
+    height: 16px;
+    accent-color: #F48236;
+}
+
+/* botão */
 
 .botao {
-    align-self: center;
-    margin-top: 8px;
-    padding: 12px 45px;
+    align-self: flex-start;
 
-    background-color: #ff6a1a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+
+    background-color: #F48236;
     border: none;
-    border-radius: 30px;
-    box-shadow: 0 6px 16px rgba(255, 106, 26, 0.35);
+    border-radius: 8px;
 
-    font-family: "Barlow Condensed", Arial, sans-serif;
-    font-size: 22px;
+    font-family: inherit;
+    font-size: 15px;
     font-weight: bold;
-    color: #0c0919;
+    color: #0B0E16;
 
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
 .botao:hover {
-    background-color: #ff8a47;
+    background-color: #f7964f;
 }
 
-/* Link de baixo */
+/* aviso e links de baixo */
 
-.rodape {
-    margin-top: 24px;
-    padding-top: 18px;
+.aviso {
+    margin-top: 22px;
+    padding: 14px 16px;
 
-    border-top: 1px solid #e7e9f2;
-    text-align: center;
-    color: #5b6078;
+    background-color: #1B2232;
+    border: 1px solid #2A3243;
+    border-radius: 8px;
 }
 
-.rodape a {
-    color: #c2410c;
+.aviso strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+}
+
+.aviso p {
+    font-size: 12.5px;
+    color: #A3AEC2;
+}
+
+.link-conta {
+    margin-top: 20px;
+    color: #A3AEC2;
+}
+
+.link-conta a {
     font-weight: bold;
 }
 
-.rodape a:hover {
-    color: #14183a;
+.rodape {
+    text-align: center;
+    font-size: 12px;
+    color: #707D94;
 }
 
-/* Celular */
+.rodape a {
+    color: #707D94;
+}
+
+.rodape a:hover {
+    color: #F5F6FA;
+}
+
+/* ========== Celular e tablet ========== */
+
+@media (max-width: 900px) {
+
+    .pagina {
+        grid-template-columns: 1fr;
+    }
+
+    /* no celular o lado esquerdo vira só uma faixa com a logo */
+    .lado-esquerdo {
+        position: static;
+        height: auto;
+        
+        padding: 20px 24px;
+        border-right: none;
+        border-bottom: 1px solid #1B2232;
+    }
+
+    .apresentacao{
+        align-self: center;
+        justify-self: center;
+    }
+
+    .apresentacao,
+    .selos {
+        display: none;
+    }
+
+    .lado-direito {
+        min-height: auto;
+        padding: 20px 24px;
+    }
+}
 
 @media (max-width: 500px) {
-
-    .card {
-        padding: 30px 20px 24px;
-    }
 
     .linha {
         flex-direction: column;
     }
 
-    .topo h1 {
-        font-size: 34px;
+    .linha .campo,
+    .linha .endereco_rua,
+    .linha .endereco_numero {
+        flex: none;
+    }
+
+    .conteudo h1 {
+        font-size: 32px;
     }
 }

@@ -36,105 +36,121 @@ $estados = [
 
 <body>
 
-    <main class="card card-grande">
+    <main class="pagina">
 
-        <header class="topo">
-            <img src="<?= BASE_URL ?>/assets/imgs/logo.png" alt="Logo da Devisate Construções" class="logo">
+        <?php require __DIR__ . "/../includes/painel_marca.php"; ?>
 
-            <h1>Criar conta</h1>
-            <p>Preencha seus dados para alugar equipamentos.</p>
-        </header>
+        <section class="lado-direito">
 
-        <?php if (isset($_GET["erro"])): ?>
-            <?php $chave = (string) $_GET["erro"]; ?>
-            <p class="erro"><?= htmlspecialchars($mensagens[$chave] ?? "Ocorreu um erro inesperado.") ?></p>
-        <?php endif; ?>
 
-        <form action="<?= BASE_URL ?>/actions/cadastro_action.php" method="POST">
+            <div class="conteudo larga">
 
-            <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+                <h1>Criar conta</h1>
+                <p class="subtitulo">Preencha seus dados para alugar equipamentos.</p>
 
-            <h2>Acesso</h2>
+                <?php if (isset($_GET["erro"])): ?>
+                    <?php $chave = (string) $_GET["erro"]; ?>
+                    <p class="erro"><?= htmlspecialchars($mensagens[$chave] ?? "Ocorreu um erro inesperado.") ?></p>
+                <?php endif; ?>
 
-            <div class="linha">
-                <div class="campo">
-                    <label for="primeiro_nome">Primeiro nome</label>
-                    <input type="text" id="primeiro_nome" name="primeiro_nome" maxlength="120" required>
-                </div>
+                <form action="<?= BASE_URL ?>/actions/cadastro_action.php" method="POST">
 
-                <div class="campo">
-                    <label for="ultimo_nome">Último nome</label>
-                    <input type="text" id="ultimo_nome" name="ultimo_nome" maxlength="120" required>
-                </div>
+                    <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+
+                    <h2>Acesso</h2>
+
+                    <div class="linha">
+                        <div class="campo">
+                            <label for="primeiro_nome">Primeiro nome *</label>
+                            <input type="text" id="primeiro_nome" name="primeiro_nome" maxlength="120" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="ultimo_nome">Último nome *</label>
+                            <input type="text" id="ultimo_nome" name="ultimo_nome" maxlength="120" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" maxlength="120" required>
+                    </div>
+
+                    <div class="linha">
+                        <div class="campo">
+                            <label for="senha">Senha *</label>
+                            <input type="password" id="senha" name="senha" minlength="8" required>
+                            <span class="dica">Mínimo de 8 caracteres.</span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="confirmar_senha">Confirmar senha *</label>
+                            <input type="password" id="confirmar_senha" name="confirmar_senha" required>
+                        </div>
+                    </div>
+
+                    <h2>Dados do cliente</h2>
+
+                    <div class="linha">
+                        <div class="campo">
+                            <label for="cpf_cnpj">CPF ou CNPJ *</label>
+                            <input type="text" id="cpf_cnpj" name="cpf_cnpj" maxlength="18" placeholder="Somente números" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefone">Telefone *</label>
+                            <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(00) 00000-0000" required>
+                        </div>
+                    </div>
+
+                    <div class="linha">
+                        <div class="campo endereco_rua">
+                            <label for="endereco_rua">Endereço *</label>
+                            <input type="text" id="endereco_rua" name="endereco_rua" maxlength="190" placeholder="Rua, avenida..." required>
+                        </div>
+
+                        <div class="campo endereco_numero">
+                            <label for="endereco_numero">Número *</label>
+                            <input type="text" id="endereco_numero" name="endereco_numero" maxlength="8" placeholder="n°267" required>
+                        </div>
+                    </div>
+
+                    <div class="linha">
+                        <div class="campo">
+                            <label for="cidade">Cidade *</label>
+                            <input type="text" id="cidade" name="cidade" maxlength="80" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="estado">Estado *</label>
+                            <select id="estado" name="estado" required>
+                                <option value="">Selecione</option>
+                                <?php foreach ($estados as $uf): ?>
+                                    <option value="<?= $uf ?>"><?= $uf ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="botao">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        Criar minha conta
+                    </button>
+
+                </form>
+
+                <p class="link-conta">
+                    Já tem conta?
+                    <a href="<?= BASE_URL ?>/pages/login.php">Entrar</a>
+                </p>
+
             </div>
 
-            <div class="campo">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" maxlength="120" required>
-            </div>
+            <footer class="rodape">
+                © <?= date("Y") ?> Devisate Construções • <a href="#">Privacidade</a> • <a href="#">Termos de uso</a>
+            </footer>
 
-            <div class="linha">
-                <div class="campo">
-                    <label for="senha">Senha</label>
-                    <input type="password" id="senha" name="senha" minlength="8" required>
-                    <span class="dica">Mínimo de 8 caracteres.</span>
-                </div>
-
-                <div class="campo">
-                    <label for="confirmar_senha">Confirmar senha</label>
-                    <input type="password" id="confirmar_senha" name="confirmar_senha" required>
-                </div>
-            </div>
-
-            <h2>Dados do cliente</h2>
-
-            <div class="linha">
-                <div class="campo">
-                    <label for="cpf_cnpj">CPF ou CNPJ</label>
-                    <input type="text" id="cpf_cnpj" name="cpf_cnpj" maxlength="18" placeholder="Somente números" required>
-                </div>
-
-                <div class="campo">
-                    <label for="telefone">Telefone</label>
-                    <input type="tel" id="telefone" name="telefone" maxlength="15" placeholder="(00) 00000-0000" required>
-                </div>
-            </div>
-
-            <div class="linha">
-                <div class="campo endereco_rua">
-                    <label for="endereco_rua">Endereço</label>
-                    <input type="text" id="endereco_rua" name="endereco_rua" maxlength="190" placeholder="Rua, avenida..." required>
-                </div>
-                <div class="campo endereco_numero">
-                    <label for="endereco_numero">Número</label>
-                    <input type="text" id="endereco_numero" name="endereco_numero" maxlength="8" placeholder="n°267" required>
-                </div>
-            </div>
-
-            <div class="linha">
-                <div class="campo">
-                    <label for="cidade">Cidade</label>
-                    <input type="text" id="cidade" name="cidade" maxlength="80" required>
-                </div>
-
-                <div class="campo">
-                    <label for="estado">Estado</label>
-                    <select id="estado" name="estado" required>
-                        <option value="">Selecione</option>
-                        <?php foreach ($estados as $uf): ?>
-                            <option value="<?= $uf ?>"><?= $uf ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-            </div>
-
-            <button type="submit" class="botao">Criar conta</button>
-
-        </form>
-
-        <p class="rodape">
-            Já tem conta? <a href="<?= BASE_URL ?>/pages/login.php">Entrar</a>
-        </p>
+        </section>
 
     </main>
 

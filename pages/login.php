@@ -12,6 +12,8 @@ $mensagens = [
 
 $cadastroDeuBom = isset($_GET["cadastro"]) && $_GET["cadastro"] === "ok";
 $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
+
+//$_SESSION["login_tentativas"] = 0; -> pro cabaço que bloquear o login no teste, apaga esse comentario e da um f5 que volta
 ?>
 
 <!DOCTYPE html>
@@ -29,49 +31,72 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
 
 <body>
 
-    <main class="card">
+    <main class="pagina">
 
-        <header class="topo">
-            <img src="<?= BASE_URL ?>/assets/imgs/logo.png" alt="Logo da Devisate Construções" class="logo">
+        <?php require __DIR__ . "/../includes/painel_marca.php"; ?>
 
-            <h1>Bem-vindo!</h1>
-            <p>Entre na sua conta para continuar.</p>
-        </header>
+        <section class="lado-direito">
 
-        <?php if ($cadastroDeuBom): ?>
-            <p class="sucesso">Conta criada! Entre com seu e-mail e senha.</p>
-        <?php endif; ?>
 
-        <?php if (isset($_GET["erro"])): ?>
-            <?php $chave = (string) $_GET["erro"]; ?>
-            <p class="erro"><?= htmlspecialchars($mensagens[$chave] ?? "Ocorreu um erro inesperado.") ?></p>
-        <?php endif; ?>
+            <div class="conteudo">
 
-        <form action="<?= BASE_URL ?>/actions/login_action.php" method="POST">
+                <h1>Bem-vindo de volta.</h1>
+                <p class="subtitulo">Acesse sua conta para acompanhar locações e manter sua obra em movimento.</p>
 
-            <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+                <?php if ($cadastroDeuBom): ?>
+                    <p class="sucesso">Conta criada! Entre com seu e-mail e senha.</p>
+                <?php endif; ?>
 
-            <div class="campo">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" placeholder="Digite seu e-mail"
-                       value="<?= htmlspecialchars($emailDigitado) ?>" required>
+                <?php if (isset($_GET["erro"])): ?>
+                    <?php $chave = (string) $_GET["erro"]; ?>
+                    <p class="erro"><?= htmlspecialchars($mensagens[$chave] ?? "Ocorreu um erro inesperado.") ?></p>
+                <?php endif; ?>
+
+                <form action="<?= BASE_URL ?>/actions/login_action.php" method="POST">
+
+                    <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
+
+                    <div class="campo">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" placeholder="Digite seu e-mail"
+                               value="<?= htmlspecialchars($emailDigitado) ?>" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Senha *</label>
+                        <div class="senha-olho">
+                            <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+                            <button type="button" id="ver-senha" aria-label="Mostrar senha">
+                                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <button type="submit" class="botao">
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        Entrar na plataforma
+                    </button>
+
+                </form>
+
+
+                <p class="link-conta">
+                    Ainda não tem uma conta?
+                    <a href="<?= BASE_URL ?>/pages/cadastro.php">Criar minha conta</a>
+                </p>
+
             </div>
 
-            <div class="campo">
-                <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
-            </div>
+            <footer class="rodape">
+                © <?= date("Y") ?> Devisate Construções • <a href="#">Privacidade</a> • <a href="#">Termos de uso</a>
+            </footer>
 
-            <button type="submit" class="botao">Entrar</button>
-
-        </form>
-
-        <p class="rodape">
-            Ainda não tem conta? <a href="<?= BASE_URL ?>/pages/cadastro.php">Criar conta</a>
-        </p>
+        </section>
 
     </main>
 
+    <script src="<?= BASE_URL ?>/assets/js/login.js"></script>
 </body>
 
 </html>

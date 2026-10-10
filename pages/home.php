@@ -12,6 +12,6 @@ $user = $_SESSION["usuario"];
 <body>
     <h1>Seja bem-vindo, <?= htmlspecialchars($user["nome"]) ?>!</h1>
     <p>Perfil: <?= htmlspecialchars($user["perfil"]) ?></p>
-    <p><a href="<?= BASE_URL ?>/pages/logout.php">Sair</a></p>
+    <p><a href="<?= BASE_URL ?>/includes/logout.php">Sair</a></p>
 </body>
 </html>
