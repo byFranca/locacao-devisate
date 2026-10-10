@@ -1,17 +1,22 @@
 <?php
 require_once __DIR__ . "/../includes/auth.php";
-$user = $_SESSION["usuario"];
+
+$titulo = "Dashboard";
+
+require_once __DIR__ . "/../includes/header.php";
+
+// primeiro nome para a saudação
+$primeiroNome = explode(" ", trim($_SESSION["usuario"]["nome"]))[0];
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel | Devisate Construções</title>
-</head>
-<body>
-    <h1>Seja bem-vindo, <?= htmlspecialchars($user["nome"]) ?>!</h1>
-    <p>Perfil: <?= htmlspecialchars($user["perfil"]) ?></p>
-    <p><a href="<?= BASE_URL ?>/includes/logout.php">Sair</a></p>
-</body>
-</html>
+
+<div class="cabecalho-pagina">
+    <div>
+        <p class="etiqueta">Sua obra, em movimento</p>
+        <h1><?= htmlspecialchars($saudacao) ?>, <?= htmlspecialchars($primeiroNome) ?>. Vamos construir?</h1>
+        <p class="subtitulo">Acompanhe suas locações, organize as próximas etapas e encontre o equipamento certo.</p>
+    </div>
+
+    <a href="<?= BASE_URL ?>/pages/catalogo.php" class="botao">+ Solicitar locação</a>
+</div>
+
+<?php require_once __DIR__ . "/../includes/footer.php"; ?>

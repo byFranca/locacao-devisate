@@ -59,7 +59,7 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
                     <div class="campo">
                         <label for="email">E-mail *</label>
                         <input type="email" id="email" name="email" placeholder="Digite seu e-mail"
-                               value="<?= htmlspecialchars($emailDigitado) ?>" required>
+                        value="<?= htmlspecialchars($emailDigitado) ?>" required>
                     </div>
 
                     <div class="campo">
@@ -67,7 +67,7 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
                         <div class="senha-olho">
                             <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
                             <button type="button" id="ver-senha" aria-label="Mostrar senha">
-                                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <img id="img-olho" src="../assets/imgs/visibility_off.png" alt="">
                             </button>
                         </div>
                     </div>

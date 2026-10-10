@@ -1,0 +1,392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Barlow", Arial, sans-serif;
+    font-size: 15px;
+    color: #F5F6FA;
+
+    background:
+        radial-gradient(ellipse at 50% 115%, rgba(244, 130, 54, 0.14), transparent 55%),
+        linear-gradient(180deg, #0B0E16 0%, #141A27 100%);
+    background-attachment: fixed;
+}
+
+a {
+    color: #F48236;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.icone {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ========== Topo (uma linha só) ========== */
+
+.topo-site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    background-color: rgba(11, 14, 22, 0.95);
+    border-bottom: 1px solid #1B2232;
+}
+
+.topo-conteudo {
+    max-width: 1280px;
+    height: 64px;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+
+    color: #F5F6FA;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+}
+
+.logo-texto strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.logo-texto small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #A3AEC2;
+}
+
+/* menu */
+
+.menu {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    gap: 4px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    color: #A3AEC2;
+    white-space: nowrap;
+}
+
+.menu a:hover {
+    color: #F5F6FA;
+    text-decoration: none;
+}
+
+.menu a.ativo {
+    background-color: rgba(244, 130, 54, 0.12);
+    border-color: rgba(244, 130, 54, 0.45);
+    color: #F5F6FA;
+}
+
+.contador {
+    padding: 1px 7px;
+
+    background-color: #F48236;
+    border-radius: 10px;
+
+    font-size: 11px;
+    font-weight: bold;
+    color: #0B0E16;
+}
+
+/* data */
+
+.data {
+    flex-shrink: 0;
+
+    font-size: 13px;
+    color: #707D94;
+    white-space: nowrap;
+}
+
+/* usuário */
+
+.usuario {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding-left: 24px;
+    border-left: 1px solid #1B2232;
+}
+
+.usuario-info {
+    text-align: right;
+    line-height: 1.25;
+}
+
+.usuario-info strong {
+    display: block;
+    max-width: 170px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    font-size: 14px;
+}
+
+.usuario-info span {
+    font-size: 11px;
+    color: #F48236;
+}
+
+.botao-sair {
+    padding: 7px 14px;
+
+    border: 1px solid #2A3243;
+    border-radius: 8px;
+
+    font-size: 14px;
+    color: #A3AEC2;
+}
+
+.botao-sair:hover {
+    border-color: #F48236;
+    color: #F5F6FA;
+    text-decoration: none;
+}
+
+/* o botão do menu só aparece em telas menores */
+
+.botao-menu {
+    display: none;
+
+    background: none;
+    border: 1px solid #2A3243;
+    border-radius: 8px;
+    padding: 7px;
+
+    color: #A3AEC2;
+    cursor: pointer;
+}
+
+.botao-menu.aberto{
+    border: 1px solid #F48236;
+    background: #141A27;
+}
+
+/* ========== Conteúdo ========== */
+
+.conteudo-pagina {
+    flex: 1;
+
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.cabecalho-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.etiqueta {
+    margin-bottom: 8px;
+
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #F48236;
+}
+
+.cabecalho-pagina h1 {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 40px;
+    line-height: 1.1;
+}
+
+.subtitulo {
+    margin-top: 6px;
+    color: #A3AEC2;
+}
+
+.botao {
+    padding: 11px 20px;
+
+    background-color: #F48236;
+    border: none;
+    border-radius: 8px;
+
+    font-weight: bold;
+    color: #0B0E16;
+    white-space: nowrap;
+
+    transition: background-color 0.2s;
+}
+
+.botao:hover {
+    background-color: #f7964f;
+    text-decoration: none;
+}
+
+/* ========== Rodapé ========== */
+
+.rodape-site {
+    border-top: 1px solid #1B2232;
+}
+
+.rodape-conteudo {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    font-size: 12px;
+    color: #707D94;
+}
+
+.rodape-conteudo nav {
+    display: flex;
+    gap: 20px;
+}
+
+.rodape-conteudo a {
+    color: #707D94;
+}
+
+.rodape-conteudo a:hover {
+    color: #F5F6FA;
+}
+
+/* ========== Telas menores ========== */
+
+@media (max-width: 1200px) {
+
+    .botao-menu {
+        display: flex;
+    }
+
+    .data {
+        margin-left: auto;
+    }
+
+    /* o menu vira uma lista que abre embaixo do topo */
+    .menu {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        padding: 12px 24px 16px;
+
+        background-color: #0B0E16;
+        border-bottom: 1px solid #1B2232;
+    }
+
+    .topo-site.aberto .menu {
+        display: flex;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .topo-conteudo {
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    .data,
+    .usuario-info span {
+        display: none;
+    }
+
+    .usuario {
+        margin-left: auto;
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .usuario-info strong {
+        max-width: 90px;
+    }
+
+    .cabecalho-pagina {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cabecalho-pagina h1 {
+        font-size: 32px;
+    }
+
+    .rodape-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* no celular pequeno fica só o emblema da logo */
+    .logo-texto {
+        display: none;
+    }
+}
