@@ -150,7 +150,7 @@ require_once __DIR__ . "/../includes/header.php";
                 <!-- ===== fim do card ===== -->
 
                 <article class="produto">
-                    <a href="<?= BASE_URL ?>/pages/produto.php?id=2" class="produto-foto">
+                    <a href="<?= BASE_URL ?>/pages/equipamento.php?id=2" class="produto-foto">
                         <img src="<?= BASE_URL ?>/assets/imgs/equipamentos/sem-imagem.svg" alt="Compactador de solo">
                     </a>
 
@@ -166,7 +166,7 @@ require_once __DIR__ . "/../includes/header.php";
                         </p>
                         <p class="estoque">10 unidades disponíveis</p>
 
-                        <a href="<?= BASE_URL ?>/pages/produto.php?id=2" class="botao-ver">
+                        <a href="<?= BASE_URL ?>/pages/equipamento.php?id=2" class="botao-ver">
                             <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M7 17L17 7M8 7h9v9" />
                             </svg>

@@ -1,0 +1,44 @@
+.btn-voltar{
+    align-self: center;
+    padding: 12.5px 16px;
+    color: #F5F6FA;
+    text-align: center;
+    border-radius: 8px ;
+    border: 1px solid #2A3243;
+    background-color: #1B2232;
+
+}
+.btn-voltar:hover{
+    
+    background-color: #242D43 ;
+    border: 1px solid #F48236;
+    text-decoration: none;
+}
+.container{
+    width: 100%;
+    display: flex;
+    justify-content: center ;
+}
+.erro {
+
+    position: relative;
+    display: inline-block;
+}
+
+.erro img {
+    display: block;
+    width: 800px;
+    opacity: 0.5;
+    filter: blur(4px);
+}
+
+.erro h3 {
+    font-size: 100px;
+    color: #ff6600;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    margin: 0;
+}
