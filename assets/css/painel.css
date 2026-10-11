@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: 0.1s;
 }
 
 html {
@@ -271,12 +272,17 @@ a:hover {
     color: var(--cor-fundo-escuro);
     white-space: nowrap;
 
-    transition: background-color 0.2s;
+    transition: 0.2s;
 }
 
 .botao:hover {
     background-color: var(--cor-destaque-hover);
     text-decoration: none;
+}
+
+#btn-troca{
+    background-color: transparent;
+    border: none;
 }
 
 /* ========== Rodapé ========== */
@@ -343,6 +349,7 @@ a:hover {
     .topo-site.aberto .menu {
         display: flex;
     }
+
 }
 
 @media (max-width: 600px) {

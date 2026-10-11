@@ -280,11 +280,10 @@ a:hover {
 
 /* mensagens */
 
--pg,
+.erro,
 .sucesso {
     margin-bottom: 18px;
     padding: 12px 15px;
-
     border-left: 4px solid;
     border-radius: 6px;
     font-size: 14px;

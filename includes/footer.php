@@ -12,6 +12,7 @@
     </footer>
 
     <script src="<?= BASE_URL ?>/assets/js/menu.js"></script>
+    <script src="<?= BASE_URL ?>/assets/js/tema.js"></script>
 </body>
 
 </html>

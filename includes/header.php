@@ -42,7 +42,7 @@ $itens = $menus[$perfil] ?? $menus["CLIENTE"];
 date_default_timezone_set("America/Sao_Paulo");
 
 $hora = date("H");
-$saudacao = ($hora>=00 && $hora<6) ? "Boa madrugada" : (($hora>=6 && $hora<13) ? "Bom dia" : (($hora>=13 && $hora<18) ? "Boa Tarde" : "Boa noite"));
+$saudacao = ($hora >= 00 && $hora < 6) ? "Boa madrugada" : (($hora >= 6 && $hora < 13) ? "Bom dia" : (($hora >= 13 && $hora < 18) ? "Boa Tarde" : "Boa noite"));
 
 
 $meses = [
@@ -59,13 +59,13 @@ $meses = [
     "novembro",
     "dezembro"
 ];
-$dataHoje = date("d") . " de " . $meses[(int) date("n")-1] . " de " . date("Y");
+$dataHoje = date("d") . " de " . $meses[(int) date("n") - 1] . " de " . date("Y");
 
 $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-status="<?= htmlspecialchars($usuario["perfil"]) ?>">
 
 <head>
     <meta charset="UTF-8">
@@ -76,11 +76,11 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/painel.css">
-    <?php if($cssExtra):?>
-        <?php foreach($cssExtra as $css): ?>
-        <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/<?= $css ?>">
-            <?php endforeach; ?>
-    <?php endif;?>
+    <?php if ($cssExtra): ?>
+        <?php foreach ($cssExtra as $css): ?>
+            <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/<?= $css ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
 </head>
 
 <body>
@@ -101,7 +101,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
                     <a href="<?= BASE_URL ?>/pages/<?= $arquivo ?>"
                         <?= $arquivo === $paginaAtual ? 'class="ativo" aria-current="page"' : "" ?>>
                         <?= $texto ?>
-                        
+
                     </a>
                 <?php endforeach; ?>
             </nav>
@@ -119,6 +119,10 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
                 </div>
 
                 <a href="<?= BASE_URL ?>/actions/logout.php" class="botao-sair">Sair</a>
+
+                <button id="btn-troca">
+                    <img id="img-troca" src="../assets/imgs/light_mode.png" alt="">
+                </button>
             </div>
 
             <button type="button" id="botao-menu" class="botao-menu">

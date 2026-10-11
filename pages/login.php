@@ -20,10 +20,12 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
 <html lang="pt-BR">
 
 <head>
+    <title>Login | Devisate Construções</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Login | Devisate Construções</title>
+    <meta
+        name="description"
+        content="Conheça a Devisate Construções e seus serviços de locação de equipamentos para construção.">
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
@@ -60,7 +62,7 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
                     <div class="campo">
                         <label for="email">E-mail *</label>
                         <input type="email" id="email" name="email" placeholder="Digite seu e-mail"
-                        value="<?= htmlspecialchars($emailDigitado) ?>" required>
+                            value="<?= htmlspecialchars($emailDigitado) ?>" required>
                     </div>
 
                     <div class="campo">
@@ -75,7 +77,9 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
 
 
                     <button type="submit" class="botao">
-                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
                         Entrar na plataforma
                     </button>
 
@@ -98,6 +102,7 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
     </main>
 
     <script src="<?= BASE_URL ?>/assets/js/login.js"></script>
+
 </body>
 
 </html>

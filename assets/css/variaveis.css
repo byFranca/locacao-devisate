@@ -1,8 +1,10 @@
+
 :root {
+
     /* ========== Fundos ========== */
     --cor-fundo-escuro: #0B0E16;
     --cor-fundo-claro: #141A27;
-    
+
     --cor-fundo-destaque: #1B2232;
     --cor-borda: #2A3243;
 
@@ -12,7 +14,9 @@
     --cor-texto-apagado: #707D94;
 
     /* ========== Destaque ========== */
-    --cor-destaque: #F48236;
+    --cor-destaque: #F48236;                 /* fundos, bordas e ícones */
+    --cor-destaque-texto: #F48236;           /* laranja usado como COR DE TEXTO (links, preço...) */
+    --cor-texto-sobre-destaque: #0B0E16;     /* texto que fica em cima do laranja (botão, contador) */
     --cor-destaque-hover: #f7964f;
     --cor-destaque-suave: rgba(244, 130, 54, 0.12);
     --cor-destaque-borda: rgba(244, 130, 54, 0.45);
@@ -28,11 +32,58 @@
     --cor-erro-fundo: rgba(255, 107, 107, 0.1);
     --cor-erro-texto: #ffd5d5;
 
-
     /* ========== Fundos compostos ========== */
     --fundo-body:
         radial-gradient(ellipse at 50% 115%, var(--cor-destaque-brilho), transparent 55%),
         linear-gradient(180deg, var(--cor-fundo-escuro) 0%, var(--cor-fundo-claro) 100%);
     --fundo-topo: rgba(11, 14, 22, 0.95);
+}
+
+:root[data-tema="claro"] {
+
+    /* ========== Fundos ========== */
+    --cor-fundo-escuro: #F5F6FA;
+    --cor-fundo-claro: #dadada;
+
+    --cor-fundo-destaque: #bdbdbd;
+    --cor-borda: #b1b3b6;
+
+    /* ========== Textos ========== */
+    --cor-texto-principal: #0b0d1b;
+    --cor-texto-secundario: #4A5268;
+    --cor-texto-apagado: #545c6b;
+
+    /* ========== Destaque ========== */
+    --cor-destaque-texto: #C2410C;
+    --cor-destaque-hover: #E0701F;
+    --cor-destaque-suave: rgba(244, 130, 54, 0.14);
+    --cor-destaque-borda: rgba(194, 65, 12, 0.4);
+    --cor-destaque-borda-hover: rgba(194, 65, 12, 0.6);
+    --cor-destaque-brilho: rgba(255, 102, 0, 0.384);
+
+    /* ========== Status ========== */
+    --cor-sucesso: #17784A;
+    --cor-sucesso-fundo: rgba(23, 120, 74, 0.1);
+    --cor-sucesso-texto: #0F4D2F;
+
+    --cor-erro: #C62828;
+    --cor-erro-fundo: rgba(198, 40, 40, 0.08);
+    --cor-erro-texto: #8A1C14;
+
+    /* ========== Fundos compostos ========== */
+    --fundo-topo: rgba(255, 255, 255, 0.92);
+}
+
+:root[data-status="GERENTE"] {
+    /* ========== Destaque ========== */
+    --cor-destaque: #5a189a;                 /* fundos, bordas e ícones */
+    --cor-destaque-texto: #7b2cbf;           /* laranja usado como COR DE TEXTO (links, preço...) */
+    --cor-texto-sobre-destaque: #b9bdc9;     /* texto que fica em cima do laranja (botão, contador) */
+    --cor-destaque-hover: #6e18c5;
+    --cor-destaque-suave: #8f47c04d;
+    --cor-destaque-borda: #995dc2;
+    --cor-destaque-borda-hover: #bc68f5;
+    --cor-destaque-brilho: rgba(111, 54, 244, 0.151);
+
 
 }
