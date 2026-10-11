@@ -18,7 +18,7 @@ class Conexao
 
         try {
             $this->dbh = new PDO(
-                "mysql:host=;port=$port;dbname=$dbname;charset=utf8mb4",
+                "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
                 $user,
                 $password,
                 [
