@@ -1,0 +1,185 @@
+<?php
+require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../repositories/CategoriaRepository.php";
+require_once __DIR__ . "/../repositories/MarcaRepository.php";
+
+
+$titulo = "Catálogo de equipamentos";
+$cssExtra = [
+    "catalogo.css",
+];
+
+$categoriaRepository = new CategoriaRepository();
+$marcaRepository = new MarcaRepository();
+$marcas = $marcaRepository->buscarTodas(); 
+$categorias = $categoriaRepository->buscarTodas();
+
+require_once __DIR__ . "/../includes/header.php";
+?>
+
+<div class="cabecalho-pagina">
+    <div>
+        <p class="etiqueta">Sua obra, em movimento</p>
+        <h1>Catálogo de equipamentos</h1>
+        <p class="subtitulo">Equipamentos revisados e prontos para cada etapa da sua obra.</p>
+    </div>
+</div>
+
+<!-- um formulário só (GET): busca, ordenação e filtros -->
+<form action="<?= BASE_URL ?>/pages/catalogo.php" method="GET">
+
+    <div class="barra-busca">
+        <div class="busca">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4-4" />
+            </svg>
+            <input type="search" name="busca" placeholder="Buscar equipamento, marca ou modelo" aria-label="Buscar equipamento">
+        </div>
+
+        <select name="ordem" class="ordenar" aria-label="Ordenar por">
+            <option value="menor_preco">Menor preço</option>
+            <option value="maior_preco">Maior preço</option>
+            <option value="nome">Nome (A–Z)</option>
+        </select>
+    </div>
+
+    <div class="catalogo">
+
+        <!-- ========== Filtros ========== -->
+        <aside class="filtros">
+
+            <h2>Refinar resultados</h2>
+
+            <div>
+                <p class="titulo-grupo">Categorias</p>
+
+                <div class="lista-categorias">
+                    <label class="item-categoria">
+                        <input type="checkbox" name="todas" value="todas" checked>
+                        Todas as categorias
+                    </label>
+
+                    <?php
+                    
+                    if ($categorias):
+                        foreach ($categorias as $categoria): ?>
+                            <label class="item-categoria">
+                                <input type="checkbox" name="<?= htmlspecialchars($categoria["nome"]) ?>" value="<?= htmlspecialchars($categoria["id_categoria"]) ?>">
+                                <?= htmlspecialchars($categoria["nome"]) ?>
+                            </label>
+                    <?php endforeach;
+                    endif; ?>
+
+                </div>
+            </div>
+
+            <div class="filtro-campo">
+                <label for="marca">Marca</label>
+                <select id="marca" name="marca">
+                    <option value="">Todas as marcas</option>
+                    <?php
+                    
+                    if ($marcas):
+                        foreach ($marcas as $marca): ?>
+                            <option value="<?= htmlspecialchars($marca["id_marca"]) ?>"><?= htmlspecialchars($marca["nome"]) ?> </option>
+                    <?php endforeach;
+                    endif; ?>
+                </select>
+            </div>
+
+            <div class="filtro-campo">
+                <label for="preco_max">Preço máximo / dia</label>
+                <input type="number" id="preco_max" name="preco_max" inputmode="decimal" value="">
+            </div>
+
+            <label class="item-categoria">
+                <input type="checkbox" name="somente_disponiveis" value="1">
+                Somente disponíveis
+            </label>
+
+            <button type="submit" class="botao">Aplicar filtros</button>
+
+            <a href="<?= BASE_URL ?>/pages/catalogo.php" class="botao-limpar">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                </svg>
+                Limpar filtros
+            </a>
+
+        </aside>
+
+        <!-- ========== Resultados ========== -->
+        <section class="resultados">
+
+            <div class="resultados-topo">
+                <span><strong>**quantidade encontrada**</strong> equipamentos encontrados</span>
+                <span>Diárias por unidade</span>
+            </div>
+
+            <div class="lista-produtos">
+
+                <!-- ===== CARD (repete para cada equipamento) ===== -->
+                <article class="produto">
+                    <a href="" class="produto-foto">
+                        <img src="" alt="ola">
+                    </a>
+
+                    <div class="produto-info">
+                        <p class="produto-categoria">***CATEGORIA DO PRODUTO***</p>
+                        <h2>***NOME DO PRODUTO***</h2>
+                        <p class="produto-descricao">***DESCRIÇÃO DO PRODUTO (curta)***</p>
+
+                        <p class="preco-antigo">***PRECO ANTIGO***</p> <!-- só aparece quando está em promoção -->
+                        <p class="preco">PRECO PROMOCAO</p>
+                        <p class="preco-detalhe">
+                            por dia / unidade
+                            <span class="status indisponivel">Disponível</span>
+                        </p>
+                        <p class="estoque">ESTOQUE</p>
+
+                        <a href="" class="botao-ver">
+                            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 17L17 7M8 7h9v9" />
+                            </svg>
+                            Ver equipamento
+                        </a>
+                    </div>
+                </article>
+                <!-- ===== fim do card ===== -->
+
+                <article class="produto">
+                    <a href="<?= BASE_URL ?>/pages/produto.php?id=2" class="produto-foto">
+                        <img src="<?= BASE_URL ?>/assets/imgs/equipamentos/sem-imagem.svg" alt="Compactador de solo">
+                    </a>
+
+                    <div class="produto-info">
+                        <p class="produto-tipo">Compactação • CSM</p>
+                        <h2>Compactador de solo</h2>
+                        <p class="produto-descricao">CS 70 • Impacto de 1.400 kgf</p>
+
+                        <p class="preco">R$ 145,00</p>
+                        <p class="preco-detalhe">
+                            por dia / unidade
+                            <span class="status disponivel">Disponível</span>
+                        </p>
+                        <p class="estoque">10 unidades disponíveis</p>
+
+                        <a href="<?= BASE_URL ?>/pages/produto.php?id=2" class="botao-ver">
+                            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7 17L17 7M8 7h9v9" />
+                            </svg>
+                            Ver equipamento
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+        </section>
+
+    </div>
+
+</form>
+
+<?php require_once __DIR__ . "/../includes/footer.php"; ?>

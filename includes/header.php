@@ -9,6 +9,9 @@ $usuario = $_SESSION["usuario"] ?? ["nome" => "Visitante", "perfil" => "CLIENTE"
 
 $titulo = $titulo ?? "Devisate Construções";
 
+$cssExtra = $cssExtra ?? null;
+
+
 $menus = [
     "CLIENTE" => [
         ["Dashboard", "home.php"],
@@ -19,13 +22,13 @@ $menus = [
     ],
     "GERENTE" => [
         ["Dashboard", "home.php"],
-        ["Equipamentos", "equipamentos.php"],
+        ["Catálogo", "catalogo.php"],
         ["Locações", "locacoes.php"],
         ["Manutenções", "manutencoes.php"],
     ],
     "ADMIN" => [
         ["Dashboard", "home.php"],
-        ["Equipamentos", "equipamentos.php"],
+        ["Catálogo", "catalogo.php"],
         ["Locações", "locacoes.php"],
         ["Manutenções", "manutencoes.php"],
         ["Relatórios", "relatorios.php"],
@@ -39,11 +42,11 @@ $itens = $menus[$perfil] ?? $menus["CLIENTE"];
 date_default_timezone_set("America/Sao_Paulo");
 
 $hora = date("H");
-$saudacao = ($hora>=00 && $hora<6) ? "Boa madrugada" : (($hora>=6 && $hora<13) ? "Bom dia" : (($hora>=13 && $hora<=18) ? "Boa Tarde" : "Boa noite"));
+$saudacao = ($hora>=00 && $hora<6) ? "Boa madrugada" : (($hora>=6 && $hora<13) ? "Bom dia" : (($hora>=13 && $hora<18) ? "Boa Tarde" : "Boa noite"));
 
 
 $meses = [
-    1 => "janeiro",
+    "janeiro",
     "fevereiro",
     "março",
     "abril",
@@ -56,7 +59,7 @@ $meses = [
     "novembro",
     "dezembro"
 ];
-$dataHoje = date("d") . " de " . $meses[(int) date("n")] . " de " . date("Y");
+$dataHoje = date("d") . " de " . $meses[(int) date("n")-1] . " de " . date("Y");
 
 $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
 ?>
@@ -72,6 +75,11 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/painel.css">
+    <?php if($cssExtra):?>
+        <?php foreach($cssExtra as $css): ?>
+        <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/<?= $css ?>">
+            <?php endforeach; ?>
+    <?php endif;?>
 </head>
 
 <body>
