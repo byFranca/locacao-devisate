@@ -20,11 +20,15 @@ require_once __DIR__ . "/../../config/app.php";
 <body class="pagina-erro">
 
     <main class="caixa-erro">
-        <div class="codigo-erro">404</div>
-        <h1>Página não encontrada</h1>
-        <p class="texto-erro">O endereço que você tentou acessar não existe ou foi movido.</p>
+        <div class="erro-pg">
 
-        <a href="<?= BASE_URL ?>/index.php" class="botao">Voltar ao início</a>
+            <div class="codigo-erro">404</div>
+            <h1>Página não encontrada</h1>
+            <img src="<?= BASE_URL ?>/assets/imgs/b.png" alt="">
+            <p class="texto-erro">O endereço que você tentou acessar não existe ou foi movido.</p>
+            <a href="<?= BASE_URL ?>/index.php" class="botao">Voltar ao início</a>
+        </div>
+
     </main>
 
 </body>
