@@ -31,6 +31,7 @@ $estados = [
     <title>Criar conta | Devisate Construções</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">
 </head>
 

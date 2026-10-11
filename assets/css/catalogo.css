@@ -14,14 +14,14 @@
     align-items: center;
     gap: 10px;
     padding: 0 16px;
-    background-color: #101623;
-    border: 1px solid #2A3243;
+    background-color: #1B2232;
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
     color: #707D94;
 }
 
 .busca:focus-within {
-    border-color: #F48236;
+    border-color: var(--cor-destaque);
 }
 
 .busca input {
@@ -32,7 +32,7 @@
     outline: none;
     font-family: inherit;
     font-size: 15px;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 .busca input::placeholder {
@@ -51,22 +51,22 @@
 .ordenar {
     padding: 0 40px 0 18px;
 
-    background-color: #141A27;
+    background-color: var(--cor-fundo-claro);
     background-position: right 16px center;
-    border: 1px solid #2A3243;
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
 
     font-family: inherit;
     font-size: 14px;
     font-weight: bold;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 
     cursor: pointer;
 }
 
 .ordenar:focus {
     outline: none;
-    border-color: #F48236;
+    border-color: var(--cor-destaque);
 }
 
 /* ========== Estrutura: filtros + resultados ========== */
@@ -90,8 +90,8 @@
 
     padding: 20px;
 
-    background-color: #141A27;
-    border: 1px solid #2A3243;
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
     border-radius: 14px;
 }
 
@@ -121,26 +121,25 @@
     gap: 10px;
 
     font-size: 14px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
     cursor: pointer;
 }
 
 .item-categoria input {
     width: 16px;
     height: 16px;
-    accent-color: #F48236;
+    accent-color: var(--cor-destaque);
 }
 
 .filtro-campo {
     padding: 10px 14px;
-
-    background-color: #101623;
-    border: 1px solid #2A3243;
+    background-color: #1B2232;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
 }
 
 .filtro-campo:focus-within {
-    border-color: #F48236;
+    border-color: var(--cor-destaque);
 }
 
 .filtro-campo label {
@@ -148,7 +147,7 @@
     margin-bottom: 2px;
 
     font-size: 12px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .filtro-campo select,
@@ -163,12 +162,12 @@
     font-family: inherit;
     font-size: 15px;
     font-weight: bold;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 .filtro-campo option {
-    background-color: #141A27;
-    color: #F5F6FA;
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-texto-principal);
 }
 
 .filtros .botao {
@@ -187,16 +186,16 @@
 
     padding: 10px;
 
-    border: 1px solid #2A3243;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
 
     font-size: 14px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .botao-limpar:hover {
-    border-color: #F48236;
-    color: #F5F6FA;
+    border-color: var(--cor-destaque);
+    color: var(--cor-texto-principal);
     text-decoration: none;
 }
 
@@ -223,7 +222,7 @@
 }
 
 .resultados-topo strong {
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 .lista-produtos {
@@ -241,15 +240,15 @@
 
     padding: 14px;
 
-    background-color: #141A27;
-    border: 1px solid #2A3243;
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
     border-radius: 14px;
 
     transition: border-color 0.2s;
 }
 
 .produto:hover {
-    border-color: rgba(244, 130, 54, 0.6);
+    border-color: var(--cor-destaque-borda-hover);
 }
 
 .produto-foto {
@@ -293,7 +292,7 @@
     margin-bottom: 14px;
 
     font-size: 13px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .preco-antigo {
@@ -307,7 +306,7 @@
     font-size: 28px;
     font-weight: bold;
     line-height: 1.1;
-    color: #F48236;
+    color: var(--cor-destaque);
 }
 
 .preco-detalhe {
@@ -336,11 +335,11 @@
 }
 
 .status.disponivel {
-    color: #3ecf8e;
+    color: var(--cor-sucesso);
 }
 
 .status.indisponivel {
-    color: #ff7b7b;
+    color: var(--cor-erro);
 }
 
 .estoque {
@@ -360,15 +359,15 @@
 
     padding: 10px;
 
-    border: 1px solid #2A3243;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
 
     font-size: 14px;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 .botao-ver:hover {
-    border-color: #F48236;
+    border-color: var(--cor-destaque);
     text-decoration: none;
 }
 
@@ -404,15 +403,15 @@
 .paginacao a {
     padding: 9px 16px;
 
-    background-color: #141A27;
-    border: 1px solid #2A3243;
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
 
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 .paginacao a:hover {
-    border-color: #F48236;
+    border-color: var(--cor-destaque);
     text-decoration: none;
 }
 

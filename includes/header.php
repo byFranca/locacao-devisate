@@ -74,6 +74,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
     <title><?= htmlspecialchars($titulo) ?> | Devisate Construções</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/painel.css">
     <?php if($cssExtra):?>
         <?php foreach($cssExtra as $css): ?>

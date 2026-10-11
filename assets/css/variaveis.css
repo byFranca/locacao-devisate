@@ -1,0 +1,38 @@
+:root {
+    /* ========== Fundos ========== */
+    --cor-fundo-escuro: #0B0E16;
+    --cor-fundo-claro: #141A27;
+    
+    --cor-fundo-destaque: #1B2232;
+    --cor-borda: #2A3243;
+
+    /* ========== Textos ========== */
+    --cor-texto-principal: #F5F6FA;
+    --cor-texto-secundario: #A3AEC2;
+    --cor-texto-apagado: #707D94;
+
+    /* ========== Destaque ========== */
+    --cor-destaque: #F48236;
+    --cor-destaque-hover: #f7964f;
+    --cor-destaque-suave: rgba(244, 130, 54, 0.12);
+    --cor-destaque-borda: rgba(244, 130, 54, 0.45);
+    --cor-destaque-borda-hover: rgba(244, 130, 54, 0.6);
+    --cor-destaque-brilho: rgba(244, 130, 54, 0.14);
+
+    /* ========== Status ========== */
+    --cor-sucesso: #3ecf8e;
+    --cor-sucesso-fundo: rgba(62, 207, 142, 0.1);
+    --cor-sucesso-texto: #d4f5e6;
+
+    --cor-erro: #ff6b6b;
+    --cor-erro-fundo: rgba(255, 107, 107, 0.1);
+    --cor-erro-texto: #ffd5d5;
+
+
+    /* ========== Fundos compostos ========== */
+    --fundo-body:
+        radial-gradient(ellipse at 50% 115%, var(--cor-destaque-brilho), transparent 55%),
+        linear-gradient(180deg, var(--cor-fundo-escuro) 0%, var(--cor-fundo-claro) 100%);
+    --fundo-topo: rgba(11, 14, 22, 0.95);
+
+}

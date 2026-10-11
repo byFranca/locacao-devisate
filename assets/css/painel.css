@@ -15,16 +15,16 @@ body {
 
     font-family: "Barlow", Arial, sans-serif;
     font-size: 15px;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 
     background:
-        radial-gradient(ellipse at 50% 115%, rgba(244, 130, 54, 0.14), transparent 55%),
-        linear-gradient(180deg, #0B0E16 0%, #141A27 100%);
+        radial-gradient(ellipse at 50% 115%, var(--cor-destaque-brilho), transparent 55%),
+        linear-gradient(180deg, var(--cor-fundo-escuro) 0%, var(--cor-fundo-claro) 100%);
     background-attachment: fixed;
 }
 
 a {
-    color: #F48236;
+    color: var(--cor-destaque);
     text-decoration: none;
 }
 
@@ -49,8 +49,7 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 10;
-
-    background-color: rgba(11, 14, 22, 0.95);
+    background-color: var(--fundo-topo);
     border-bottom: 1px solid #1B2232;
 }
 
@@ -73,7 +72,7 @@ a:hover {
     gap: 10px;
     flex-shrink: 0;
 
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 .logo:hover {
@@ -95,7 +94,7 @@ a:hover {
 .logo-texto small {
     font-size: 9px;
     letter-spacing: 2px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 /* menu */
@@ -118,30 +117,30 @@ a:hover {
     border: 1px solid transparent;
     border-radius: 8px;
 
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
     white-space: nowrap;
 }
 
 .menu a:hover {
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
     text-decoration: none;
 }
 
 .menu a.ativo {
-    background-color: rgba(244, 130, 54, 0.12);
-    border-color: rgba(244, 130, 54, 0.45);
-    color: #F5F6FA;
+    background-color: var(--cor-destaque-suave);
+    border-color: var(--cor-destaque-borda);
+    color: var(--cor-texto-principal);
 }
 
 .contador {
     padding: 1px 7px;
 
-    background-color: #F48236;
+    background-color: var(--cor-destaque);
     border-radius: 10px;
 
     font-size: 11px;
     font-weight: bold;
-    color: #0B0E16;
+    color: var(--cor-fundo-escuro);
 }
 
 /* data */
@@ -185,22 +184,22 @@ a:hover {
 
 .usuario-info span {
     font-size: 11px;
-    color: #F48236;
+    color: var(--cor-destaque);
 }
 
 .botao-sair {
     padding: 7px 14px;
 
-    border: 1px solid #2A3243;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
 
     font-size: 14px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .botao-sair:hover {
-    border-color: #F48236;
-    color: #F5F6FA;
+    border-color: var(--cor-destaque);
+    color: var(--cor-texto-principal);
     text-decoration: none;
 }
 
@@ -210,17 +209,17 @@ a:hover {
     display: none;
 
     background: none;
-    border: 1px solid #2A3243;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
     padding: 7px;
 
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
     cursor: pointer;
 }
 
 .botao-menu.aberto{
-    border: 1px solid #F48236;
-    background: #141A27;
+    border: 1px solid var(--cor-destaque);
+    background: var(--cor-fundo-claro);
 }
 
 /* ========== Conteúdo ========== */
@@ -247,7 +246,7 @@ a:hover {
     font-size: 11px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #F48236;
+    color: var(--cor-destaque);
 }
 
 .cabecalho-pagina h1 {
@@ -258,25 +257,25 @@ a:hover {
 
 .subtitulo {
     margin-top: 6px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .botao {
     padding: 11px 20px;
 
-    background-color: #F48236;
+    background-color: var(--cor-destaque);
     border: none;
     border-radius: 8px;
 
     font-weight: bold;
-    color: #0B0E16;
+    color: var(--cor-fundo-escuro);
     white-space: nowrap;
 
     transition: background-color 0.2s;
 }
 
 .botao:hover {
-    background-color: #f7964f;
+    background-color: var(--cor-destaque-hover);
     text-decoration: none;
 }
 
@@ -310,7 +309,7 @@ a:hover {
 }
 
 .rodape-conteudo a:hover {
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 /* ========== Telas menores ========== */
@@ -337,7 +336,7 @@ a:hover {
         flex-direction: column;
         padding: 12px 24px 16px;
 
-        background-color: #0B0E16;
+        background-color: var(--cor-fundo-escuro);
         border-bottom: 1px solid #1B2232;
     }
 

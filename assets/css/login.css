@@ -11,17 +11,17 @@ html {
 body {
     font-family: "Barlow", Arial, sans-serif;
     font-size: 15px;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 
     /* fundo escuro com um brilho laranja bem leve embaixo */
     background:
-        radial-gradient(ellipse at 50% 115%, rgba(244, 130, 54, 0.14), transparent 55%),
-        linear-gradient(180deg, #0B0E16 0%, #141A27 100%);
+        radial-gradient(ellipse at 50% 115%, var(--cor-destaque-brilho), transparent 55%),
+        linear-gradient(180deg, var(--cor-fundo-escuro) 0%, var(--cor-fundo-claro) 100%);
     background-attachment: fixed;
 }
 
 a {
-    color: #F48236;
+    color: var(--cor-destaque);
     text-decoration: none;
 }
 
@@ -88,7 +88,7 @@ a:hover {
 .logo small {
     font-size: 9px;
     letter-spacing: 2px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .logo img {
@@ -102,7 +102,7 @@ a:hover {
     font-size: 11px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #F48236;
+    color: var(--cor-destaque);
 }
 
 .titulo-grande {
@@ -119,7 +119,7 @@ a:hover {
     margin-bottom: 32px;
 
     line-height: 1.55;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 /* card das etapas */
@@ -127,9 +127,7 @@ a:hover {
 .card-etapas {
     max-width: 440px;
     padding: 20px;
-
-    background-color: rgba(20, 26, 39, 0.7);
-    border: 1px solid #2A3243;
+    background-color: var(--funco-card-etapas);
     border-radius: 14px;
 }
 
@@ -147,7 +145,7 @@ a:hover {
 }
 
 .card-topo .icone {
-    color: #F48236;
+    color: var(--cor-destaque);
 }
 
 .etapas {
@@ -173,10 +171,10 @@ a:hover {
     align-items: center;
 
     background-color: #1B2232;
-    border: 1px solid #2A3243;
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
 
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .etapa .icone {
@@ -185,13 +183,13 @@ a:hover {
 }
 
 .etapa.ativa {
-    border-color: #F48236;
-    color: #F48236;
+    border-color: var(--cor-destaque);
+    color: var(--cor-destaque);
 }
 
 .legenda {
     font-size: 12px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 /* selo de baixo */
@@ -204,13 +202,13 @@ a:hover {
     margin-bottom: 6px;
 
     font-size: 13px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .selo .icone {
     width: 16px;
     height: 16px;
-    color: #3ecf8e;
+    color: var(--cor-sucesso);
 }
 
 .nota {
@@ -277,7 +275,7 @@ a:hover {
     margin-bottom: 26px;
 
     font-size: 14px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 /* mensagens */
@@ -293,15 +291,15 @@ a:hover {
 }
 
 .erro {
-    background-color: rgba(255, 107, 107, 0.1);
-    border-color: #ff6b6b;
-    color: #ffd5d5;
+    background-color: var(--cor-erro-fundo);
+    border-color: var(--cor-erro);
+    color: var(--cor-erro-texto);
 }
 
 .sucesso {
-    background-color: rgba(62, 207, 142, 0.1);
-    border-color: #3ecf8e;
-    color: #d4f5e6;
+    background-color: var(--cor-sucesso-fundo);
+    border-color: var(--cor-sucesso);
+    color: var(--cor-sucesso-texto);
 }
 
 /* formulário */
@@ -318,19 +316,19 @@ form h2 {
     font-size: 11px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #F48236;
+    color: var(--cor-destaque);
 }
 
 .campo {
     padding: 10px 14px;
 
-    background-color: #101623;
-    border: 1px solid #2A3243;
+    background-color: #1B2232;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
 }
 
 .campo:focus-within {
-    border-color: #F48236;
+    border-color: var(--cor-destaque);
 }
 
 .campo label {
@@ -338,7 +336,7 @@ form h2 {
     margin-bottom: 2px;
 
     font-size: 12px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .campo input,
@@ -352,7 +350,7 @@ form h2 {
 
     font-family: inherit;
     font-size: 15px;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 .campo input::placeholder {
@@ -360,8 +358,8 @@ form h2 {
 }
 
 .campo option {
-    background-color: #141A27;
-    color: #F5F6FA;
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-texto-principal);
 }
 
 .dica {
@@ -374,8 +372,8 @@ form h2 {
 
 /* o autopreenchimento do Chrome pinta o campo de branco, isso corrige */
 .campo input:-webkit-autofill {
-    -webkit-box-shadow: 0 0 0 40px #101623 inset;
-    -webkit-text-fill-color: #F5F6FA;
+    -webkit-box-shadow: 0 0 0 40px #1B2232 inset;
+    -webkit-text-fill-color: var(--cor-texto-principal);
 }
 
 /* senha com o olhinho */
@@ -396,7 +394,7 @@ form h2 {
 }
 
 .senha-olho button:hover {
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 /* dois campos lado a lado */
@@ -436,14 +434,14 @@ form h2 {
     align-items: center;
     gap: 8px;
 
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
     cursor: pointer;
 }
 
 .opcoes input {
     width: 16px;
     height: 16px;
-    accent-color: #F48236;
+    accent-color: var(--cor-destaque);
 }
 
 /* botão */
@@ -457,21 +455,21 @@ form h2 {
 
     padding: 11px 20px;
 
-    background-color: #F48236;
+    background-color: var(--cor-destaque);
     border: none;
     border-radius: 8px;
 
     font-family: inherit;
     font-size: 15px;
     font-weight: bold;
-    color: #0B0E16;
+    color: var(--cor-fundo-escuro);
 
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
 .botao:hover {
-    background-color: #f7964f;
+    background-color: var(--cor-destaque-hover);
 }
 
 /* aviso e links de baixo */
@@ -481,7 +479,7 @@ form h2 {
     padding: 14px 16px;
 
     background-color: #1B2232;
-    border: 1px solid #2A3243;
+    border: 1px solid var(--cor-borda);
     border-radius: 8px;
 }
 
@@ -493,12 +491,12 @@ form h2 {
 
 .aviso p {
     font-size: 12.5px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .link-conta {
     margin-top: 20px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .link-conta a {
@@ -516,7 +514,7 @@ form h2 {
 }
 
 .rodape a:hover {
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
 }
 
 /* ========== Celular e tablet ========== */
@@ -590,7 +588,7 @@ form h2 {
     font-size: 120px;
     font-weight: bold;
     line-height: 1;
-    color: #F48236;
+    color: var(--cor-destaque);
 }
 
 .caixa-erro h1 {
@@ -601,7 +599,7 @@ form h2 {
 
 .texto-erro {
     margin-bottom: 24px;
-    color: #A3AEC2;
+    color: var(--cor-texto-secundario);
 }
 
 .caixa-erro .botao {

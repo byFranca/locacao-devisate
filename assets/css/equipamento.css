@@ -1,17 +1,17 @@
 .btn-voltar{
     align-self: center;
     padding: 12.5px 16px;
-    color: #F5F6FA;
+    color: var(--cor-texto-principal);
     text-align: center;
     border-radius: 8px ;
-    border: 1px solid #2A3243;
-    background-color: #1B2232;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo-destaque);
 
 }
 .btn-voltar:hover{
     
-    background-color: #242D43 ;
-    border: 1px solid #F48236;
+    background-color: var(--cor-borda) ;
+    border: 1px solid var(--cor-destaque);
     text-decoration: none;
 }
 .container{
@@ -34,7 +34,7 @@
 
 .erro h3 {
     font-size: 100px;
-    color: #ff6600;
+    color: var(--cor-destaque);
     position: absolute;
     top: 50%;
     left: 50%;
