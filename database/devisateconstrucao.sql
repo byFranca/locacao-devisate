@@ -230,10 +230,13 @@ SELECT
     e.id_categoria,
     c.nome AS categoria,
     e.id_marca,
-    m.nome AS marca
+    m.nome AS marca,
+    ie.caminho as imagem
 FROM equipamentos e
 JOIN categorias c ON c.id_categoria = e.id_categoria
 JOIN marcas m     ON m.id_marca = e.id_marca
-LEFT JOIN vw_promocoes_ativas p 
+LEFT JOIN vw_promocoes_ativas p
 ON p.id_equipamento = e.id_equipamento
-WHERE e.ativo = 1;
+LEFT JOIN imagem_equipamentos ie
+ON e.id_equipamento = ie.id_equipamento 
+WHERE e.ativo = 1 and (ie.ordem is null or ie.ordem = 1);
