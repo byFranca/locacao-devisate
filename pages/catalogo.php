@@ -117,19 +117,29 @@ require_once __DIR__ . "/../includes/header.php";
         <section class="resultados">
 
             <div class="resultados-topo">
-                <span><strong>**quantidade encontrada**</strong> equipamentos encontrados</span>
+                <span><strong><?= htmlspecialchars(count($equipamentos)) ?>  </strong>   equipamento(s) encontrado(s)</span>
                 <span>Diárias por unidade</span>
             </div>
 
             <div class="lista-produtos">
+                <?php if (empty($equipamentos)): ?>
+                    <p class="sem-resultados">Nenhum equipamento encontrado.</p>
+                <?php endif; ?>
 
                 <!-- ===== CARD (repete para cada equipamento) ===== -->
                 <?php if ($equipamentos):
-                    foreach ($equipamentos as $equipamento): ?>
+                    foreach ($equipamentos as $equipamento):
+                        $disponivel = $equipamento["estoque"] > 0;
+                        $imagemUrl = ($equipamento["imagem"]) ? $equipamento["imagem"] : "../assets/imgs/b.png";
+                        $linkEquipamento = BASE_URL . "/pages/equipamento.php?id=". (int) $equipamento["id_equipamento"];
+                        // Ryan, vc pode mudar isso aqui dependendo de como voce for fazer a pagina de produto, blz?
 
-                        <article class="produto">
-                            <a href="" class="produto-foto">
-                                <img src="" alt="ola">
+                    ?>
+
+
+                        <article class="produto <?= ($disponivel) ? "" : "esgotado" ?>">
+                            <a href="<?= $linkEquipamento ?>" class="produto-foto">
+                                <img src="<?= $imagemUrl ?>" alt="<?= $equipamento["nome"] ?>">
                             </a>
 
                             <div class="produto-info">
@@ -155,7 +165,7 @@ require_once __DIR__ . "/../includes/header.php";
                                 <span class="status indisponivel">Indisponível</span>
                                 </p>
                             <?php endif; ?>
-                            <a href="" class="botao-ver">
+                            <a href="<?= $linkEquipamento ?>" class="botao-ver">
                                 <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M7 17L17 7M8 7h9v9" />
                                 </svg>

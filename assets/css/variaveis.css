@@ -43,9 +43,9 @@
 
     /* ========== Fundos ========== */
     --cor-fundo-escuro: #F5F6FA;
-    --cor-fundo-claro: #dadada;
+    --cor-fundo-claro: #c0c0c0;
 
-    --cor-fundo-destaque: #bdbdbd;
+    --cor-fundo-destaque: #9b9b9b;
     --cor-borda: #b1b3b6;
 
     /* ========== Textos ========== */
@@ -67,7 +67,7 @@
     --cor-sucesso-texto: #0F4D2F;
 
     --cor-erro: #C62828;
-    --cor-erro-fundo: rgba(198, 40, 40, 0.08);
+    --cor-erro-fundo: rgba(198, 40, 40, 0.315);
     --cor-erro-texto: #8A1C14;
 
     /* ========== Fundos compostos ========== */
@@ -83,7 +83,7 @@
     --cor-destaque-suave: #8f47c04d;
     --cor-destaque-borda: #995dc2;
     --cor-destaque-borda-hover: #bc68f5;
-    --cor-destaque-brilho: rgba(111, 54, 244, 0.151);
+    --cor-destaque-brilho: rgba(111, 54, 244, 0.233);
 
 
 }

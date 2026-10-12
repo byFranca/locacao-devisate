@@ -14,7 +14,7 @@
     align-items: center;
     gap: 10px;
     padding: 0 16px;
-    background-color: var(--cor-fundo-destaque);
+    background-color: var(--cor-fundo-claro);
     border: 1px solid var(--cor-borda);
     border-radius: 10px;
     color: var(--cor-texto-apagado);
@@ -223,6 +223,7 @@
 
 .resultados-topo strong {
     color: var(--cor-texto-principal);
+    font-size: 16px;
 }
 
 .lista-produtos {
@@ -237,18 +238,16 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-
     padding: 14px;
-
     background-color: var(--cor-fundo-claro);
     border: 1px solid var(--cor-borda);
     border-radius: 14px;
-
-    transition: border-color 0.2s;
+    transition: 0.2s;
 }
 
 .produto:hover {
     border-color: var(--cor-destaque-borda-hover);
+    transform: scale(1.02);
 }
 
 .produto-foto {
@@ -284,6 +283,57 @@
     font-family: "Barlow Condensed", Arial, sans-serif;
     font-size: 22px;
     line-height: 1.1;
+}
+
+/* ========== Produto esgotado ========== */
+
+.produto.esgotado {
+    border-color: var(--cor-erro-fundo);
+    background-color: var(--cor-erro-fundo);
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.produto.esgotado:hover {
+    border-color: var(--cor-erro);
+}
+
+.produto.esgotado .produto-foto img {
+    opacity: 0.45;
+    filter: grayscale(0.6);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.produto.esgotado .produto-info h2,
+.produto.esgotado .produto-descricao,
+.produto.esgotado .produto-categoria {
+    color: var(--cor-texto-apagado);
+    text-decoration: line-through;
+}
+
+.produto.esgotado .preco,
+.produto.esgotado .preco-antigo {
+    color: var(--cor-texto-apagado);
+    text-decoration: line-through;
+}
+
+.produto.esgotado .botao-ver {
+    color: var(--cor-texto-apagado);
+    border-color: var(--cor-borda);
+    pointer-events: none;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.sem-resultados{
+    background-color: var(--cor-erro-fundo);
+    color: var(--cor-erro-texto);
+    padding: 20px 30px;
+    border-radius: 10px;
+    border-left: 5px solid var(--cor-erro);
+    border-right: 5px solid var(--cor-erro);
+    
 }
 
 .produto-descricao {
