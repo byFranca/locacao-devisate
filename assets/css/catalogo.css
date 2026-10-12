@@ -17,7 +17,7 @@
     background-color: var(--cor-fundo-destaque);
     border: 1px solid var(--cor-borda);
     border-radius: 10px;
-    color: #707D94;
+    color: var(--cor-texto-apagado);
 }
 
 .busca:focus-within {
@@ -36,7 +36,7 @@
 }
 
 .busca input::placeholder {
-    color: #707D94;
+    color: var(--cor-texto-apagado);
 }
 
 
@@ -106,7 +106,7 @@
     font-size: 11px;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #707D94;
+    color: var(--cor-texto-apagado);
 }
 
 .lista-categorias {
@@ -218,7 +218,7 @@
     margin-bottom: 16px;
 
     font-size: 13px;
-    color: #707D94;
+    color: var(--cor-texto-apagado);
 }
 
 .resultados-topo strong {
@@ -269,22 +269,20 @@
 
 .produto-info {
     flex: 1;
-
     display: flex;
     flex-direction: column;
     padding: 0 4px 4px;
 }
 
 .produto-categoria {
-    font-size: 12px;
-    color: #707D94;
+    font-size: 16px;
+    color: var(--cor-texto-secundario);
 }
 
 .produto-info h2 {
     margin: 4px 0;
-
     font-family: "Barlow Condensed", Arial, sans-serif;
-    font-size: 26px;
+    font-size: 22px;
     line-height: 1.1;
 }
 
@@ -297,7 +295,7 @@
 
 .preco-antigo {
     font-size: 12px;
-    color: #707D94;
+    color: var(--cor-texto-apagado);
     text-decoration: line-through;
 }
 
@@ -317,7 +315,7 @@
     margin-top: 2px;
 
     font-size: 12px;
-    color: #707D94;
+    color: var(--cor-texto-apagado);
 }
 
 .status {
@@ -346,7 +344,7 @@
     margin: 6px 0 16px;
 
     font-size: 12px;
-    color: #707D94;
+    color: var(--cor-texto-apagado);
 }
 
 .botao-ver {
@@ -383,7 +381,7 @@
 }
 
 .produto.esgotado .botao-ver {
-    color: #707D94;
+    color: var(--cor-texto-apagado);
     pointer-events: none;
 }
 
@@ -397,7 +395,7 @@
     margin-top: 28px;
 
     font-size: 13px;
-    color: #707D94;
+    color: var(--cor-texto-apagado);
 }
 
 .paginacao a {

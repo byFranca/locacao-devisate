@@ -2,6 +2,7 @@
 require_once __DIR__ . "/../includes/auth.php";
 require_once __DIR__ . "/../repositories/CategoriaRepository.php";
 require_once __DIR__ . "/../repositories/MarcaRepository.php";
+require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
 
 
 $titulo = "Catálogo de equipamentos";
@@ -11,8 +12,10 @@ $cssExtra = [
 
 $categoriaRepository = new CategoriaRepository();
 $marcaRepository = new MarcaRepository();
-$marcas = $marcaRepository->buscarTodas(); 
+$equipamentoRepository = new EquipamentoRepository();
+$marcas = $marcaRepository->buscarTodas();
 $categorias = $categoriaRepository->buscarTodas();
+$equipamentos = $equipamentoRepository->buscarTodos();
 
 require_once __DIR__ . "/../includes/header.php";
 ?>
@@ -61,7 +64,7 @@ require_once __DIR__ . "/../includes/header.php";
                     </label>
 
                     <?php
-                    
+
                     if ($categorias):
                         foreach ($categorias as $categoria): ?>
                             <label class="item-categoria">
@@ -79,7 +82,7 @@ require_once __DIR__ . "/../includes/header.php";
                 <select id="marca" name="marca">
                     <option value="">Todas as marcas</option>
                     <?php
-                    
+
                     if ($marcas):
                         foreach ($marcas as $marca): ?>
                             <option value="<?= htmlspecialchars($marca["id_marca"]) ?>"><?= htmlspecialchars($marca["nome"]) ?> </option>
@@ -121,59 +124,50 @@ require_once __DIR__ . "/../includes/header.php";
             <div class="lista-produtos">
 
                 <!-- ===== CARD (repete para cada equipamento) ===== -->
-                <article class="produto">
-                    <a href="" class="produto-foto">
-                        <img src="" alt="ola">
-                    </a>
+                <?php if ($equipamentos):
+                    foreach ($equipamentos as $equipamento): ?>
 
-                    <div class="produto-info">
-                        <p class="produto-categoria">***CATEGORIA DO PRODUTO***</p>
-                        <h2>***NOME DO PRODUTO***</h2>
-                        <p class="produto-descricao">***DESCRIÇÃO DO PRODUTO (curta)***</p>
+                        <article class="produto">
+                            <a href="" class="produto-foto">
+                                <img src="" alt="ola">
+                            </a>
 
-                        <p class="preco-antigo">***PRECO ANTIGO***</p> <!-- só aparece quando está em promoção -->
-                        <p class="preco">PRECO PROMOCAO</p>
-                        <p class="preco-detalhe">
-                            por dia / unidade
-                            <span class="status indisponivel">Disponível</span>
-                        </p>
-                        <p class="estoque">ESTOQUE</p>
+                            <div class="produto-info">
+                                <p class="produto-categoria"><?= $equipamento["categoria"] ?> • <?= $equipamento["marca"] ?></p>
+                                <h2><?= htmlspecialchars($equipamento["nome"]) ?></h2>
+                                <p class="produto-descricao"><?= htmlspecialchars($equipamento["descricao"]) ?></p>
 
-                        <a href="" class="botao-ver">
-                            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M7 17L17 7M8 7h9v9" />
-                            </svg>
-                            Ver equipamento
-                        </a>
-                    </div>
-                </article>
+                                <?php if (!is_null($equipamento["preco_promocao"])): ?>
+                                    <p class="preco-antigo">R$ <?= htmlspecialchars($equipamento["preco_dia"]) ?></p> <!-- só aparece quando está em promoção -->
+                                    <p class="preco">R$ <?= htmlspecialchars($equipamento["preco_promocao"]) ?></p>
+                                <?php else: ?>
+                                    <p class="preco">R$ <?= htmlspecialchars($equipamento["preco_dia"]) ?></p>
+                                <?php endif; ?>
+
+                                <p class="preco-detalhe">
+                                    por dia / unidade
+                                    <?php if ($equipamento["estoque"] > 0): ?>
+                                        <span class="status disponivel">Disponível</span>
+                                </p>
+
+                                <p class="estoque"><?= htmlspecialchars($equipamento["estoque"]) ?> unidade(s) disponível(is)</p>
+                            <?php else: ?>
+                                <span class="status indisponivel">Indisponível</span>
+                                </p>
+                            <?php endif; ?>
+                            <a href="" class="botao-ver">
+                                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M7 17L17 7M8 7h9v9" />
+                                </svg>
+                                Ver equipamento
+                            </a>
+                            </div>
+                        </article>
+
+                <?php endforeach;
+                endif; ?>
                 <!-- ===== fim do card ===== -->
 
-                <article class="produto">
-                    <a href="<?= BASE_URL ?>/pages/equipamento.php?id=2" class="produto-foto">
-                        <img src="<?= BASE_URL ?>/assets/imgs/equipamentos/sem-imagem.svg" alt="Compactador de solo">
-                    </a>
-
-                    <div class="produto-info">
-                        <p class="produto-tipo">Compactação • CSM</p>
-                        <h2>Compactador de solo</h2>
-                        <p class="produto-descricao">CS 70 • Impacto de 1.400 kgf</p>
-
-                        <p class="preco">R$ 145,00</p>
-                        <p class="preco-detalhe">
-                            por dia / unidade
-                            <span class="status disponivel">Disponível</span>
-                        </p>
-                        <p class="estoque">10 unidades disponíveis</p>
-
-                        <a href="<?= BASE_URL ?>/pages/equipamento.php?id=2" class="botao-ver">
-                            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M7 17L17 7M8 7h9v9" />
-                            </svg>
-                            Ver equipamento
-                        </a>
-                    </div>
-                </article>
             </div>
 
         </section>

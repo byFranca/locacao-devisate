@@ -189,3 +189,22 @@ LEFT JOIN (
     GROUP BY id_equipamento
 ) man ON man.id_equipamento = e.id_equipamento
 WHERE e.ativo = TRUE;
+
+
+CREATE VIEW vw_mostrar_equipamentos AS 
+select 
+    e.id_equipamento AS id_equipamento,
+    e.nome AS nome,
+    e.descricao AS descricao,
+    e.modelo AS modelo,
+    e.preco_dia AS preco_dia,
+    e.preco_promocional AS preco_promocao,
+    e.quantidade_total AS estoque,
+    c.nome AS categoria,
+    m.nome AS marca
+from ((equipamentos e
+join categorias c
+    on((e.id_categoria = c.id_categoria))) 
+join marcas m 
+    on((e.id_marca = m.id_marca)))
+order by e.id_equipamento;

@@ -24,4 +24,11 @@ class EquipamentoRepository
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function buscarTodos() {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT * FROM vw_mostrar_equipamentos;";
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll();
+    }
 }
