@@ -17,7 +17,7 @@
 .container{
     width: 100%;
     display: flex;
-    justify-content: center ;
+    justify-content: space-between;
 }
 .erro {
     
@@ -41,4 +41,8 @@
     transform: translate(-50%, -50%);
     z-index: 1;
     margin: 0;
+}
+
+p,li{
+    color: var(--cor-texto-secundario);
 }
