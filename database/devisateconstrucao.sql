@@ -191,20 +191,49 @@ LEFT JOIN (
 WHERE e.ativo = TRUE;
 
 
-CREATE VIEW vw_mostrar_equipamentos AS 
-select 
-    e.id_equipamento AS id_equipamento,
-    e.nome AS nome,
-    e.descricao AS descricao,
-    e.modelo AS modelo,
-    e.preco_dia AS preco_dia,
-    e.preco_promocional AS preco_promocao,
+CREATE TABLE promocoes (
+    id_promocao       INT           AUTO_INCREMENT,
+    id_equipamento    INT           NOT NULL,
+    preco_promocional DECIMAL(10,2) NOT NULL,
+    data_inicio       DATE          NOT NULL,
+    data_fim          DATE          NOT NULL,
+    ativo             BOOLEAN       NOT NULL DEFAULT TRUE,
+
+    CONSTRAINT pk_promocoes PRIMARY KEY (id_promocao),
+    CONSTRAINT fk_promocoes_equipamentos
+        FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento),
+    CONSTRAINT ck_promocoes_preco CHECK (preco_promocional >= 0),
+    CONSTRAINT ck_promocoes_datas CHECK (data_fim >= data_inicio)
+);
+
+ALTER TABLE equipamentos
+    DROP COLUMN preco_promocional,
+    DROP COLUMN promocao_inicio,
+    DROP COLUMN promocao_fim;
+
+
+CREATE VIEW vw_promocoes_ativas as
+SELECT id_equipamento, preco_promocional AS preco_promocao
+    FROM promocoes
+    WHERE ativo = 1
+    AND CURRENT_DATE BETWEEN data_inicio AND data_fim;
+
+CREATE OR REPLACE VIEW vw_mostrar_equipamentos AS
+SELECT
+    e.id_equipamento,
+    e.nome,
+    e.descricao,
+    e.modelo,
+    e.preco_dia,
+    p.preco_promocao,
     e.quantidade_total AS estoque,
+    e.id_categoria,
     c.nome AS categoria,
+    e.id_marca,
     m.nome AS marca
-from ((equipamentos e
-join categorias c
-    on((e.id_categoria = c.id_categoria))) 
-join marcas m 
-    on((e.id_marca = m.id_marca)))
-order by e.id_equipamento;
+FROM equipamentos e
+JOIN categorias c ON c.id_categoria = e.id_categoria
+JOIN marcas m     ON m.id_marca = e.id_marca
+LEFT JOIN vw_promocoes_ativas p 
+ON p.id_equipamento = e.id_equipamento
+WHERE e.ativo = 1;
