@@ -10,29 +10,55 @@ $cssExtra = [
     "catalogo.css",
 ];
 
+$filtro = [
+    "busca" => $_GET["busca"] ?? "",
+    "ordem" => $_GET["ordem"] ?? "",
+    "categorias" => $_GET["categorias"] ?? "",
+    "marca" => $_GET["marca"] ?? "",
+    "preco_max" => $_GET["preco_max"] ?? "",
+    "somente_disponiveis" => $_GET["somente_disponiveis"] ?? "",
+
+];
+
+if(!is_array($filtro["categorias"])){
+    $filtro["categorias"] = [];
+}
+
+$ordensPermitidas = [
+    "id_equipamento",
+    "maior_preco",
+    "menor_preco",
+    "nome",
+];
+
+if(!in_array($filtro["ordem"], $ordensPermitidas, true)){
+    $filtro["ordem"] = "id_produto";
+}
+
 $categoriaRepository = new CategoriaRepository();
 $marcaRepository = new MarcaRepository();
 $equipamentoRepository = new EquipamentoRepository();
 $marcas = $marcaRepository->buscarTodas();
 $categorias = $categoriaRepository->buscarTodas();
-$equipamentos = $equipamentoRepository->buscarTodos();
+$equipamentos = $equipamentoRepository->filtrar($filtro);
+
 
 require_once __DIR__ . "/../includes/header.php";
 ?>
 
 <div class="cabecalho-pagina">
-    <div>
+    <div>  
         <p class="etiqueta">Sua obra, em movimento</p>
         <h1>Catálogo de equipamentos</h1>
         <p class="subtitulo">Equipamentos revisados e prontos para cada etapa da sua obra.</p>
     </div>
-    <?php if($perfil=='ADMIN'):?>
+    <?php if($perfil=='ADMIN' || $perfil =="GERENTE"):?>
         <a href="<?= BASE_URL ?>/pages/criarEquipamento.php" class="botao">+ Adicionar locação</a>
     <?php endif;?>
 </div>
 
 <!-- um formulário só (GET): busca, ordenação e filtros -->
-<form action="<?= BASE_URL ?>/pages/catalogo.php" method="GET">
+<form action="catalogo.php" method="GET">
 
     <div class="barra-busca">
         <div class="busca">
@@ -44,6 +70,7 @@ require_once __DIR__ . "/../includes/header.php";
         </div>
 
         <select name="ordem" class="ordenar" aria-label="Ordenar por">
+            <option value="id_produto">Nenhum</option>
             <option value="menor_preco">Menor preço</option>
             <option value="maior_preco">Maior preço</option>
             <option value="nome">Nome (A–Z)</option>
@@ -61,22 +88,22 @@ require_once __DIR__ . "/../includes/header.php";
                 <p class="titulo-grupo">Categorias</p>
 
                 <div class="lista-categorias">
-                    <label class="item-categoria">
-                        <input type="checkbox" name="todas" value="todas" checked>
-                        Todas as categorias
-                    </label>
-
-                    <?php
-
-                    if ($categorias):
-                        foreach ($categorias as $categoria): ?>
+                    <?php if ($categorias): ?>
+                        <?php foreach ($categorias as $categoria): ?>
                             <label class="item-categoria">
-                                <input type="checkbox" name="<?= htmlspecialchars($categoria["nome"]) ?>" value="<?= htmlspecialchars($categoria["id_categoria"]) ?>">
+                                <input
+                                    type="checkbox"
+                                    name="categorias[]"
+                                    value="<?= (int) $categoria["id_categoria"] ?>"
+                                    <?= in_array(
+                                        (int) $categoria["id_categoria"],
+                                        array_map("intval", $_GET["categorias"] ?? []),
+                                        true
+                                    ) ? "checked" : "" ?>>
                                 <?= htmlspecialchars($categoria["nome"]) ?>
                             </label>
-                    <?php endforeach;
-                    endif; ?>
-
+                        <?php endforeach; ?>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -120,7 +147,7 @@ require_once __DIR__ . "/../includes/header.php";
         <section class="resultados">
 
             <div class="resultados-topo">
-                <span><strong><?= htmlspecialchars(count($equipamentos)) ?>  </strong>   equipamento(s) encontrado(s)</span>
+                <span><strong><?= htmlspecialchars(count($equipamentos)) ?> </strong> equipamento(s) encontrado(s)</span>
                 <span>Diárias por unidade</span>
             </div>
 
@@ -134,10 +161,10 @@ require_once __DIR__ . "/../includes/header.php";
                     foreach ($equipamentos as $equipamento):
                         $disponivel = $equipamento["estoque"] > 0;
                         $imagemUrl = ($equipamento["imagem"]) ? $equipamento["imagem"] : "../assets/imgs/b.png";
-                        $linkEquipamento = BASE_URL . "/pages/equipamento.php?id=". (int) $equipamento["id_equipamento"];
+                        $linkEquipamento = BASE_URL . "/pages/equipamento.php?id=" . (int) $equipamento["id_equipamento"];
                         // Ryan, vc pode mudar isso aqui dependendo de como voce for fazer a pagina de produto, blz?
 
-                    ?>
+                ?>
 
 
                         <article class="produto <?= ($disponivel) ? "" : "esgotado" ?>">

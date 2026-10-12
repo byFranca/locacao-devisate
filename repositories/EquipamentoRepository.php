@@ -25,10 +25,94 @@ class EquipamentoRepository
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function buscarTodos() {
+    public function filtrar($filtro)
+    {
+        //que ngc diabolico vey, se alguem quiser deixar isso mais facil,
+        //fica a vontade kkkkk
         $pdo = Conexao::getInstancia();
-        $sql = "SELECT * FROM vw_mostrar_equipamentos;";
-        $stmt = $pdo->query($sql);
+        $sql = "SELECT * FROM vw_mostrar_equipamentos
+        WHERE 1 = 1";
+
+        $parametros = [];
+
+        // parte do nome
+        $busca = $filtro["busca"] ?? "";
+
+        if (is_string($busca) && trim($busca) !== "") {
+            $busca = trim($busca);
+
+            $sql .= " AND (
+                nome LIKE :busca_nome
+                OR marca LIKE :busca_marca
+                OR modelo LIKE :busca_modelo
+            )";
+
+            $termo = "%" . $busca . "%";
+            $parametros["busca_nome"] = $termo;
+            $parametros["busca_marca"] = $termo;
+            $parametros["busca_modelo"] = $termo;
+        }
+
+        //parte da marca
+
+        if ($filtro["marca"] !== "") {
+            $sql .= " AND marca = :marca";
+            $parametros["marca"] = $filtro["marca"];
+        }
+
+        // categoria
+        $categorias = $filtro["categorias"] ?? [];
+        if (!empty($categorias)) {
+            $parametroCat = [];
+
+            foreach ($categorias as $i => $id) {
+                $chave = "categoria_" . $i;
+
+                $parametroCat[] = ":" . $chave;
+                $parametros[$chave] = $id;
+            }
+
+            $sql .= " AND id_categoria IN ("
+                . implode(", ", $parametroCat)
+                . ")";
+        }
+
+        //preco maximo
+
+        $precoMax = $filtro["preco_max"] ?? "";
+
+        if ($precoMax !== "" && is_numeric($precoMax) && $precoMax >= 0) {
+            $sql .= " AND COALESCE(preco_promocao, preco_dia) <= :preco_max";
+
+            $parametros["preco_max"] = $precoMax;
+        }
+
+        // se tem no estoque
+
+        if ($filtro["somente_disponiveis"] == 1) {
+            $sql .= " AND estoque > 0";
+        }
+
+        // ordem
+        $ordem = $filtro["ordem"] ?? "";
+
+        $ordensPermitidas = [
+            "id_equipamento" => "id_equipamento ASC",
+            "nome" => "nome ASC",
+            "menor_preco" => "COALESCE(preco_promocao, preco_dia) ASC",
+            "maior_preco" => "COALESCE(preco_promocao, preco_dia) DESC"
+        ];
+
+        if (isset($ordensPermitidas[$ordem])) {
+            $sql .= " ORDER BY " . $ordensPermitidas[$ordem];
+        } else {
+            $sql .= " ORDER BY id_equipamento ASC";
+        }
+
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($parametros);
+
         return $stmt->fetchAll();
     }
 }
