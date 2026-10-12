@@ -1,1 +1,12 @@
 ErrorDocument 404 /locacao-devisate/pages/errors/404.php
+ErrorDocument 403 /locacao-devisate/pages/errors/403.php
+
+<FilesMatch "^(.env|.env..|..sql|.*.pem)$">
+Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# quando quiserem ver algo nesses arquivos pela URL, é só comentar essa linha, blz?
+RewriteRule ^(config|includes|repositories|database)(/|$) - [F,L,NC]
+
