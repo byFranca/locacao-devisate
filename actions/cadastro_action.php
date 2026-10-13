@@ -130,12 +130,12 @@ $pdo = Conexao::getInstancia();
 $usuarioRepo = new UsuarioRepository();
 $clienteRepo = new ClienteRepository();
 
-//$senhaHash = password_hash($senha, PASSWORD_DEFAULT); por enuqanto é mais facil nao uar isso, Murilo
+$senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
 try {
     $pdo->beginTransaction();
 
-    $idUsuario = $usuarioRepo->criar($nome, $email, $senha);
+    $idUsuario = $usuarioRepo->criar($nome, $email, $senhaHash);
     $clienteRepo->criar($idUsuario, $cpfCnpj, $telefone, $endereco, $cidade, $estado);
 
     $pdo->commit();
