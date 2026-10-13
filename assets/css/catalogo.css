@@ -555,6 +555,10 @@
     }
 }
 
+.botao-filtros-mobile{
+    display: none;
+}
+
 @media (max-width: 560px) {
 
     .botao-filtros-mobile {
