@@ -240,3 +240,21 @@ ON p.id_equipamento = e.id_equipamento
 LEFT JOIN imagem_equipamentos ie
 ON e.id_equipamento = ie.id_equipamento 
 WHERE e.ativo = 1 and (ie.ordem is null or ie.ordem = 1);
+
+create or replace view vw_mostrar_clientes as
+SELECT
+    u.id_usuario,
+    u.nome,
+    u.email,
+    u.perfil,
+    u.ativo,
+    c.cpf_cnpj AS documento,
+    c.telefone,
+    c.cidade,
+    c.estado,
+    (SELECT COUNT(*) AS total_ativo
+		FROM usuarios
+		WHERE ativo = 1) as total_ativo
+FROM usuarios u
+LEFT JOIN clientes c
+    ON u.id_usuario = c.id_usuario;
