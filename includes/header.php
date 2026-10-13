@@ -67,7 +67,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
 ?>
 
 <!DOCTYPE html>
-<html lang="pt-BR" data-status="<?= htmlspecialchars($usuario["perfil"]) ?>">
+<html lang="pt-BR" data-status="<?= htmlspecialchars($perfil) ?>">
 
 <head>
     <meta charset="UTF-8">

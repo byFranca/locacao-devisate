@@ -171,7 +171,7 @@ require_once __DIR__ . "/../includes/header.php";
                 ?>
 
 
-                        <article class="produto <?= ($disponivel) ? "" : "esgotado" ?>">
+                        <article class="produto <?= ($disponivel) ? "" : "esgotado" ?> <?= ($perfil == "CLIENTE") ? "bloquear-click" : "" ?>">
                             <a href="<?= $linkEquipamento ?>" class="produto-foto">
                                 <img src="<?= $imagemUrl ?>" alt="<?= $equipamento["nome"] ?>">
                             </a>

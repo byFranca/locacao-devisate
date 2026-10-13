@@ -290,8 +290,7 @@
 .produto.esgotado {
     border-color: var(--cor-erro-fundo);
     background-color: var(--cor-erro-fundo);
-    pointer-events: none;
-    cursor: not-allowed;
+   
 }
 
 .produto.esgotado:hover {
@@ -301,8 +300,7 @@
 .produto.esgotado .produto-foto img {
     opacity: 0.45;
     filter: grayscale(0.6);
-    cursor: not-allowed;
-    pointer-events: none;
+   
 }
 
 .produto.esgotado .produto-info h2,
@@ -321,9 +319,13 @@
 .produto.esgotado .botao-ver {
     color: var(--cor-texto-apagado);
     border-color: var(--cor-borda);
-    pointer-events: none;
-    cursor: not-allowed;
+   
     text-decoration: line-through;
+}
+
+.bloquear-click{
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .sem-resultados{
@@ -432,7 +434,6 @@
 
 .produto.esgotado .botao-ver {
     color: var(--cor-texto-apagado);
-    pointer-events: none;
 }
 
 /* ========== Paginação ========== */
