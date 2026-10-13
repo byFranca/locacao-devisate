@@ -3,6 +3,10 @@ require_once __DIR__ . "/../includes/auth.php";
 require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
 exigirPerfil([]);
 
+if($_SESSION["usuario"]["perfil"]=="CLIENTE"){
+    header("Location: " . BASE_URL . "/pages/errors/404.php");
+}
+
 
 $equipamento = [
     'nome' => 'Não Encontrado',

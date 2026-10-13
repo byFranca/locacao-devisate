@@ -24,6 +24,22 @@ class EquipamentoRepository
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+        
+    public function buscarImagens($id){
+        $pdo = Conexao::getInstancia();
+        $sql= "SELECT * from imagem_equipamentos WHERE id_equipamento = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$id]);
+
+        return $stmt->fetchall(PDO::FETCH_ASSOC);
+    }
+    public function salvarImagem($id,$urlImagem){
+        $pdo = Conexao::getInstancia();
+        $sql = "INSERT INTO imagem_equipamentos (id_equipamento,caminho,ordem) VALUES (?,?,1)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$id, $urlImagem]);
+    }
+
 
     public function filtrar($filtro)
     {

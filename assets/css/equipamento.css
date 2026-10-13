@@ -15,8 +15,10 @@
     text-decoration: none;
 }
 .container{
+    margin-top: 24px;
     width: 100%;
     display: flex;
+    gap:24px;
     justify-content: space-between;
 }
 .erro {
@@ -45,4 +47,45 @@
 
 p,li{
     color: var(--cor-texto-secundario);
+}
+.card{
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    border-radius:12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    li{
+        line-height: 195%;
+    }
+
+    img{
+        width: 100%;
+        height: 335px;
+        object-fit: contain;
+    }
+
+}
+.card form{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 24px;
+}
+.dica{
+    background-color:#202D46 ;
+    padding: 16px;
+    border-radius: 8px;
+    h4{
+        color:#8FAFE8;
+        font-size: 14px;
+        font-weight: 600;
+    }
+}
+.column{
+   width: 100%;
+   display: flex;
+   gap: 24px;
+   flex-direction: column;
 }
