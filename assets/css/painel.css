@@ -57,7 +57,7 @@ a:hover {
 }
 
 .topo-conteudo {
-    max-width: 1280px;
+    max-width: 80%;
     height: 64px;
     margin: 0 auto;
     padding: 0 24px;
@@ -322,7 +322,7 @@ a:hover {
 
 /* ========== Telas menores ========== */
 
-@media (max-width: 1200px) {
+@media (max-width: 1615px) {
 
     .botao-menu {
         display: flex;

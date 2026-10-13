@@ -2,6 +2,7 @@
 :root {
 
     /* ========== Fundos ========== */
+    /* tema laranja - usuario*/
     --cor-fundo-escuro: #0B0E16;
     --cor-fundo-claro: #141A27;
 
@@ -75,8 +76,9 @@
     --fundo-topo: rgba(255, 255, 255, 0.92);
 }
 
-:root[data-status="GERENTE"] {
+:root[data-status="GERENTE"]{
     /* ========== Destaque ========== */
+    /* tema roxo - gerente*/
     --cor-destaque: #5a189a;                 /* fundos, bordas e ícones */
     --cor-destaque-texto: #7b2cbf;           /* laranja usado como COR DE TEXTO (links, preço...) */
     --cor-texto-sobre-destaque: #b9bdc9;     /* texto que fica em cima do laranja (botão, contador) */
@@ -86,5 +88,33 @@
     --cor-destaque-borda-hover: #bc68f5;
     --cor-destaque-brilho: rgba(111, 54, 244, 0.233);
 
-
 }
+
+:root[data-status="ADMIN"] {
+    /* ========== Destaque ========== */
+    /* tema rosa - admin*/
+    --cor-destaque: #ff2e8c;                 /* fundos, bordas e ícones */
+    --cor-destaque-texto: #ff2e8c;           /* laranja usado como COR DE TEXTO (links, preço...) */
+    --cor-texto-sobre-destaque: #D9E8DD;     /* texto que fica em cima do laranja (botão, contador) */
+    --cor-destaque-hover: #ff55a1;
+    --cor-destaque-suave: #e4187438;
+    --cor-destaque-borda: #db0063;
+    --cor-destaque-borda-hover: #f74092;
+    --cor-destaque-brilho: #ec278041;
+    
+}
+
+/*
+tema verde, só decide ai qual vai usar
+:root {
+    --cor-destaque: #008000;               
+    --cor-destaque-texto: #008000;      
+    --cor-texto-sobre-destaque: #D9E8DD;  
+    --cor-destaque-hover: #70e000;
+    --cor-destaque-suave: #00800038;
+    --cor-destaque-borda: #9ef01a;
+    --cor-destaque-borda-hover: #9fff3f;
+    --cor-destaque-brilho: #38b00038;
+    
+}
+

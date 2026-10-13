@@ -25,14 +25,16 @@ $menus = [
         ["Catálogo", "catalogo.php"],
         ["Locações", "locacoes.php"],
         ["Manutenções", "manutencoes.php"],
+        ["Perfil", "perfil.php"],
     ],
     "ADMIN" => [
         ["Dashboard", "home.php"],
         ["Catálogo", "catalogo.php"],
         ["Locações", "locacoes.php"],
         ["Manutenções", "manutencoes.php"],
-        ["Relatórios", "relatorios.php"],
-        ["Usuários", "usuarios.php"],
+        ["Equipamentos", "equipamentos.php"],
+        ["Usuários", "admin/usuarios.php"],
+        ["Perfil", "perfil.php"],
     ],
 ];
 
@@ -126,7 +128,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
             </div>
 
             <button type="button" id="botao-menu" class="botao-menu">
-                <img id="img-menu" src="../assets/imgs/menu_off.png" alt="">
+                <img id="img-menu" src="<?= BASE_URL ?>/assets/imgs/menu_off.png" alt="">
             </button>
 
         </div>

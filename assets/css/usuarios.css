@@ -1,0 +1,357 @@
+/* Página de clientes */
+
+.cabecalho-pagina .botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ========== Cartões de resumo ========== */
+
+.cartoes-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    margin: 28px 0 24px;
+}
+
+.cartao {
+    padding: 20px 22px;
+
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+}
+
+.cartao-titulo {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+}
+
+.cartao-numero {
+    margin: 6px 0 2px;
+
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 44px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.cartao-nota {
+    font-size: 12px;
+    color: var(--cor-texto-apagado);
+}
+
+.cartao.atraso {
+    border-color: var(--cor-destaque-borda);
+}
+
+.cartao.atraso .cartao-numero {
+    color: var(--cor-destaque-texto, var(--cor-destaque));
+}
+
+/* ========== Busca e filtros ========== */
+
+.barra-filtros {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.busca {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 16px;
+
+    background-color: var(--cor-fundo-escuro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+
+    color: var(--cor-texto-apagado);
+}
+
+.busca:focus-within {
+    border-color: var(--cor-destaque);
+}
+
+.busca input {
+    flex: 1;
+    padding: 13px 0;
+
+    background: none;
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--cor-texto-principal);
+}
+
+.busca input::placeholder {
+    color: var(--cor-texto-apagado);
+}
+
+/* select com setinha (a cor da seta fica fixa porque está dentro de uma imagem) */
+
+.seletor {
+    appearance: none;
+    padding: 0 40px 0 18px;
+    background-color: var(--cor-fundo-claro);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A94A8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--cor-texto-principal);
+    cursor: pointer;
+}
+
+.seletor:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
+}
+
+/* ========== Tabela ========== */
+
+.tabela-card {
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+}
+
+.tabela {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+}
+
+.tabela th {
+    padding: 14px 18px;
+
+    background-color: var(--cor-fundo-destaque);
+
+    font-size: 12px;
+    font-weight: normal;
+    text-align: left;
+    color: var(--cor-texto-secundario);
+}
+
+.tabela td {
+    padding: 14px 18px;
+
+    border-top: 1px solid var(--cor-borda);
+
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+    vertical-align: middle;
+}
+
+.tabela tbody tr:hover {
+    background-color: var(--cor-fundo-destaque);
+}
+
+.cliente-nome,
+.cliente-empresa,
+.contato-telefone,
+.contato-email {
+    display: block;
+}
+
+.cliente-nome {
+    font-size: 14px;
+    color: var(--cor-texto-principal);
+}
+
+.cliente-empresa,
+.contato-email {
+    color: var(--cor-texto-apagado);
+}
+
+.contato-telefone {
+    color: var(--cor-texto-secundario);
+}
+
+/* status */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.status.ativo {
+    color: var(--cor-sucesso);
+}
+
+.status.inativo {
+    color: var(--cor-erro);
+}
+
+.perfil {
+    align-items: center;
+    gap: 6px;
+}
+
+.perfil.cliente{
+    color: #F48236;
+}
+
+.perfil.gerente{
+    color: #7b2cbf;
+}
+
+.perfil.admin{
+    color: #ff2e8c;
+}
+/* ações */
+
+.acoes {
+    white-space: nowrap;
+}
+
+.acoes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    color: var(--cor-destaque-texto, var(--cor-destaque));
+}
+
+.separador {
+    margin: 0 4px;
+    color: var(--cor-texto-apagado);
+}
+
+.icone.pequeno {
+    width: 13px;
+    height: 13px;
+}
+
+/* rodapé da tabela */
+
+.tabela-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-radius: 14px;
+
+    padding: 14px 18px;
+
+    border-top: 1px solid var(--cor-borda);
+
+    font-size: 13px;
+    color: var(--cor-texto-apagado);
+}
+
+.paginas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.paginas a {
+    color: var(--cor-destaque-texto, var(--cor-destaque));
+}
+
+.paginas .atual {
+    padding: 3px 10px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+
+    color: var(--cor-texto-principal);
+}
+
+.paginas .desativado {
+    color: var(--cor-texto-apagado);
+    pointer-events: none;
+}
+
+/* ========== Cliente em destaque ========== */
+
+.destaque-cliente {
+    margin-top: 24px;
+    padding: 24px;
+
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+}
+
+.destaque-cliente h2 {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 26px;
+    line-height: 1.1;
+}
+
+.destaque-sub {
+    margin-top: 4px;
+
+    font-size: 13px;
+    color: var(--cor-texto-apagado);
+}
+
+.destaque-lista {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 40px;
+
+    margin-top: 20px;
+    list-style: none;
+
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+}
+
+.destaque-lista .rotulo {
+    color: var(--cor-texto-apagado);
+}
+
+/* ========== Telas menores ========== */
+
+@media (max-width: 800px) {
+
+    .cartoes-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-filtros {
+        flex-direction: column;
+    }
+
+    .seletor {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .destaque-lista {
+        grid-template-columns: 1fr;
+    }
+
+    .tabela-rodape {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

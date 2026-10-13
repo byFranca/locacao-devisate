@@ -30,4 +30,11 @@ class UsuarioRepository
 
         return (int) $pdo->lastInsertId();
     }
+
+    public function bucarTodos(){
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT * FROM vw_mostrar_clientes;";
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll();
+    }
 }
