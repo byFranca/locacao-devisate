@@ -7,9 +7,9 @@ console.log(imgMenu.getAttribute("src"))
 botaoMenu.addEventListener("click", function () {
     topo.classList.toggle("aberto");
     botaoMenu.classList.toggle("aberto");
-    if(imgMenu.getAttribute("src") == "../assets/imgs/menu_off.png"){
-        imgMenu.setAttribute("src", "../assets/imgs/menu_on.png");
-    }else{
-        imgMenu.setAttribute("src", "../assets/imgs/menu_off.png");
-    }
+    //if(imgMenu.getAttribute("src") == "../assets/imgs/menu_off.png"){
+      //  imgMenu.setAttribute("src", "../assets/imgs/menu_on.png");
+    //}else{
+     //   imgMenu.setAttribute("src", "../assets/imgs/menu_off.png");
+    //}
 });

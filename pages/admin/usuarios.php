@@ -109,60 +109,61 @@ require_once __DIR__ . "/../../includes/header.php";
         <span><?= count($usuarios) ?></span>
     </div>
 
-    <div class="tabela-rolagem">
-        <table class="tabela">
+    <?php if (empty($usuarios)): ?>
+        <p class="sem-resultados">Nenhum equipamento encontrado.</p>
+    <?php else: ?>
 
-            <thead>
-                <tr>
-                    <th scope="col">Cliente / empresa</th>
-                    <th scope="col">CPF / CNPJ</th>
-                    <th scope="col">Contato</th>
-                    <th scope="col">Cidade</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">perfil</th>
-                    <th scope="col">Ações</th>
-                </tr>
-            </thead>
+        <div class="tabela-rolagem">
+            <table class="tabela">
 
-            <tbody>
+                <thead>
+                    <tr>
+                        <th scope="col">Cliente / empresa</th>
+                        <th scope="col">CPF / CNPJ</th>
+                        <th scope="col">Contato</th>
+                        <th scope="col">Cidade</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">perfil</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
 
-                <?php if (empty($usuarios)): ?>
-                    <p class="sem-resultados">Nenhum equipamento encontrado.</p>
-                <?php endif; ?>
+                <tbody>
 
-                <!-- ===== LINHA (repete para cada cliente) ===== -->
-                <?php if ($usuarios):
-                    foreach ($usuarios as $usuario): ?>
-                        <tr>
-                            <td>
-                                <strong class="cliente-nome"><?= htmlspecialchars($usuario["nome"] ?? "") ?></strong>
-                            </td>
-                            <td><?= htmlspecialchars(formatarDocumento($usuario["documento"]) ?? "") ?></td>
-                            <td>
-                                <span class="contato-telefone"><?= htmlspecialchars($usuario["telefone"] ?? "") ?></span>
-                                <span class="contato-email"><?= htmlspecialchars($usuario["email"] ?? "") ?></span>
-                            </td>
-                            <td><?= htmlspecialchars($usuario["cidade"] ?? "") ?>/<?= htmlspecialchars($usuario["estado"] ?? "") ?></td>
-                            <td><span class="status <?= htmlspecialchars($usuario["ativo"] == 1 ? "ativo" : "inativo" ?? "ativo") ?>"><?= htmlspecialchars($usuario["ativo"] == 1 ? "ATIVO" : "INATIVO" ?? "")  ?></span ></td>
-                            <td class="perfil <?= htmlspecialchars(strtolower($usuario["perfil"])) ?>"><?= htmlspecialchars($usuario["perfil"] ?? "") ?></td>
-                            <td class="acoes">
-                                <a href="<?= BASE_URL ?>/pages/usuario_editar.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Editar</a>
-                                <span class="separador">·</span>
-                                <a href="<?= BASE_URL ?>/pages/usuario.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Detalhes
-                                    <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M7 17L17 7M8 7h9v9" />
-                                    </svg>
-                                </a>
-                            </td>
-                        </tr>
-                <?php endforeach;
-                endif; ?>
-                <!-- ===== fim da linha ===== -->
+                    <!-- ===== LINHA (repete para cada cliente) ===== -->
+                    <?php if ($usuarios):
+                        foreach ($usuarios as $usuario): ?>
+                            <tr>
+                                <td data-label="nome">
+                                    <strong class="cliente-nome"><?= htmlspecialchars($usuario["nome"] ?? "") ?></strong>
+                                </td>
+                                <td data-label="documento"><?= htmlspecialchars(formatarDocumento($usuario["documento"]) ?? "") ?></td>
+                                <td data-label="contato">
+                                    <span class="contato-email"><?= htmlspecialchars($usuario["email"] ?? "") ?></span>
+                                    <span class="contato-telefone"><?= htmlspecialchars($usuario["telefone"] ?? "") ?></span>
+                                </td>
+                                <td data-label="cidade"><?= htmlspecialchars($usuario["cidade"] ?? "") ?>/<?= htmlspecialchars($usuario["estado"] ?? "") ?></td>
+                                <td data-label="status"><span class="status <?= htmlspecialchars($usuario["ativo"] == 1 ? "ativo" : "inativo" ?? "ativo") ?>"><?= htmlspecialchars($usuario["ativo"] == 1 ? "ATIVO" : "INATIVO" ?? "")  ?></span></td>
+                                <td data-label="perfil" class="perfil <?= htmlspecialchars(strtolower($usuario["perfil"])) ?>"><?= htmlspecialchars($usuario["perfil"] ?? "") ?></td>
+                                <td data-label="acoes" class="acoes">
+                                    <a href="<?= BASE_URL ?>/pages/usuario_editar.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Editar</a>
+                                    <span class="separador">·</span>
+                                    <a href="<?= BASE_URL ?>/pages/usuario.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Detalhes
+                                        <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M7 17L17 7M8 7h9v9" />
+                                        </svg>
+                                    </a>
+                                </td>
+                            </tr>
+                    <?php endforeach;
+                    endif; ?>
+                    <!-- ===== fim da linha ===== -->
 
-            </tbody>
+                </tbody>
 
-        </table>
-    </div>
+            </table>
+        </div>
+    <?php endif; ?>
 
 </section>
 

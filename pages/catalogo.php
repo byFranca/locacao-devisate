@@ -20,7 +20,7 @@ $filtro = [
 
 ];
 
-if(!is_array($filtro["categorias"])){
+if (!is_array($filtro["categorias"])) {
     $filtro["categorias"] = [];
 }
 
@@ -31,7 +31,7 @@ $ordensPermitidas = [
     "nome",
 ];
 
-if(!in_array($filtro["ordem"], $ordensPermitidas, true)){
+if (!in_array($filtro["ordem"], $ordensPermitidas, true)) {
     $filtro["ordem"] = "id_produto";
 }
 
@@ -47,14 +47,14 @@ require_once __DIR__ . "/../includes/header.php";
 ?>
 
 <div class="cabecalho-pagina">
-    <div>  
+    <div>
         <p class="etiqueta">Sua obra, em movimento</p>
         <h1>Catálogo de equipamentos</h1>
         <p class="subtitulo">Equipamentos revisados e prontos para cada etapa da sua obra.</p>
     </div>
-    <?php if($perfil=='ADMIN' || $perfil =="GERENTE"):?>
+    <?php if ($perfil == 'ADMIN' || $perfil == "GERENTE"): ?>
         <a href="<?= BASE_URL ?>/pages/criarEquipamento.php" class="botao">+ Adicionar locação</a>
-    <?php endif;?>
+    <?php endif; ?>
 </div>
 
 <!-- um formulário só (GET): busca, ordenação e filtros -->
@@ -80,6 +80,10 @@ require_once __DIR__ . "/../includes/header.php";
     <div class="catalogo">
 
         <!-- ========== Filtros ========== -->
+        <button class="botao-filtros-mobile" type="button">
+            <svg class="icone"><!-- ícone de filtro --></svg>
+            Filtros
+        </button>
         <aside class="filtros">
 
             <h2>Refinar resultados</h2>
@@ -215,5 +219,14 @@ require_once __DIR__ . "/../includes/header.php";
     </div>
 
 </form>
+
+<script>
+    const btn = document.querySelector('.botao-filtros-mobile');
+    const filtros = document.querySelector('.filtros');
+
+    btn.addEventListener('click', () => {
+        filtros.classList.toggle('aberto');
+    });
+</script>
 
 <?php require_once __DIR__ . "/../includes/footer.php"; ?>
