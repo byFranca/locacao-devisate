@@ -20,16 +20,17 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
 <html lang="pt-BR">
 
 <head>
-    <title>Login | Devisate Construções</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta
-        name="description"
-        content="Conheça a Devisate Construções e seus serviços de locação de equipamentos para construção.">
 
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">
+    <title>Devisate Construções | Locação de equipamentos para obras</title>
+    <meta name="description" content="Locação profissional de equipamentos com segurança, disponibilidade e acompanhamento em um só lugar.">
+    <link rel="canonical" href="https://byfranca.helioho.st/">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">
 </head>
 
 <body>
