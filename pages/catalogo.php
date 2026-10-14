@@ -162,8 +162,9 @@ require_once __DIR__ . "/../includes/header.php";
 
                 <!-- ===== CARD (repete para cada equipamento) ===== -->
                 <?php if ($equipamentos):
-                    foreach ($equipamentos as $equipamento):
+                    foreach ($equipamentos as $equipamento):    
                         $disponivel = $equipamento["estoque"] > 0;
+                        $emPromocao = !is_null($equipamento["preco_promocao"]);
                         $imagemUrl = ($equipamento["imagem"]) ? $equipamento["imagem"] : "../assets/imgs/b.png";
                         $linkEquipamento = BASE_URL . "/pages/equipamento.php?id=" . (int) $equipamento["id_equipamento"];
                         // Ryan, vc pode mudar isso aqui dependendo de como voce for fazer a pagina de produto, blz?
@@ -171,9 +172,9 @@ require_once __DIR__ . "/../includes/header.php";
                 ?>
 
 
-                        <article class="produto <?= ($disponivel) ? "" : "esgotado" ?> <?= ($perfil == "CLIENTE") ? "bloquear-click" : "" ?>">
+                        <article class="produto <?= ($disponivel) ? "" : "esgotado" ?> <?= ($perfil == "CLIENTE") ? "bloquear-click" : "" ?> <?= $emPromocao ? "promocao" : "" ?>">
                             <a href="<?= $linkEquipamento ?>" class="produto-foto">
-                                <img src="<?= $imagemUrl ?>" alt="<?= $equipamento["nome"] ?>">
+                                <img loading="lazy" src="<?= $imagemUrl ?>" alt="<?= $equipamento["nome"] ?>">
                             </a>
 
                             <div class="produto-info">
