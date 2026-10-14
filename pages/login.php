@@ -24,13 +24,19 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Devisate Construções | Locação de equipamentos para obras</title>
-    <meta name="description" content="Locação profissional de equipamentos com segurança, disponibilidade e acompanhamento em um só lugar.">
+    <meta name="description" content="Locação de equipamentos com segurança, disponibilidade e acompanhamento em um só lugar.">
     <link rel="canonical" href="https://byfranca.helioho.st/">
 
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/assets/imgs/logo.png">
+    <meta property="og:title" content="Devisate Construções | Locação de equipamentos para obras">
+    <meta property="og:description" content="Locação de equipamentos com segurança, disponibilidade e acompanhamento em um só lugar.">
+    <meta property="og:image" content="https://byfranca.helioho.st/assets/imgs/logo.png">
+    <meta property="og:url" content="https://byfranca.helioho.st/">
+    <meta property="og:type" content="website">
 
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
-<link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">
 </head>
 
 <body>

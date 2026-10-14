@@ -28,8 +28,11 @@ $estados = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Criar conta | Devisate Construções</title>
+    <title>Cadastro de usuario | Locação de equipamentos para obras</title>
+    <meta name="description" content="Locação de equipamentos com segurança, disponibilidade e acompanhamento em um só lugar.">
+    <link rel="canonical" href="https://byfranca.helioho.st/">
 
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/assets/imgs/logo.png">
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">

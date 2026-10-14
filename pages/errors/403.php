@@ -13,6 +13,7 @@ require_once __DIR__ . "/../../config/app.php";
     <title>Pagina esquecida | Devisate Construções</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/assets/imgs/logo.png">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/variaveis.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/erros.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/login.css">
