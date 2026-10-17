@@ -16,18 +16,18 @@
     
 
     /* ========== Destaque ========== */
-    --cor-destaque: #F48236;                 /* fundos, bordas e ícones */
+    --cor-destaque: #fd7012;                 /* fundos, bordas e ícones */
     --cor-destaque-texto: #F48236;           /* laranja usado como COR DE TEXTO (links, preço...) */
     --cor-texto-sobre-destaque: #0B0E16;     /* texto que fica em cima do laranja (botão, contador) */
-    --cor-destaque-hover: #f7964f;
-    --cor-destaque-suave: rgba(244, 130, 54, 0.12);
-    --cor-destaque-borda: rgba(244, 130, 54, 0.45);
-    --cor-destaque-borda-hover: rgba(244, 130, 54, 0.6);
-    --cor-destaque-brilho: rgba(244, 130, 54, 0.14);
+    --cor-destaque-hover: #ee8032;
+    --cor-destaque-suave: rgba(255, 102, 0, 0.288);
+    --cor-destaque-borda: rgb(255, 102, 0);
+    --cor-destaque-borda-hover: rgb(224, 93, 6);
+    --cor-destaque-brilho: rgba(244, 130, 54, 0.356);
 
     /* ========== Status ========== */
     --cor-sucesso: #3ecf8e;
-    --cor-sucesso-fundo: rgba(62, 207, 142, 0.1);
+    --cor-sucesso-fundo: rgba(62, 207, 142, 0.205);
     --cor-sucesso-texto: #d4f5e6;
 
     --cor-erro: #ff6b6b;

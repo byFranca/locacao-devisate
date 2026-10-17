@@ -40,6 +40,11 @@ function formatarDocumento($documento)
 require_once __DIR__ . "/../../includes/header.php";
 ?>
 
+<?php $status = $_GET["mudar"] ?? "";
+if ($status == "ok"): ?>
+    <p class="alerta-sucesso">Perfil alterado com sucesso!!</p>
+<?php endif; ?>
+
 <div class="cabecalho-pagina">
     <div>
         <p class="etiqueta">Gestão de usuarios</p>
@@ -146,8 +151,16 @@ require_once __DIR__ . "/../../includes/header.php";
                                 <td data-label="status"><span class="status <?= htmlspecialchars($usuario["ativo"] == 1 ? "ativo" : "inativo" ?? "ativo") ?>"><?= htmlspecialchars($usuario["ativo"] == 1 ? "ATIVO" : "INATIVO" ?? "")  ?></span></td>
                                 <td data-label="perfil" class="perfil <?= htmlspecialchars(strtolower($usuario["perfil"])) ?>"><?= htmlspecialchars($usuario["perfil"] ?? "") ?></td>
                                 <td data-label="acoes" class="acoes">
-                                    <a href="<?= BASE_URL ?>/pages/usuario_editar.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Editar</a>
-                                    <span class="separador">·</span>
+                                    <button
+                                        type="button"
+                                        class="botao-editar-perfil"
+                                        data-id="<?= (int) $usuario["id_usuario"] ?>"
+                                        data-nome="<?= htmlspecialchars($usuario["nome"], ENT_QUOTES, "UTF-8") ?>"
+                                        data-perfil="<?= htmlspecialchars($usuario["perfil"], ENT_QUOTES, "UTF-8") ?>"
+                                        data-ativo="<?=  htmlspecialchars($usuario["ativo"], ENT_QUOTES, "UTF-8")?>">
+                                    
+                                        Editar perfil
+                                    </button>
                                     <a href="<?= BASE_URL ?>/pages/usuario.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Detalhes
                                         <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
                                             <path d="M7 17L17 7M8 7h9v9" />
@@ -168,4 +181,58 @@ require_once __DIR__ . "/../../includes/header.php";
 </section>
 
 
+<dialog id="modalPerfil" class="modal-perfil">
+    <form action="<?= BASE_URL ?>/actions/alterar_perfil_action.php"
+        method="POST">
+
+        <input type="hidden" name="id_usuario" id="idUsuario">
+
+        <div class="modal-cabecalho">
+            <div>
+                <p class="etiqueta">GESTÃO DE ACESSOS</p>
+                <h2>Alterar perfil</h2>
+            </div>
+
+            <button type="button"
+                id="fecharModal"
+                aria-label="Fechar janela">
+                X
+            </button>
+        </div>
+
+        <p>
+            Escolha o perfil que será atribuído a
+            <strong id="nomeUsuario"></strong>.
+        </p>
+
+        <label for="perfil">Novo perfil</label>
+
+        <select name="perfil" id="perfil" required>
+            <option value="CLIENTE">Cliente</option>
+            <option value="GERENTE">Gerente</option>
+            <option value="ADMIN">Administrador</option>
+        </select>
+
+        <select name="ativo" id="ativo">
+            <option value="1">ATIVO</option>
+            <option value="0">INATIVO</option>
+        </select>
+
+        <p class="modal-aviso" id="avisoPerfil" hidden>
+            Atenção: este perfil concede acesso administrativo ao sistema.
+        </p>
+
+        <div class="modal-acoes">
+            <button type="button" id="cancelarModal">
+                Cancelar
+            </button>
+
+            <button type="submit">
+                Salvar alterações
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script src="<?= BASE_URL ?>/assets/js/janelaUsuarios.js" defer></script>
 <?php require_once __DIR__ . "/../../includes/footer.php"; ?>

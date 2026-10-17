@@ -234,7 +234,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-
+    margin-left: 10px;
     color: var(--cor-destaque-texto, var(--cor-destaque));
 }
 
@@ -499,14 +499,13 @@
     .acoes {
         display: flex;
         align-items: center;
-        gap: 8px;
-
+        gap: 15px;
         margin-top: 12px;
         padding-top: 12px;
         border-top: 1px solid var(--cor-borda);
-
         white-space: normal;
         text-align: left;
+
     }
 
     .acoes::before {
@@ -566,4 +565,296 @@
     .paginas {
         justify-content: space-between;
     }
+}
+
+/* ========== Modal de alteração de perfil ========== */
+
+.botao-editar-perfil {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border: 1px solid var(--cor-destaque-borda);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--cor-destaque-texto, var(--cor-destaque));
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-editar-perfil:hover {
+    border-color: var(--cor-destaque-borda-hover);
+    background-color: var(--cor-fundo-escuro);
+    transform: translateY(-1px);
+}
+
+.botao-editar-perfil:active {
+    transform: translateY(0);
+}
+
+.botao-editar-perfil:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+.modal-perfil {
+    width: min(440px, calc(100% - 32px));
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    margin: auto;
+    padding: 30px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-texto-principal);
+
+    box-shadow: 0 24px 70px rgb(0 0 0 / 25%);
+}
+
+/* Centraliza a modal na tela */
+.modal-perfil[open] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+}
+
+/* Fundo escurecido */
+.modal-perfil::backdrop {
+    background: rgb(15 20 30 / 65%);
+    backdrop-filter: blur(4px);
+}
+
+/* Formulário */
+.modal-perfil form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Cabeçalho */
+.modal-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.modal-cabecalho h2 {
+    margin: 5px 0 0;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.modal-cabecalho .etiqueta {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--cor-destaque);
+}
+
+/* Botão de fechar */
+.modal-cabecalho button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+
+    background: transparent;
+    color: var(--cor-texto-secundario);
+
+    font-size: 27px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.modal-cabecalho button:hover {
+    background-color: var(--cor-fundo-escuro);
+    color: var(--cor-texto-principal);
+}
+
+/* Texto explicativo */
+.modal-perfil form > p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cor-texto-secundario);
+}
+
+.modal-perfil form > p strong {
+    color: var(--cor-texto-principal);
+}
+
+/* Rótulo do campo */
+.modal-perfil label {
+    margin-bottom: -10px;
+
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cor-texto-principal);
+}
+
+/* Seletor de perfil */
+.modal-perfil select {
+    width: 100%;
+    padding: 13px 14px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+    outline: none;
+
+    background-color: var(--cor-fundo-escuro);
+    color: var(--cor-texto-principal);
+
+    font-family: inherit;
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-perfil select:focus {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px rgb(244 130 54 / 15%);
+}
+
+/* Aviso para administrador */
+.modal-perfil .modal-aviso {
+    padding: 12px 14px;
+
+    border: 1px solid var(--cor-destaque-borda);
+    border-radius: 10px;
+
+    background-color: var(--cor-fundo-escuro);
+    color: var(--cor-erro);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Área dos botões */
+.modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+/* Estilo base dos botões */
+.modal-acoes button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 11px 18px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+/* Cancelar */
+.modal-acoes button[type="button"] {
+    background-color: transparent;
+    color: var(--cor-texto-secundario);
+}
+
+.modal-acoes button[type="button"]:hover {
+    background-color: var(--cor-fundo-escuro);
+    border-color: var(--cor-texto-apagado);
+    color: var(--cor-texto-principal);
+}
+
+/* Salvar alterações */
+.modal-acoes button[type="submit"] {
+    border-color: transparent;
+    background-color: var(--cor-destaque);
+    color: #fff;
+
+    box-shadow: 0 4px 10px rgb(0 0 0 / 10%);
+}
+
+.modal-acoes button[type="submit"]:hover {
+    filter: brightness(0.92);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgb(0 0 0 / 15%);
+}
+
+.modal-acoes button:active {
+    transform: translateY(0);
+}
+
+.modal-acoes button:focus-visible,
+.modal-cabecalho button:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .modal-perfil {
+        padding: 22px;
+        border-radius: 14px;
+    }
+
+    .modal-cabecalho h2 {
+        font-size: 23px;
+    }
+
+    .modal-acoes {
+        flex-direction: column-reverse;
+    }
+
+    .modal-acoes button {
+        width: 100%;
+    }
+}
+
+.alerta-sucesso{
+    justify-self: center;
+    align-self: center;
+    padding: 15px 10px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 15px;
+    background-color: var(--cor-sucesso-fundo);
+    border-radius: 10px;
+    border-right: 2px solid var(--cor-sucesso) ;
+    border-left: 2px solid var(--cor-sucesso) ;
+    color: var(--cor-sucesso-texto);
 }

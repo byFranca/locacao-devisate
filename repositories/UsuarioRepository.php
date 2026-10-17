@@ -37,4 +37,11 @@ class UsuarioRepository
         $stmt = $pdo->query($sql);
         return $stmt->fetchAll();
     }
+
+    function alterarPerfil($id, $perfilNovo, $ativoNovo){
+        $pdo = Conexao::getInstancia();
+        $sql = "UPDATE usuarios SET perfil = ? , ativo = ? WHERE id_usuario = ?;";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$perfilNovo, $ativoNovo, $id]);
+    }
 }
