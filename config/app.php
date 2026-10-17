@@ -1,6 +1,6 @@
 <?php
 $raizDoProjeto = dirname(__DIR__);
-if($raizDoProjeto === "C:\laragon\www\locacao-devisate"){
+if($raizDoProjeto === "C:\laragon\www\locacao-devisate" || $raizDoProjeto === 'C:\xampp\htdocs\locacao-devisate' ){
     define("BASE_URL", "/locacao-devisate");
 }else{
     define("BASE_URL", "");
@@ -9,3 +9,4 @@ if($raizDoProjeto === "C:\laragon\www\locacao-devisate"){
 ini_set("session.use_strict_mode", "1");
 ini_set("session.cookie_httponly", "1");
 ini_set("session.cookie_samesite", "Lax");
+

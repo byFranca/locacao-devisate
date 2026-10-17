@@ -8,8 +8,17 @@ $cssExtra = [
 ];
 
 require_once __DIR__ . "/../../repositories/UsuarioRepository.php";
+
+$filtro = [
+    "busca" => $_GET["busca"] ?? "",
+    "tipo" => $_GET["tipo"] ?? "",
+    "ativo" => $_GET["ativo"] ?? "",
+];
+
+
 $usuarioRepository = new UsuarioRepository();
-$usuarios = $usuarioRepository->bucarTodos();
+$usuarios = $usuarioRepository->filtrar($filtro);
+$dados = $usuarioRepository ->pegarDados();
 
 function formatarDocumento($documento)
 {
@@ -35,6 +44,9 @@ function formatarDocumento($documento)
 
     return $documento;
 }
+
+
+
 
 
 require_once __DIR__ . "/../../includes/header.php";
@@ -65,20 +77,20 @@ if ($status == "ok"): ?>
 
     <article class="cartao">
         <p class="cartao-titulo">usuarios cadastrados</p>
-        <p class="cartao-numero"><?= count($usuarios) ?></p>
+        <p class="cartao-numero"><?= $dados["total_usuarios"] ?></p>
         <p class="cartao-nota">Total de pessoas no sistema</p>
     </article>
 
     <article class="cartao">
         <p class="cartao-titulo">Cadastros ativos</p>
-        <p class="cartao-numero"><?= $usuarios[1]["total_ativos"] ?></p>
+        <p class="cartao-numero"><?= $dados["total_ativos"] ?? "0" ?></p>
         <p class="cartao-nota">Pessoas ativas</p>
     </article>
 
     <!-- a classe "atraso" deixa o cartão em laranja -->
     <article class="cartao atraso">
         <p class="cartao-titulo">Gerentes</p>
-        <p class="cartao-numero"><?= $usuarios[1]["total_gerentes"] ?></p>
+        <p class="cartao-numero"><?= $dados["total_gerentes"] ?? "0"?></p>
     </article>
 
 </section>
@@ -100,10 +112,10 @@ if ($status == "ok"): ?>
         <option value="pj">Pessoa jurídica</option>
     </select>
 
-    <select name="status" class="seletor" aria-label="Situação do cadastro" onchange="this.form.submit()">
-        <option value="todos">Todos</option>
-        <option value="ativos">Ativos</option>
-        <option value="inativos">Inativos</option>
+    <select name="ativo" class="seletor" aria-label="Situação do cadastro" onchange="this.form.submit()">
+        <option value="">Todos</option>
+        <option value="1">Ativos</option>
+        <option value="0">Inativos</option>
     </select>
 
 </form>
