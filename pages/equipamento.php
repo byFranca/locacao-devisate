@@ -31,7 +31,7 @@ $imagemPrincipal = $imagens[0] ?? null;
 
 
 $perfil = $_SESSION["usuario"]["perfil"];
-$podeEditar = in_array($perfil, ["ADMIN", "GERENTE"], true);
+$podeEditar = in_array($perfil, ["ADMIN", "GERENTE", "SUPER-ADMIN"], true);
 $mostrarFormulario = $podeEditar && !$imagemPrincipal;
 //ele só vai mostrar o formulario de enviar imagem se o cara for gerente ou adm
 // e tbm se o equipamento nao tiver uma imagem
@@ -109,7 +109,7 @@ require_once __DIR__ . "/../includes/header.php";
                             </span>
                         </label>
 
-                        <input type="file" name="imagem" id="imagem" accept="image/jpeg,image/png,image/webp" required>
+                        <input type="file" name="imagem" id="imagem" accept="image/jpeg, image/png, image/webp, image/jpg" required>
 
                         <div class="preview-container" id="preview-container">
                             <img src="" id="foto" alt="Pré-visualização da imagem">

@@ -3,7 +3,7 @@ require_once __DIR__ . "/../config/app.php";
 require_once __DIR__ . "/../config/conexao.php";
 require_once __DIR__ . "/../repositories/UsuarioRepository.php";
 require_once __DIR__ . "/../includes/auth.php";
-exigirPerfil(["ADMIN"]);
+exigirPerfil(["ADMIN", "SUPER-ADMIN"]);
 $perfisPermitidos = ["CLIENTE", "GERENTE", "ADMIN"];
 $ativosPermitidos = ["0", "1"];
 
@@ -36,6 +36,12 @@ if (!in_array($ativoNovo, $ativosPermitidos, true)) {
 }
 
 $usuarioRepository = new UsuarioRepository();
+$usurio = $usuarioRepository->buscarPorId($idUsuario);
+if($usurio["perfil"] == "SUPER-ADMIN"){
+    header("Location: " . BASE_URL . "/pages/admin/usuarios.php?erro=superAdm");
+    exit;
+}
+
 $usuarioRepository->alterarPerfil($idUsuario, $perfilNovo, $ativoNovo);
 
 header("Location: " . BASE_URL . "/pages/admin/usuarios.php?mudar=ok");

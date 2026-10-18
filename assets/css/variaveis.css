@@ -90,7 +90,22 @@
 
 }
 
-:root[data-status="ADMIN"] {
+:root[data-status="ADMIN"]{
+    /* ========== Destaque ========== */
+    /* tema rosa - admin*/
+    --cor-destaque: #ff2e8c;                 /* fundos, bordas e ícones */
+    --cor-destaque-texto: #ff2e8c;           /* laranja usado como COR DE TEXTO (links, preço...) */
+    --cor-texto-sobre-destaque: #D9E8DD;     /* texto que fica em cima do laranja (botão, contador) */
+    --cor-destaque-hover: #ff55a1;
+    --cor-destaque-suave: #e4187438;
+    --cor-destaque-borda: #db0063;
+    --cor-destaque-borda-hover: #f74092;
+    --cor-destaque-brilho: #ec278041;
+    
+}
+
+
+:root[data-status="SUPER-ADMIN"] {
     /* ========== Destaque ========== */
     /* tema rosa - admin*/
     --cor-destaque: #ff2e8c;                 /* fundos, bordas e ícones */

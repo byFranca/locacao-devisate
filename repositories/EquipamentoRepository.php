@@ -77,7 +77,7 @@ class EquipamentoRepository
         //parte da marca
 
         if ($filtro["marca"] !== "") {
-            $sql .= " AND marca = :marca";
+            $sql .= " AND id_marca = :marca";
             $parametros["marca"] = $filtro["marca"];
         }
 

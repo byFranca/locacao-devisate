@@ -221,9 +221,10 @@
     color: #7b2cbf;
 }
 
-.perfil.admin{
+.perfil.admin, .perfil.super-admin{
     color: #ff2e8c;
 }
+
 /* ações */
 
 .acoes {
@@ -857,4 +858,17 @@
     border-right: 2px solid var(--cor-sucesso) ;
     border-left: 2px solid var(--cor-sucesso) ;
     color: var(--cor-sucesso-texto);
+}
+
+
+.sem-resultados{
+    background-color: var(--cor-erro-fundo);
+    color: var(--cor-erro-texto);
+    padding: 20px 30px;
+    border-radius: 10px;
+    text-align: center;
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    
 }

@@ -36,6 +36,16 @@ $menus = [
         ["Usuários", "admin/usuarios.php"],
         ["Perfil", "perfil.php"],
     ],
+
+    "SUPER-ADMIN" => [
+        ["Dashboard", "home.php"],
+        ["Catálogo", "catalogo.php"],
+        ["Locações", "locacoes.php"],
+        ["Manutenções", "manutencoes.php"],
+        ["Equipamentos", "equipamentos.php"],
+        ["Usuários", "admin/usuarios.php"],
+        ["Perfil", "perfil.php"],
+    ],
 ];
 
 $perfil = $usuario["perfil"];
@@ -114,11 +124,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
             <div class="usuario">
                 <div class="usuario-info">
                     <strong><?= htmlspecialchars($usuario["nome"]) ?></strong>
-                    <?php if ($perfil === "ADMIN"): ?>
-                        <span>Administrador</span>
-                    <?php elseif ($perfil === "GERENTE"): ?>
-                        <span>Gerente</span>
-                    <?php endif; ?>
+                    <span><?= htmlspecialchars($perfil) ?></span>
                 </div>
 
                 <a href="<?= BASE_URL ?>/actions/logout.php" class="botao-sair">Sair</a>

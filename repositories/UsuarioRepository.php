@@ -18,6 +18,22 @@ class UsuarioRepository
         return $stmt->fetch();
     }
 
+    public function buscarPorId($id)
+    {
+        $pdo = Conexao::getInstancia();
+
+        $sql = "SELECT id_usuario, nome, senha, perfil
+                FROM usuarios
+                WHERE id_usuario = ?;";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$id]);
+
+        return $stmt->fetch();
+    }
+
+    
+
     public function criar($nome, $email, $senhaHash, $perfil = "CLIENTE")
     {
         $pdo = Conexao::getInstancia();

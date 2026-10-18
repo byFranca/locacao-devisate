@@ -378,7 +378,7 @@
     font-weight: bold;
     line-height: 1.1;
 
-    color: var(--cor-destaque-texto, var(--cor-destaque));
+    color: var(--cor-destaque-texto);
     overflow-wrap: anywhere;
 }
 

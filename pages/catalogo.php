@@ -52,7 +52,7 @@ require_once __DIR__ . "/../includes/header.php";
         <h1>Catálogo de equipamentos</h1>
         <p class="subtitulo">Equipamentos revisados e prontos para cada etapa da sua obra.</p>
     </div>
-    <?php if ($perfil == 'ADMIN' || $perfil == "GERENTE"): ?>
+    <?php if ($perfil == 'ADMIN' || $perfil == "GERENTE" || $perfil == "SUPER-ADMIN"): ?>
         <a href="<?= BASE_URL ?>/pages/criarEquipamento.php" class="botao">+ Adicionar locação</a>
     <?php endif; ?>
 </div>

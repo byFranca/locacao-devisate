@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . "/../../includes/auth.php";
-exigirPerfil(["ADMIN"]);
+exigirPerfil(["ADMIN", "SUPER-ADMIN"]);
 
 $titulo = "Usuarios";
 $cssExtra = [
@@ -15,10 +15,23 @@ $filtro = [
     "ativo" => $_GET["ativo"] ?? "",
 ];
 
+$optTipos = [
+    "pf" => "Pessoa física",
+    "pj" => "Pessoa juridica"
+];
+
+$optAtivos = [
+    "1" => "Ativos",
+    "0" => "Inativos"
+];
+
+$getBusca = $_GET["busca"] ?? "";
+$getTipo = $_GET["tipo"] ?? "";
+$getAtivo = $_GET["ativo"] ?? "";
 
 $usuarioRepository = new UsuarioRepository();
 $usuarios = $usuarioRepository->filtrar($filtro);
-$dados = $usuarioRepository ->pegarDados();
+$dados = $usuarioRepository->pegarDados();
 
 function formatarDocumento($documento)
 {
@@ -90,7 +103,7 @@ if ($status == "ok"): ?>
     <!-- a classe "atraso" deixa o cartão em laranja -->
     <article class="cartao atraso">
         <p class="cartao-titulo">Gerentes</p>
-        <p class="cartao-numero"><?= $dados["total_gerentes"] ?? "0"?></p>
+        <p class="cartao-numero"><?= $dados["total_gerentes"] ?? "0" ?></p>
     </article>
 
 </section>
@@ -103,16 +116,22 @@ if ($status == "ok"): ?>
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-4-4" />
         </svg>
-        <input type="search" name="busca" placeholder="Buscar cliente, CPF / CNPJ ou empresa" aria-label="Buscar cliente">
+        <input type="search" name="busca" placeholder="Buscar cliente, CPF / CNPJ ou empresa" aria-label="Buscar cliente" value="<?= htmlspecialchars($getBusca) ?>">
     </div>
 
     <select name="tipo" class="seletor" aria-label="Tipo de cliente" onchange="this.form.submit()">
+        <?php if ($getTipo !== "" && ($getTipo == "pf" || $getTipo == "pj")): ?>
+            <option value="<?= htmlspecialchars($getTipo) ?>"><?= htmlspecialchars($optTipos[$getTipo]) ?></option>
+        <?php endif; ?>
         <option value="">Todos os tipos</option>
         <option value="pf">Pessoa física</option>
         <option value="pj">Pessoa jurídica</option>
     </select>
 
     <select name="ativo" class="seletor" aria-label="Situação do cadastro" onchange="this.form.submit()">
+        <?php if ($getAtivo !== "" && ($getAtivo == "1" || $getAtivo == "0")): ?>
+            <option value="<?= htmlspecialchars($getAtivo) ?>"><?= htmlspecialchars($optAtivos[$getAtivo]) ?></option>
+        <?php endif; ?>
         <option value="">Todos</option>
         <option value="1">Ativos</option>
         <option value="0">Inativos</option>
@@ -127,7 +146,7 @@ if ($status == "ok"): ?>
     </div>
 
     <?php if (empty($usuarios)): ?>
-        <p class="sem-resultados">Nenhum equipamento encontrado.</p>
+        <p class="sem-resultados">Nenhum usuario encontrdo.</p>
     <?php else: ?>
 
         <div class="tabela-rolagem">
@@ -163,21 +182,25 @@ if ($status == "ok"): ?>
                                 <td data-label="status"><span class="status <?= htmlspecialchars($usuario["ativo"] == 1 ? "ativo" : "inativo" ?? "ativo") ?>"><?= htmlspecialchars($usuario["ativo"] == 1 ? "ATIVO" : "INATIVO" ?? "")  ?></span></td>
                                 <td data-label="perfil" class="perfil <?= htmlspecialchars(strtolower($usuario["perfil"])) ?>"><?= htmlspecialchars($usuario["perfil"] ?? "") ?></td>
                                 <td data-label="acoes" class="acoes">
-                                    <button
-                                        type="button"
-                                        class="botao-editar-perfil"
-                                        data-id="<?= (int) $usuario["id_usuario"] ?>"
-                                        data-nome="<?= htmlspecialchars($usuario["nome"], ENT_QUOTES, "UTF-8") ?>"
-                                        data-perfil="<?= htmlspecialchars($usuario["perfil"], ENT_QUOTES, "UTF-8") ?>"
-                                        data-ativo="<?=  htmlspecialchars($usuario["ativo"], ENT_QUOTES, "UTF-8")?>">
-                                    
-                                        Editar perfil
-                                    </button>
-                                    <a href="<?= BASE_URL ?>/pages/usuario.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Detalhes
-                                        <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path d="M7 17L17 7M8 7h9v9" />
-                                        </svg>
-                                    </a>
+                                    <?php if ($usuario["perfil"] !== "SUPER-ADMIN"): ?>
+                                        <button
+                                            type="button"
+                                            class="botao-editar-perfil"
+                                            data-id="<?= (int) $usuario["id_usuario"] ?>"
+                                            data-nome="<?= htmlspecialchars($usuario["nome"], ENT_QUOTES, "UTF-8") ?>"
+                                            data-perfil="<?= htmlspecialchars($usuario["perfil"], ENT_QUOTES, "UTF-8") ?>"
+                                            data-ativo="<?= htmlspecialchars($usuario["ativo"], ENT_QUOTES, "UTF-8") ?>">
+
+                                            Editar perfil
+                                        </button>
+
+
+                                        <a href="<?= BASE_URL ?>/pages/usuario.php?id=<?= htmlspecialchars($usuario["id_usuario"]) ?>">Detalhes
+                                            <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M7 17L17 7M8 7h9v9" />
+                                            </svg>
+                                        </a>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                     <?php endforeach;
