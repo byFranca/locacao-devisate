@@ -22,6 +22,7 @@ $ativoNovo = pegar("ativo");
 
 if($idUsuario == "" || $perfilNovo == "" || $ativoNovo == ""){
     header("Location: " . BASE_URL . "/pages/admin/usuarios.php");
+    exit;
 }
 
 if (!in_array($perfilNovo, $perfisPermitidos, true)) {

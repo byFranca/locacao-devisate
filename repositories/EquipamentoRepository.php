@@ -10,6 +10,7 @@ class EquipamentoRepository
 
         $sql = "SELECT
                     e.*,
+                    p.preco_promocional as preco_promocao,
                     c.nome AS categoria,
                     m.nome AS marca
                 FROM equipamentos e
@@ -17,6 +18,8 @@ class EquipamentoRepository
                     ON e.id_categoria = c.id_categoria
                 INNER JOIN marcas m
                     ON e.id_marca = m.id_marca
+				left join promocoes p
+                on e.id_equipamento = p.id_equipamento
                 WHERE e.id_equipamento = ?";
 
         $stmt = $pdo->prepare($sql);
@@ -24,16 +27,18 @@ class EquipamentoRepository
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
-        
-    public function buscarImagens($id){
+
+    public function buscarImagens($id)
+    {
         $pdo = Conexao::getInstancia();
-        $sql= "SELECT * from imagem_equipamentos WHERE id_equipamento = ?";
+        $sql = "SELECT * from imagem_equipamentos WHERE id_equipamento = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$id]);
 
         return $stmt->fetchall(PDO::FETCH_ASSOC);
     }
-    public function salvarImagem($id,$urlImagem){
+    public function salvarImagem($id, $urlImagem)
+    {
         $pdo = Conexao::getInstancia();
         $sql = "INSERT INTO imagem_equipamentos (id_equipamento,caminho,ordem) VALUES (?,?,1)";
         $stmt = $pdo->prepare($sql);

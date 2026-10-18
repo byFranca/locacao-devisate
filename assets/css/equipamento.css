@@ -1,91 +1,571 @@
-.btn-voltar{
-    align-self: center;
-    padding: 12.5px 16px;
+/* pagina do equipamento*/
+
+
+/* ========== Botões ========== */
+
+.btn-voltar,
+.botao-secundario {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 18px;
+    background-color: var(--cor-fundo-destaque);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 14px;
     color: var(--cor-texto-principal);
     text-align: center;
-    border-radius: 8px ;
-    border: 1px solid var(--cor-borda);
-    background-color: var(--cor-fundo-destaque);
-
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
 }
-.btn-voltar:hover{
-    
-    background-color: var(--cor-borda) ;
-    border: 1px solid var(--cor-destaque);
+
+.btn-voltar:hover,
+.botao-secundario:hover {
+    background-color: var(--cor-borda);
+    border-color: var(--cor-destaque);
     text-decoration: none;
 }
-.container{
-    margin-top: 24px;
+
+.btn-voltar {
+    align-self: center;
+}
+
+.card .botao {
+    align-self: flex-start;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 18px;
+
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.card .botao.desativado {
+    background-color: var(--cor-fundo-destaque);
+    color: var(--cor-texto-apagado);
+    cursor: not-allowed;
+}
+
+.card .botao-secundario {
+    align-self: flex-start;
+}
+
+/* ========== Mensagens ========== */
+
+.mensagem {
     width: 100%;
+    max-width: 520px;
+    margin: 0 auto 20px;
+    padding: 14px 20px;
+
+    border-left: 4px solid;
+    border-radius: 8px;
+
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.mensagem.errado {
+    background-color: var(--cor-erro-fundo);
+    border-color: var(--cor-erro);
+    color: var(--cor-erro-texto);
+}
+
+.mensagem.acerto {
+    background-color: var(--cor-sucesso-fundo);
+    border-color: var(--cor-sucesso);
+    color: var(--cor-sucesso-texto);
+}
+
+/* ========== Layout principal ========== */
+
+.container {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr) minmax(0, 1fr);
+
+    gap: 24px;
+    align-items: start;
+
+    width: 100%;
+    min-width: 0;
+    margin-top: 24px;
+}
+
+.column {
     display: flex;
-    gap:24px;
-    justify-content: space-between;
-}
-.erro {
-    
-    position: relative;
-    display: inline-block;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
 }
 
-.erro img {
-    display: block;
-    width: 800px;
-    opacity: 0.5;
-    filter: blur(4px);
-}
+/* ========== Cards ========== */
 
-.erro h3 {
-    font-size: 100px;
-    color: var(--cor-destaque);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 1;
-    margin: 0;
-}
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 
-p,li{
-    color: var(--cor-texto-secundario);
-}
-.card{
+    min-width: 0;
+    padding: 24px;
+
     background-color: var(--cor-fundo-claro);
     border: 1px solid var(--cor-borda);
-    border-radius:12px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    li{
-        line-height: 195%;
-    }
-
-    img{
-        width: 100%;
-        height: 335px;
-        object-fit: contain;
-    }
-
+    border-radius: 12px;
 }
-.card form{
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    gap: 24px;
+
+.card h2 {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: clamp(22px, 2.2vw, 26px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
-.dica{
-    background-color:#202D46 ;
+
+.card p,
+.card li {
+    color: var(--cor-texto-secundario);
+    overflow-wrap: anywhere;
+}
+
+.card ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.card li {
+    line-height: 1.8;
+}
+
+/* ========== Foto do equipamento ========== */
+
+.card-foto {
     padding: 16px;
+    gap: 14px;
+}
+
+.foto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    background-color: var(--cor-fundo-destaque);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Somente a imagem principal do equipamento */
+
+.foto>img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-legenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+
+    font-size: 13px;
+    color: var(--cor-texto-apagado);
+}
+
+.selo {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    color: var(--cor-texto-secundario);
+}
+
+.selo .icone {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--cor-sucesso);
+}
+
+/* ========== Formulário de foto ========== */
+
+.foto .form-foto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* Evita cortar o formulário pelo aspect-ratio da foto */
+
+.foto:has(.form-foto) {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    overflow: visible;
+}
+
+.upload-info {
+    max-width: 100%;
+    text-align: center;
+}
+
+.upload-info h3 {
+    margin-bottom: 6px;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.upload-info p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.upload-area {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    background-color: var(--cor-fundo-destaque);
+    border: 1px dashed var(--cor-borda);
     border-radius: 8px;
-    h4{
-        color:#8FAFE8;
-        font-size: 14px;
-        font-weight: 600;
+
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.upload-area:hover {
+    border-color: var(--cor-destaque);
+}
+
+.upload-area:focus-within {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+#nome-arquivo {
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+    overflow-wrap: anywhere;
+}
+
+.form-foto input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+}
+
+.form-foto input[type="file"]::file-selector-button {
+    max-width: 100%;
+    margin: 0 8px 6px 0;
+    padding: 8px 12px;
+
+    background-color: var(--cor-fundo-destaque);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+
+    font: inherit;
+    color: var(--cor-texto-principal);
+    cursor: pointer;
+}
+
+.form-foto input[type="file"]::file-selector-button:hover {
+    border-color: var(--cor-destaque);
+}
+
+/* Pré-visualização */
+
+.preview-container {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.preview-container img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 240px;
+
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.preview-container img[src=""] {
+    display: none;
+}
+
+/* Botão de upload */
+
+.form-foto .botao-upload {
+    align-self: stretch;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    background-color: var(--cor-destaque);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--cor-fundo-escuro);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-foto .botao-upload:hover {
+    background-color: var(--cor-destaque-hover);
+}
+
+/* ========== Ficha técnica ========== */
+
+.rotulo {
+    color: var(--cor-texto-apagado);
+}
+
+.check {
+    margin-right: 6px;
+    color: var(--cor-sucesso);
+}
+
+/* ========== Preço ========== */
+
+.preco-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.card .preco-antigo {
+    font-size: 13px;
+    color: var(--cor-texto-apagado);
+    text-decoration: line-through;
+}
+
+.card .preco-atual {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: bold;
+    line-height: 1.1;
+
+    color: var(--cor-destaque-texto, var(--cor-destaque));
+    overflow-wrap: anywhere;
+}
+
+.card .preco-nota {
+    font-size: 13px;
+    color: var(--cor-texto-apagado);
+}
+
+/* ========== Disponibilidade ========== */
+
+.card .disponivel {
+    font-size: 13px;
+    color: var(--cor-sucesso);
+}
+
+.card .disponivel.indisponivel {
+    color: var(--cor-erro);
+}
+
+/* ========== Dica ========== */
+
+.dica {
+    min-width: 0;
+    padding: 16px;
+
+    background-color: var(--cor-info-fundo, #202D46);
+    border-radius: 8px;
+}
+
+.dica h4 {
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cor-info-titulo, #8FAFE8);
+}
+
+.dica p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--cor-texto-secundario);
+}
+
+/* ========================================
+   TABLETS E JANELAS MENORES
+   ======================================== */
+
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .column {
+        display: contents;
+    }
+
+    .card-foto {
+        order: 1;
+    }
+
+    .card-preco {
+        order: 2;
+    }
+
+    .dica {
+        order: 3;
+    }
+
+    .card-sobre {
+        order: 4;
+    }
+
+    .card-ficha {
+        order: 5;
+    }
+
+    .card-incluso {
+        order: 6;
+    }
+
+    .card .preco-atual {
+        font-size: clamp(40px, 7vw, 52px);
     }
 }
-.column{
-   width: 100%;
-   display: flex;
-   gap: 24px;
-   flex-direction: column;
+
+/* ========================================
+   CELULARES
+   ======================================== */
+
+@media (max-width: 600px) {
+    .container {
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .column {
+        gap: 16px;
+    }
+
+    .card {
+        gap: 14px;
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .card-foto {
+        padding: 12px;
+    }
+
+    .foto {
+        border-radius: 8px;
+    }
+
+    .foto .form-foto {
+        padding: 12px 4px;
+        gap: 12px;
+    }
+
+    .upload-area {
+        padding: 14px 10px;
+    }
+
+    .foto-legenda {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .card .botao,
+    .card .botao-secundario,
+    .btn-voltar {
+        align-self: stretch;
+        justify-content: center;
+        max-width: 100%;
+    }
+
+    .card .preco-atual {
+        font-size: clamp(36px, 10vw, 46px);
+    }
+
+    .preview-container img {
+        max-height: 200px;
+    }
+
+    .dica {
+        padding: 14px;
+    }
+}
+
+/* ========================================
+   CELULARES ESTREITOS
+   ======================================== */
+
+@media (max-width: 360px) {
+    .card {
+        padding: 14px;
+    }
+
+    .card-foto {
+        padding: 10px;
+    }
+
+    .foto .form-foto {
+        padding: 10px 2px;
+    }
+
+    .form-foto input[type="file"] {
+        font-size: 12px;
+    }
+
+    .form-foto input[type="file"]::file-selector-button {
+        margin-right: 4px;
+        padding: 7px 8px;
+    }
+
+    .card .preco-atual {
+        font-size: 34px;
+    }
+}
+
+/* Respeita quem prefere menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
