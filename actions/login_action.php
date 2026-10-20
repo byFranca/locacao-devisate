@@ -7,7 +7,7 @@ define("MAX_TENTATIVAS", 5);
 define("BLOQUEIO_MINUTOS", 5);
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: " . BASE_URL . "/pages/login.php");
+    header("Location: " . BASE_URL . "/pages/public/login.php");
     exit;
 }
 
@@ -19,12 +19,12 @@ if (!isset($_SESSION["login_bloqueio_ate"])) {
 }
 
 if ($_SESSION["login_bloqueio_ate"] > time()) {
-    header("Location: " . BASE_URL . "/pages/login.php?erro=bloqueado");
+    header("Location: " . BASE_URL . "/pages/public/login.php?erro=bloqueado");
     exit;
 }
 
 if (!csrfValidar()) {
-    header("Location: " . BASE_URL . "/pages/login.php?erro=csrf");
+    header("Location: " . BASE_URL . "/pages/public/login.php?erro=csrf");
     exit;
 }
 
@@ -32,7 +32,7 @@ $email = mb_strtolower(trim((string) ($_POST["email"] ?? "")));
 $senha = (string) ($_POST["senha"] ?? "");
 
 if ($email === "" || $senha === "") {
-    header("Location: " . BASE_URL . "/pages/login.php?erro=vazio&email=" . urlencode($email));
+    header("Location: " . BASE_URL . "/pages/public/login.php?erro=vazio&email=" . urlencode($email));
     exit;
 }
 
@@ -45,11 +45,11 @@ if ($user === false || !password_verify($senha, $user["senha"])) {
     if ($_SESSION["login_tentativas"] >= MAX_TENTATIVAS) {
         $_SESSION["login_tentativas"] = 0;
         $_SESSION["login_bloqueio_ate"] = time() + (BLOQUEIO_MINUTOS * 60);
-        header("Location: " . BASE_URL . "/pages/login.php?erro=bloqueado");
+        header("Location: " . BASE_URL . "/pages/public/login.php?erro=bloqueado");
         exit;
     }
 
-    header("Location: " . BASE_URL . "/pages/login.php?erro=1&email=" . urlencode($email));
+    header("Location: " . BASE_URL . "/pages/public/login.php?erro=1&email=" . urlencode($email));
     exit;
 }
 
@@ -63,5 +63,5 @@ $_SESSION["usuario"] = [
     "perfil" => $user["perfil"],
 ];
 
-header("Location: " . BASE_URL . "/pages/home.php");
+header("Location: " . BASE_URL . "/pages/user/home.php");
 exit;

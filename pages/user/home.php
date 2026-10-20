@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
+require_once __DIR__ . "/../../includes/auth.php";
 exigirPerfil([]);
 
 $titulo = "Dashboard";
 
-require_once __DIR__ . "/../includes/header.php";
+require_once __DIR__ . "/../../includes/header.php";
 
 // primeiro nome para a saudação
 $primeiroNome = explode(" ", trim($_SESSION["usuario"]["nome"]))[0];
@@ -17,7 +17,7 @@ $primeiroNome = explode(" ", trim($_SESSION["usuario"]["nome"]))[0];
         <p class="subtitulo">Acompanhe suas locações, organize as próximas etapas e encontre o equipamento certo.</p>
     </div>
 
-    <a href="<?= BASE_URL ?>/pages/catalogo.php" class="botao">+ Solicitar locação</a>
+    <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="botao">+ Solicitar locação</a>
 </div>
 
-<?php require_once __DIR__ . "/../includes/footer.php"; ?>
+<?php require_once __DIR__ . "/../../includes/footer.php"; ?>

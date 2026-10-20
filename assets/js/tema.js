@@ -7,14 +7,14 @@ if(!temaSalvo){
 }
 if(temaSalvo == "claro"){
     raiz.setAttribute("data-tema", "claro");
-    btnImg.setAttribute("src", "../assets/imgs/dark_mode.png")
+    btnImg.setAttribute("src", `${BASE_URL}/assets/imgs/dark_mode.png`)
 }
 
 function toggleImagem(){
     if(raiz.getAttribute("data-tema") == "claro"){
-        btnImg.setAttribute("src", "../assets/imgs/dark_mode.png")
+        btnImg.setAttribute("src",  `${BASE_URL}/assets/imgs/dark_mode.png`)
     }else{
-        btnImg.setAttribute("src", "../assets/imgs/light_mode.png");
+        btnImg.setAttribute("src", `${BASE_URL}/assets/imgs/light_mode.png`);
     }
 }
 

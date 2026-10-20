@@ -22,5 +22,5 @@ if (ini_get("session.use_cookies")) {
 
 session_destroy();
 
-header("Location: " . BASE_URL . "/pages/login.php?erro=desconectado");
+header("Location: " . BASE_URL . "/pages/public/login.php?erro=desconectado");
 exit;

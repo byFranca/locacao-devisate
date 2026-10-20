@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../includes/csrf.php";
-require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../includes/csrf.php";
+require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 
 $status = [
     "sucesso"          => "Imagem salva com êxito!",
@@ -69,7 +69,7 @@ $cssExtra = [
     "equipamento.css",
 ];
 
-require_once __DIR__ . "/../includes/header.php";
+require_once __DIR__ . "/../../includes/header.php";
 ?>
 
 <?php if ($textoMensagem !== null): ?>
@@ -82,7 +82,7 @@ require_once __DIR__ . "/../includes/header.php";
         <h1><?= htmlspecialchars($equipamento["nome"]) ?></h1>
         <p class="subtitulo"><?= htmlspecialchars($subtitulo) ?></p>
     </div>
-    <a href="<?= BASE_URL ?>/pages/catalogo.php" class="btn-voltar">Voltar ao catálogo</a>
+    <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="btn-voltar">Voltar ao catálogo</a>
 </div>
 
 <div class="container">
@@ -198,4 +198,4 @@ require_once __DIR__ . "/../includes/header.php";
     <script src="<?= BASE_URL ?>/assets/js/foto.js"></script>
 <?php endif; ?>
 
-<?php require_once __DIR__ . "/../includes/footer.php"; ?>
+<?php require_once __DIR__ . "/../../includes/footer.php"; ?>

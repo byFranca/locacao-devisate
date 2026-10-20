@@ -7,7 +7,7 @@ require_once __DIR__ . "/../repositories/UsuarioRepository.php";
 require_once __DIR__ . "/../repositories/ClienteRepository.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: " . BASE_URL . "/pages/cadastro.php");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php");
     exit;
 }
 
@@ -60,7 +60,7 @@ function cnpjValido(string $cnpj): bool
 }
 
 if (!csrfValidar()) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=csrf");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=csrf");
     exit;
 }
 
@@ -88,27 +88,27 @@ if (
     $telefone === "" || trim(pegar("endereco_rua")) === "" ||
     trim(pegar("endereco_numero")) === "" || $cidade === "" || $estado === ""
 ) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=vazio");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=vazio");
     exit;
 }
 
 if (mb_strlen($nome) > 120 || mb_strlen($endereco) > 200 || mb_strlen($email) > 120) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=vazio");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=vazio");
     exit;
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=email");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=email");
     exit;
 }
 
 if (mb_strlen($senha) < 8) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=senha");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=senha");
     exit;
 }
 
 if ($senha !== $confirmarSenha) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=confirma");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=confirma");
     exit;
 }
 
@@ -117,12 +117,12 @@ if (
     (strlen($cpfCnpj) === 11 && !cpfValido($cpfCnpj)) ||
     (strlen($cpfCnpj) === 14 && !cnpjValido($cpfCnpj))
 ) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=documento");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=documento");
     exit;
 }
 
 if (!in_array($estado, $estados, true)) {
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=estado");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=estado");
     exit;
 }
 
@@ -139,7 +139,7 @@ try {
     $clienteRepo->criar($idUsuario, $cpfCnpj, $telefone, $endereco, $cidade, $estado);
 
     $pdo->commit();
-    header("Location: " . BASE_URL . "/pages/login.php?cadastro=ok");
+    header("Location: " . BASE_URL . "/pages/public/login.php?cadastro=ok");
     exit;
 } catch (PDOException $e) {
     if ($pdo->inTransaction()) {
@@ -148,10 +148,10 @@ try {
     error_log("Erro no cadastro: " . $e->getMessage());
 
     if ((int) $e->errorInfo[1] === 1062) {
-        header("Location: " . BASE_URL . "/pages/cadastro.php?erro=duplicado");
+        header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=duplicado");
         exit;
     }
 
-    header("Location: " . BASE_URL . "/pages/cadastro.php?erro=falha");
+    header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=falha");
     exit;
 }

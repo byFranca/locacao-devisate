@@ -6,9 +6,9 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (isset($_SESSION["usuario"])) {
-    header("Location: " . BASE_URL . "/pages/home.php");
+    header("Location: " . BASE_URL . "/pages/user/home.php");
     exit;
 }
 
-header("Location: " . BASE_URL . "/pages/login.php");
+header("Location: " . BASE_URL . "/pages/public/login.php");
 exit;

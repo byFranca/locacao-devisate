@@ -14,37 +14,37 @@ $cssExtra = $cssExtra ?? null;
 
 $menus = [
     "CLIENTE" => [
-        ["Dashboard", "home.php"],
-        ["Catálogo", "catalogo.php"],
-        ["Minhas locações", "minhas_locacoes.php"],
-        ["Histórico", "historico.php"],
-        ["Perfil", "perfil.php"],
+        ["Dashboard", "user/home.php"],
+        ["Catálogo", "user/catalogo.php"],
+        ["Minhas locações", "user/minhas_locacoes.php"],
+        ["Histórico", "user/historico.php"],
+        ["Perfil", "user/perfil.php"],
     ],
     "GERENTE" => [
-        ["Dashboard", "home.php"],
-        ["Catálogo", "catalogo.php"],
-        ["Locações", "locacoes.php"],
-        ["Manutenções", "manutencoes.php"],
-        ["Perfil", "perfil.php"],
+        ["Dashboard", "user/home.php"],
+        ["Catálogo", "user/catalogo.php"],
+        ["Locações", "admin/locacoes.php"],
+        ["Manutenções", "admin/manutencoes.php"],
+        ["Perfil", "user/perfil.php"],
     ],
     "ADMIN" => [
-        ["Dashboard", "home.php"],
-        ["Catálogo", "catalogo.php"],
-        ["Locações", "locacoes.php"],
-        ["Manutenções", "manutencoes.php"],
-        ["Equipamentos", "equipamentos.php"],
+        ["Dashboard", "user/home.php"],
+        ["Catálogo", "user/catalogo.php"],
+        ["Locações", "admin/locacoes.php"],
+        ["Manutenções", "admin/manutencoes.php"],
+        ["Equipamentos", "admin/equipamentos.php"],
         ["Usuários", "admin/usuarios.php"],
-        ["Perfil", "perfil.php"],
+        ["Perfil", "user/perfil.php"],
     ],
 
     "SUPER-ADMIN" => [
-        ["Dashboard", "home.php"],
-        ["Catálogo", "catalogo.php"],
-        ["Locações", "locacoes.php"],
-        ["Manutenções", "manutencoes.php"],
-        ["Equipamentos", "equipamentos.php"],
+        ["Dashboard", "user/home.php"],
+        ["Catálogo", "user/catalogo.php"],
+        ["Locações", "admin/locacoes.php"],
+        ["Manutenções", "admin/manutencoes.php"],
+        ["Equipamentos", "admin/equipamentos.php"],
         ["Usuários", "admin/usuarios.php"],
-        ["Perfil", "perfil.php"],
+        ["Perfil", "user/perfil.php"],
     ],
 ];
 
@@ -101,7 +101,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
     <header class="topo-site" id="topo">
         <div class="topo-conteudo">
 
-            <a href="<?= BASE_URL ?>/pages/home.php" class="logo" aria-label="Devisate Construções - início">
+            <a href="<?= BASE_URL ?>/pages/user/home.php" class="logo" aria-label="Devisate Construções - início">
                 <img src="<?= BASE_URL ?>/assets/imgs/logo.png" alt="" class="logo-img">
                 <div class="logo-texto">
                     <strong>DEVISATE</strong>
@@ -130,7 +130,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
                 <a href="<?= BASE_URL ?>/actions/logout.php" class="botao-sair">Sair</a>
 
                 <button id="btn-troca">
-                    <img id="img-troca" src="../assets/imgs/light_mode.png" alt="">
+                    <img id="img-troca" src="<?= BASE_URL ?>/assets/imgs/light_mode.png" alt="">
                 </button>
             </div>
 

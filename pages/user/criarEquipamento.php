@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 exigirPerfil([]);
 
 if($_SESSION["usuario"]["perfil"]=="CLIENTE"){
@@ -40,7 +40,7 @@ $cssExtra = [
 
 
 
-require_once __DIR__ . "/../includes/header.php";
+require_once __DIR__ . "/../../includes/header.php";
 ?>
 
 
@@ -71,4 +71,4 @@ require_once __DIR__ . "/../includes/header.php";
 
 <?php endif; ?>
 
-    <?php require_once __DIR__ . "/../includes/footer.php"; ?>
+    <?php require_once __DIR__ . "/../../includes/footer.php"; ?>

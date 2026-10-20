@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../includes/csrf.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../includes/csrf.php";
 
 $mensagens = [
     "1"            => "E-mail ou senha inválidos.",
@@ -43,7 +43,7 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
 
     <main class="pagina">
 
-        <?php require __DIR__ . "/../includes/painel_marca.php"; ?>
+        <?php require __DIR__ . "/../../includes/painel_marca.php"; ?>
 
         <section class="lado-direito">
 
@@ -95,7 +95,7 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
 
                 <p class="link-conta">
                     Ainda não tem uma conta?
-                    <a href="<?= BASE_URL ?>/pages/cadastro.php">Criar minha conta</a>
+                    <a href="<?= BASE_URL ?>/pages/public/cadastro.php">Criar minha conta</a>
                 </p>
 
             </div>

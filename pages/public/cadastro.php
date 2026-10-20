@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../includes/csrf.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../includes/csrf.php";
 
 $mensagens = [
     "vazio"     => "Preencha todos os campos",
@@ -42,7 +42,7 @@ $estados = [
 
     <main class="pagina">
 
-        <?php require __DIR__ . "/../includes/painel_marca.php"; ?>
+        <?php require __DIR__ . "/../../includes/painel_marca.php"; ?>
 
         <section class="lado-direito">
 
@@ -145,7 +145,7 @@ $estados = [
 
                 <p class="link-conta">
                     Já tem conta?
-                    <a href="<?= BASE_URL ?>/pages/login.php">Entrar</a>
+                    <a href="<?= BASE_URL ?>/pages/public/login.php">Entrar</a>
                 </p>
 
             </div>

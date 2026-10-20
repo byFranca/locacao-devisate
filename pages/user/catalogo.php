@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../repositories/CategoriaRepository.php";
-require_once __DIR__ . "/../repositories/MarcaRepository.php";
-require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../repositories/CategoriaRepository.php";
+require_once __DIR__ . "/../../repositories/MarcaRepository.php";
+require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 exigirPerfil([]);
 
 $titulo = "Catálogo de equipamentos";
@@ -43,7 +43,7 @@ $categorias = $categoriaRepository->buscarTodas();
 $equipamentos = $equipamentoRepository->filtrar($filtro);
 
 
-require_once __DIR__ . "/../includes/header.php";
+require_once __DIR__ . "/../../includes/header.php";
 ?>
 
 <div class="cabecalho-pagina">
@@ -53,7 +53,7 @@ require_once __DIR__ . "/../includes/header.php";
         <p class="subtitulo">Equipamentos revisados e prontos para cada etapa da sua obra.</p>
     </div>
     <?php if ($perfil == 'ADMIN' || $perfil == "GERENTE" || $perfil == "SUPER-ADMIN"): ?>
-        <a href="<?= BASE_URL ?>/pages/criarEquipamento.php" class="botao">+ Adicionar locação</a>
+        <a href="<?= BASE_URL ?>/pages/admin/criarEquipamento.php" class="botao">+ Adicionar locação</a>
     <?php endif; ?>
 </div>
 
@@ -137,7 +137,7 @@ require_once __DIR__ . "/../includes/header.php";
 
             <button type="submit" class="botao">Aplicar filtros</button>
 
-            <a href="<?= BASE_URL ?>/pages/catalogo.php" class="botao-limpar">
+            <a href="<?= BASE_URL ?>/pages/users/catalogo.php" class="botao-limpar">
                 <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                     <path d="M3 3v5h5" />
@@ -165,8 +165,8 @@ require_once __DIR__ . "/../includes/header.php";
                     foreach ($equipamentos as $equipamento):    
                         $disponivel = $equipamento["estoque"] > 0;
                         $emPromocao = !is_null($equipamento["preco_promocao"]);
-                        $imagemUrl = ($equipamento["imagem"]) ? $equipamento["imagem"] : "../assets/imgs/b.png";
-                        $linkEquipamento = BASE_URL . "/pages/equipamento.php?id=" . (int) $equipamento["id_equipamento"];
+                        $imagemUrl = ($equipamento["imagem"]) ? $equipamento["imagem"] : BASE_URL . "/assets/imgs/b.png";
+                        $linkEquipamento = BASE_URL . "/pages/user/equipamento.php?id=" . (int) $equipamento["id_equipamento"];
                         // Ryan, vc pode mudar isso aqui dependendo de como voce for fazer a pagina de produto, blz?
 
                 ?>
@@ -230,4 +230,4 @@ require_once __DIR__ . "/../includes/header.php";
     });
 </script>
 
-<?php require_once __DIR__ . "/../includes/footer.php"; ?>
+<?php require_once __DIR__ . "/../../includes/footer.php"; ?>
