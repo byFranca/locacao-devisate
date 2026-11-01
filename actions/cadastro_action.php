@@ -72,6 +72,7 @@ $senha        = pegar("senha");
 $confirmarSenha = pegar("confirmar_senha");
 $cpfCnpj      = preg_replace("/\D/", "", pegar("cpf_cnpj"));
 $telefone     = trim(pegar("telefone"));
+$cep = preg_replace("/\D/", "", pegar("cep"));
 $endereco     = trim(pegar("endereco_rua")) . ", " . trim(pegar("endereco_numero"));
 $cidade       = trim(pegar("cidade"));
 $estado       = mb_strtoupper(pegar("estado"));
@@ -136,7 +137,7 @@ try {
     $pdo->beginTransaction();
 
     $idUsuario = $usuarioRepo->criar($nome, $email, $senhaHash);
-    $clienteRepo->criar($idUsuario, $cpfCnpj, $telefone, $endereco, $cidade, $estado);
+    $clienteRepo->criar($idUsuario, $cpfCnpj, $telefone, $cep, $endereco, $cidade, $estado);
 
     $pdo->commit();
     header("Location: " . BASE_URL . "/pages/public/login.php?cadastro=ok");
@@ -151,7 +152,6 @@ try {
         header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=duplicado");
         exit;
     }
-
     header("Location: " . BASE_URL . "/pages/public/cadastro.php?erro=falha");
     exit;
 }

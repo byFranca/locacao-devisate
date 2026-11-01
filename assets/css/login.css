@@ -516,27 +516,18 @@ form h2 {
     color: var(--cor-texto-principal);
 }
 
-/* ========== Celular e tablet ========== */
-
 @media (max-width: 900px) {
 
     .pagina {
         grid-template-columns: 1fr;
     }
 
-    /* no celular o lado esquerdo vira só uma faixa com a logo */
     .lado-esquerdo {
         position: static;
         height: auto;
-
-        padding: 20px 24px;
+        padding: 16px 20px;
         border-right: none;
         border-bottom: 1px solid #1B2232;
-    }
-
-    .apresentacao {
-        align-self: center;
-        justify-self: center;
     }
 
     .apresentacao,
@@ -546,23 +537,44 @@ form h2 {
 
     .lado-direito {
         min-height: auto;
-        padding: 20px 24px;
+        padding: 20px 16px;
+    }
+
+    .conteudo {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    /* AQUI ESTÁ O SEGREDO: Força os campos a ficarem lado a lado */
+    .linha {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 10px !important;
+    }
+
+    .linha .campo {
+        flex: 1;
+        min-width: 0;
+        /* Impede o input de "estourar" a tela */
+    }
+
+    .campo {
+        padding: 8px 12px;
+    }
+
+    .campo input,
+    .campo select {
+        font-size: 16px;
+        /* Evita o zoom automático no iPhone */
+    }
+
+    .botao {
+        width: 100%;
+        align-self: stretch;
+        justify-content: center;
     }
 }
 
-@media (max-width: 500px) {
-
-    .linha {
-        flex-direction: column;
-    }
-
-    .linha .campo,
-    .linha .endereco_rua,
-    .linha .endereco_numero {
-        flex: none;
-    }
-
-    .conteudo h1 {
-        font-size: 32px;
-    }
+.campo.campo-destaque {
+    border: solid 1px var(--cor-destaque-hover);
 }

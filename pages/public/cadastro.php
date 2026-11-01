@@ -15,9 +15,33 @@ $mensagens = [
 ];
 
 $estados = [
-    "AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA",
-    "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN",
-    "RS", "RO", "RR", "SC", "SP", "SE", "TO"
+    "AC",
+    "AL",
+    "AP",
+    "AM",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MT",
+    "MS",
+    "MG",
+    "PA",
+    "PB",
+    "PR",
+    "PE",
+    "PI",
+    "RJ",
+    "RN",
+    "RS",
+    "RO",
+    "RR",
+    "SC",
+    "SP",
+    "SE",
+    "TO"
 ];
 ?>
 
@@ -107,6 +131,12 @@ $estados = [
                         </div>
                     </div>
 
+                    <div class="campo campo-destaque">
+                        <label for="cep">CEP *</label>
+                        <input type="text" id="cep" name="cep" maxlength="9" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code" required>
+                        <span class="dica">Digite o CEP para preencher o endereço automaticamente.</span>
+                    </div>
+
                     <div class="linha">
                         <div class="campo endereco_rua">
                             <label for="endereco_rua">Endereço *</label>
@@ -137,7 +167,9 @@ $estados = [
                     </div>
 
                     <button type="submit" class="botao">
-                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
                         Criar minha conta
                     </button>
 
@@ -157,7 +189,8 @@ $estados = [
         </section>
 
     </main>
-
+    
+    <script src="<?= BASE_URL ?>/assets/js/pegarCep.js"></script>
     <script src="<?= BASE_URL ?>/assets/js/cadastro.js"></script>
 </body>
 

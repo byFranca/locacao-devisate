@@ -137,7 +137,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
             <button type="submit" class="botao">Aplicar filtros</button>
 
-            <a href="<?= BASE_URL ?>/pages/users/catalogo.php" class="botao-limpar">
+            <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="botao-limpar">
                 <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                     <path d="M3 3v5h5" />
