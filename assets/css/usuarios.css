@@ -213,15 +213,16 @@
     gap: 6px;
 }
 
-.perfil.cliente{
+.perfil.cliente {
     color: #F48236;
 }
 
-.perfil.gerente{
+.perfil.gerente {
     color: #7b2cbf;
 }
 
-.perfil.admin, .perfil.super-admin{
+.perfil.admin,
+.perfil.super-admin {
     color: #ff2e8c;
 }
 
@@ -447,7 +448,7 @@
         line-height: 1.2;
     }
 
-    
+
     .tabela td:nth-child(3) {
         display: flex;
         flex-direction: row;
@@ -695,14 +696,14 @@
 }
 
 /* Texto explicativo */
-.modal-perfil form > p {
+.modal-perfil form>p {
     margin: 0;
     font-size: 14px;
     line-height: 1.6;
     color: var(--cor-texto-secundario);
 }
 
-.modal-perfil form > p strong {
+.modal-perfil form>p strong {
     color: var(--cor-texto-principal);
 }
 
@@ -846,7 +847,7 @@
     }
 }
 
-.alerta-sucesso{
+.alerta-sucesso {
     justify-self: center;
     align-self: center;
     padding: 15px 10px;
@@ -855,13 +856,13 @@
     font-size: 15px;
     background-color: var(--cor-sucesso-fundo);
     border-radius: 10px;
-    border-right: 2px solid var(--cor-sucesso) ;
-    border-left: 2px solid var(--cor-sucesso) ;
+    border-right: 2px solid var(--cor-sucesso);
+    border-left: 2px solid var(--cor-sucesso);
     color: var(--cor-sucesso-texto);
 }
 
 
-.sem-resultados{
+.sem-resultados {
     background-color: var(--cor-erro-fundo);
     color: var(--cor-erro-texto);
     padding: 20px 30px;
@@ -870,5 +871,96 @@
     align-self: center;
     justify-self: center;
     width: 100%;
-    
+
+}
+
+/* ========== Página de equipamentos ========== */
+
+.cabecalho-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.botao-secundario {
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-principal);
+}
+
+/* imagem + nome na mesma célula */
+.equip-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 200px;
+}
+
+.equip-foto {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-fundo-escuro);
+}
+
+.equip-codigo,
+.marca-nome,
+.marca-modelo,
+.preco,
+.preco-antigo {
+    display: block;
+}
+
+.equip-codigo,
+.marca-modelo,
+.preco-antigo {
+    font-size: 12px;
+    color: var(--cor-texto-apagado);
+}
+
+.marca-nome {
+    color: var(--cor-texto-secundario);
+}
+
+.preco {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--cor-texto-principal);
+}
+
+.preco.promo {
+    color: var(--cor-destaque-texto, var(--cor-destaque));
+}
+
+/* disponibilidade: verde com estoque, vermelho zerado */
+.disponivel.ok {
+    color: var(--cor-sucesso);
+}
+
+.disponivel.zero {
+    color: var(--cor-erro);
+    font-weight: bold;
+}
+
+.acoes .separador {
+    margin: 0 4px;
+}
+
+@media (max-width: 800px) {
+    .cabecalho-acoes {
+        margin-top: 16px;
+        flex-wrap: wrap;
+    }
+
+    .equip-info {
+        min-width: 0;
+    }
+
+    /* na versão celular, marca/preço ficam alinhados à direita */
+    .tabela td>div:not(.equip-info) {
+        text-align: right;
+    }
 }
