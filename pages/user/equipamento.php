@@ -37,7 +37,7 @@ $mostrarFormulario = $podeEditar && !$imagemPrincipal;
 // e tbm se o equipamento nao tiver uma imagem
 
 
-$disponivel = (int) $equipamento["quantidade_total"] > 0;
+$disponivel = (int) $equipamento["disponivel"] > 0;
 
 // só para a exibição do preço
 $emPromocao = $equipamento["preco_promocao"] !== null && $equipamento["preco_promocao"] < $equipamento["preco_dia"];
@@ -58,7 +58,7 @@ $ficha = [
     "Modelo"                => $equipamento["modelo"],
     "Capacidade"            => !empty($equipamento["capacidade_litros"]) ? $equipamento["capacidade_litros"] . " L" : null,
     "Motor"                 => $equipamento["motor"],
-    "Quantidade total"      => $equipamento["quantidade_total"] . " unidades"
+    $equipamento["total"]. " Unidades"      => $equipamento["disponivel"] . " disponivel(is)"
 ];
 
 $ficha = array_filter($ficha, fn($valor) => $valor !== null && $valor !== "");

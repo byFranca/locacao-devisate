@@ -120,21 +120,15 @@ if ($status == "ok"): ?>
     </div>
 
     <select name="tipo" class="seletor" aria-label="Tipo de cliente" onchange="this.form.submit()">
-        <?php if ($getTipo !== "" && ($getTipo == "pf" || $getTipo == "pj")): ?>
-            <option value="<?= htmlspecialchars($getTipo) ?>"><?= htmlspecialchars($optTipos[$getTipo]) ?></option>
-        <?php endif; ?>
         <option value="">Todos os tipos</option>
-        <option value="pf">Pessoa física</option>
-        <option value="pj">Pessoa jurídica</option>
+        <option value="pf" <?= $getTipo == "pf" ? "selected" : "" ?>>Pessoa física</option>
+        <option value="pj" <?= $getTipo == "pj" ? "selected" : "" ?>>Pessoa jurídica</option>
     </select>
 
     <select name="ativo" class="seletor" aria-label="Situação do cadastro" onchange="this.form.submit()">
-        <?php if ($getAtivo !== "" && ($getAtivo == "1" || $getAtivo == "0")): ?>
-            <option value="<?= htmlspecialchars($getAtivo) ?>"><?= htmlspecialchars($optAtivos[$getAtivo]) ?></option>
-        <?php endif; ?>
         <option value="">Todos</option>
-        <option value="1">Ativos</option>
-        <option value="0">Inativos</option>
+        <option value="1" <?= $getAtivo == "1" ? "selected" : "" ?>>Ativos</option>
+        <option value="0" <?= $getAtivo == "0" ? "selected" : "" ?>>Inativos</option>
     </select>
 
 </form>

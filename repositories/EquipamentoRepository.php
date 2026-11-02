@@ -8,19 +8,7 @@ class EquipamentoRepository
     {
         $pdo = Conexao::getInstancia();
 
-        $sql = "SELECT
-                    e.*,
-                    p.preco_promocional as preco_promocao,
-                    c.nome AS categoria,
-                    m.nome AS marca
-                FROM equipamentos e
-                INNER JOIN categorias c
-                    ON e.id_categoria = c.id_categoria
-                INNER JOIN marcas m
-                    ON e.id_marca = m.id_marca
-				left join promocoes p
-                on e.id_equipamento = p.id_equipamento
-                WHERE e.id_equipamento = ?";
+        $sql = "SELECT * FROM vw_mostrar_equipamentos WHERE id_equipamento = ?";
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$id]);
@@ -135,5 +123,26 @@ class EquipamentoRepository
         $stmt->execute($parametros);
 
         return $stmt->fetchAll();
+    }
+
+    public function filtrarAdm(){
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT * FROM vw_equipamentos_admin 
+        WHERE 1 = 1";
+
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll();
+    }
+
+    function pegarDados(){
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT 
+            COUNT(*) AS total_equipamentos,
+            COUNT(CASE WHEN ativo = 1 THEN 1 END) AS total_ativos,
+            COUNT(CASE WHEN preco_promocao is not null THEN 1 END) as total_em_promocao
+        FROM vw_equipamentos_admin;
+        ";
+        $stmt = $pdo->query($sql);
+        return $stmt->fetch();
     }
 }

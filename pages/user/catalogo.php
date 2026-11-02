@@ -163,7 +163,7 @@ require_once __DIR__ . "/../../includes/header.php";
                 <!-- ===== CARD (repete para cada equipamento) ===== -->
                 <?php if ($equipamentos):
                     foreach ($equipamentos as $equipamento):    
-                        $disponivel = $equipamento["estoque"] > 0;
+                        $disponivel = $equipamento["disponivel"] > 0;
                         $emPromocao = !is_null($equipamento["preco_promocao"]);
                         $imagemUrl = ($equipamento["imagem"]) ? $equipamento["imagem"] : BASE_URL . "/assets/imgs/b.png";
                         $linkEquipamento = BASE_URL . "/pages/user/equipamento.php?id=" . (int) $equipamento["id_equipamento"];
@@ -191,11 +191,11 @@ require_once __DIR__ . "/../../includes/header.php";
 
                                 <p class="preco-detalhe">
                                     por dia / unidade
-                                    <?php if ($equipamento["estoque"] > 0): ?>
+                                    <?php if ($equipamento["disponivel"] > 0): ?>
                                         <span class="status disponivel">Disponível</span>
                                 </p>
 
-                                <p class="estoque"><?= htmlspecialchars($equipamento["estoque"]) ?> unidade(s) disponível(is)</p>
+                                <p class="estoque"><?= htmlspecialchars($equipamento["disponivel"]) ?> unidade(s) disponível(is)</p>
                             <?php else: ?>
                                 <span class="status indisponivel">Indisponível</span>
                                 </p>

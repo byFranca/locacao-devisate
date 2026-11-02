@@ -206,6 +206,15 @@ CREATE TABLE promocoes (
     CONSTRAINT ck_promocoes_datas CHECK (data_fim >= data_inicio)
 );
 
+ALTER TABLE equipamentos DROP CHECK ck_equipamentos_qtd;
+
+ALTER TABLE equipamentos
+    CHANGE quantidade_total quantidade_disponivel INT NOT NULL DEFAULT 0;
+
+ALTER TABLE equipamentos
+    ADD COLUMN quantidade_total INT NOT NULL DEFAULT 0
+    AFTER quantidade_disponivel;
+
 ALTER TABLE equipamentos
     DROP COLUMN preco_promocional,
     DROP COLUMN promocao_inicio,
@@ -224,22 +233,43 @@ SELECT
     e.nome,
     e.descricao,
     e.modelo,
+    e.motor,
     e.preco_dia,
     p.preco_promocao,
-    e.quantidade_total AS estoque,
+    e.quantidade_total AS total,
+    e.quantidade_disponivel AS disponivel,
     e.id_categoria,
     c.nome AS categoria,
     e.id_marca,
     m.nome AS marca,
-    ie.caminho as imagem
+    ie.caminho AS imagem
 FROM equipamentos e
 JOIN categorias c ON c.id_categoria = e.id_categoria
 JOIN marcas m     ON m.id_marca = e.id_marca
-LEFT JOIN vw_promocoes_ativas p
-ON p.id_equipamento = e.id_equipamento
-LEFT JOIN imagem_equipamentos ie
-ON e.id_equipamento = ie.id_equipamento 
-WHERE e.ativo = 1 and (ie.ordem is null or ie.ordem = 1);
+LEFT JOIN vw_promocoes_ativas p ON p.id_equipamento = e.id_equipamento
+LEFT JOIN imagem_equipamentos ie ON ie.id_equipamento = e.id_equipamento
+WHERE e.ativo = 1
+  AND (ie.ordem IS NULL OR ie.ordem = 1);
+
+CREATE OR REPLACE VIEW vw_equipamentos_admin AS
+SELECT
+    e.id_equipamento,
+    e.nome,
+    e.modelo,
+    e.preco_dia,
+    p.preco_promocao,
+    e.quantidade_total AS total,
+    e.quantidade_disponivel AS disponivel,
+    e.ativo,
+    c.nome AS categoria,
+    m.nome AS marca,
+    ie.caminho AS imagem
+FROM equipamentos e
+JOIN categorias c ON c.id_categoria = e.id_categoria
+JOIN marcas m     ON m.id_marca = e.id_marca
+LEFT JOIN vw_promocoes_ativas p ON p.id_equipamento = e.id_equipamento
+LEFT JOIN imagem_equipamentos ie ON ie.id_equipamento = e.id_equipamento
+                                AND ie.ordem = 1;
 
 create or replace view vw_mostrar_clientes as
 SELECT
