@@ -5,6 +5,9 @@ require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 
 $status = [
     "sucesso"          => "Imagem salva com êxito!",
+    "apagarSucesso"    => "Imagem apagada com sucesso",
+    "idError"          => "ID invalido",
+    "apagarErro"       => "Ocorreu um ero inesperado. Tente mais tarde.",
     "noImage"          => "Insira uma imagem para ser armazenada!",
     "uploadFalhou"     => "Não foi possível enviar a imagem. Tente novamente em instantes.",
     "hospedagemFalhou" => "O serviço de imagens não aceitou o arquivo, tente outra imagem."
@@ -58,7 +61,7 @@ $ficha = [
     "Modelo"                => $equipamento["modelo"],
     "Capacidade"            => !empty($equipamento["capacidade_litros"]) ? $equipamento["capacidade_litros"] . " L" : null,
     "Motor"                 => $equipamento["motor"],
-    $equipamento["total"]. " Unidades"      => $equipamento["disponivel"] . " disponivel(is)"
+    $equipamento["total"] . " Unidades"      => $equipamento["disponivel"] . " disponivel(is)"
 ];
 
 $ficha = array_filter($ficha, fn($valor) => $valor !== null && $valor !== "");
@@ -73,7 +76,7 @@ require_once __DIR__ . "/../../includes/header.php";
 ?>
 
 <?php if ($textoMensagem !== null): ?>
-    <p class="mensagem <?= $mensagem === "sucesso" ? "acerto" : "errado" ?>"><?= htmlspecialchars($textoMensagem) ?></p>
+    <p class="mensagem <?= $mensagem === "sucesso" || $mensagem === "apagarSucesso" ? "acerto" : "errado" ?>"><?= htmlspecialchars($textoMensagem) ?></p>
 <?php endif; ?>
 
 <div class="cabecalho-pagina">
@@ -94,6 +97,7 @@ require_once __DIR__ . "/../../includes/header.php";
             <div class="foto">
                 <?php if ($imagemPrincipal): ?>
                     <img loading="lazy" src="<?= htmlspecialchars($imagemPrincipal["caminho"]) ?>" alt="<?= htmlspecialchars($equipamento["nome"]) ?>">
+
                 <?php elseif ($podeEditar): ?>
                     <form action="<?= BASE_URL ?>/actions/salvarFoto_action.php" method="post" enctype="multipart/form-data" class="form-foto">
                         <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
@@ -124,6 +128,15 @@ require_once __DIR__ . "/../../includes/header.php";
                     <img src="<?= BASE_URL ?>/assets/imgs/b.png" alt="Equipamento sem imagem">
                 <?php endif; ?>
             </div>
+
+            <?php if ($imagemPrincipal && $podeEditar): ?>
+                <div style="display:flex; justify-content:center; width:100%;">
+                    <form action="<?= BASE_URL ?>/actions/apagarFoto_action.php" class="form-foto" method="POST">
+                        <input type="hidden" name="idEquipamento" value="<?= $id ?>">
+                        <button class="botao apagar" type="submit">Excluir foto</button>
+                    </form>
+                </div>
+            <?php endif; ?>
 
         </div>
 

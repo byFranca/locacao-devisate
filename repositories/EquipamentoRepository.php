@@ -161,13 +161,14 @@ class EquipamentoRepository
             $parametros["ativo"] = $ativo;
         }
 
+        $sql .= " ORDER BY id_equipamento";
 
         $stmt = $pdo->prepare($sql);
         $stmt->execute($parametros);
         return $stmt->fetchAll();
     }
 
-    function pegarDados(){
+    public function pegarDados(){
         $pdo = Conexao::getInstancia();
         $sql = "SELECT 
             COUNT(*) AS total_equipamentos,
@@ -177,5 +178,12 @@ class EquipamentoRepository
         ";
         $stmt = $pdo->query($sql);
         return $stmt->fetch();
+    }
+
+    public function apagarFoto($id){
+        $pdo = Conexao::getInstancia();
+        $sql = "DELETE FROM imagem_equipamentos WHERE id_equipamento = ?;";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$id]);
     }
 }
