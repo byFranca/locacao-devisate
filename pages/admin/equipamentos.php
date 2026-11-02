@@ -10,6 +10,13 @@ $cssExtra = [
     "usuarios.css",
 ];
 
+$filtro = [
+    "busca" => $_GET["busca"] ?? "",
+    "categoria" => $_GET["categoria"] ?? "",
+    "marca" => $_GET["marca"] ?? "",
+    "ativo" => $_GET["ativo"] ?? "",
+];
+
 
 $marcaRepository = new MarcaRepository();
 $categoriaRepository = new CategoriaRepository();
@@ -23,7 +30,7 @@ $getCategoria = $_GET["categoria"] ?? "";
 $getMarca = $_GET["marca"] ?? "";
 $getAtivo = $_GET["ativo"] ?? "";
 
-$equipamentos = $equipamentoRepository->filtrarAdm();
+$equipamentos = $equipamentoRepository->filtrarAdm($filtro);
 $dados = $equipamentoRepository->pegarDados();
 
 
@@ -109,33 +116,38 @@ require_once __DIR__ . "/../../includes/header.php";
 
 <!-- ========== Tabela ========== -->
 <section class="tabela-card">
+    <div class="tabela-rodape">
+        <span><?= count($equipamentos) ?> Equipamentos encontrados</span>
+    </div>
+    <?php if (empty($equipamentos)): ?>
+        <p class="sem-resultados">Nenhum equipamento encontrado.</p>
+    <?php else: ?>
+        <div class="tabela-rolagem">
+            <table class="tabela">
 
-    <div class="tabela-rolagem">
-        <table class="tabela">
+                <thead>
+                    <tr>
+                        <th scope="col">Equipamento</th>
+                        <th scope="col">Categoria</th>
+                        <th scope="col">Marca / modelo</th>
+                        <th scope="col">Preço por dia</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Disponível</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
 
-            <thead>
-                <tr>
-                    <th scope="col">Equipamento</th>
-                    <th scope="col">Categoria</th>
-                    <th scope="col">Marca / modelo</th>
-                    <th scope="col">Preço por dia</th>
-                    <th scope="col">Total</th>
-                    <th scope="col">Disponível</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Ações</th>
-                </tr>
-            </thead>
+                <tbody>
 
-            <tbody>
-
-                <?php if ($equipamentos):
+                    <?php
                     foreach ($equipamentos as $equipamento):
                         $imagemUrl = !is_null($equipamento["imagem"]) ? $equipamento["imagem"] : BASE_URL . "/assets/imgs/b.png";
                         $estaEmPromocao = is_null($equipamento["preco_promocao"]) ? false : true;
                         $disponivel = $equipamento["disponivel"] > 0 ? true : false;
                         $estaAtivo = $equipamento["ativo"] == "1" ? true : false;
-                        $linkDetalhes =  BASE_URL . "/pages/user/equipamento.php?id=". (int) $equipamento["id_equipamento"];
-                ?>
+                        $linkDetalhes =  BASE_URL . "/pages/user/equipamento.php?id=" . (int) $equipamento["id_equipamento"];
+                    ?>
 
 
                         <tr>
@@ -183,10 +195,10 @@ require_once __DIR__ . "/../../includes/header.php";
 
 
 
-            </tbody>
+                </tbody>
 
-        </table>
-    </div>
+            </table>
+        </div>
 
 
 

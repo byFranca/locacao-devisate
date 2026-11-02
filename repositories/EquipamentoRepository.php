@@ -125,12 +125,45 @@ class EquipamentoRepository
         return $stmt->fetchAll();
     }
 
-    public function filtrarAdm(){
+    public function filtrarAdm($filtro){
         $pdo = Conexao::getInstancia();
         $sql = "SELECT * FROM vw_equipamentos_admin 
         WHERE 1 = 1";
 
-        $stmt = $pdo->query($sql);
+        $parametros = [];
+
+        //busca
+        $busca = $filtro["busca"];
+        if($busca != ""){
+            $sql .= " AND (nome LIKE :busca1 OR id_equipamento LIKE :busca2)";
+            $parametros["busca1"] = "%".$busca."%";
+            $parametros["busca2"] = "%".$busca."%";
+        }
+
+        //categoria
+        $categoria = $filtro["categoria"];
+        if($categoria != ""){
+            $sql .= " AND id_categoria = :categoria";
+            $parametros["categoria"] = $categoria;
+        }
+
+        //marca
+        $marca = $filtro["marca"];
+        if($marca != ""){
+            $sql .= " AND id_marca = :marca";
+            $parametros["marca"] = $marca;
+        }
+
+        //ativo
+        $ativo = $filtro["ativo"];
+        if(is_string($ativo) && $ativo != ""){
+            $sql .= " AND ativo = :ativo";
+            $parametros["ativo"] = $ativo;
+        }
+
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($parametros);
         return $stmt->fetchAll();
     }
 
