@@ -716,8 +716,8 @@
     color: var(--cor-texto-principal);
 }
 
-/* Seletor de perfil */
-.modal-perfil select {
+.modal-perfil select,
+.modal-perfil input[type="number"] {
     width: 100%;
     padding: 13px 14px;
 
@@ -731,11 +731,15 @@
     font-family: inherit;
     font-size: 14px;
 
-    cursor: pointer;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.modal-perfil select:focus {
+.modal-perfil select {
+    cursor: pointer;
+}
+
+.modal-perfil select:focus,
+.modal-perfil input[type="number"]:focus {
     border-color: var(--cor-destaque);
     box-shadow: 0 0 0 3px rgb(244 130 54 / 15%);
 }
@@ -859,6 +863,20 @@
     border-right: 2px solid var(--cor-sucesso);
     border-left: 2px solid var(--cor-sucesso);
     color: var(--cor-sucesso-texto);
+}
+
+.alerta-erro{
+    justify-self: center;
+    align-self: center;
+    padding: 15px 10px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 15px;
+    background-color: var(--cor-erro-fundo);
+    border-radius: 10px;
+    border-right: 2px solid var(--cor-erro);
+    border-left: 2px solid var(--cor-erro);
+    color: var(--cor-erro-texto);
 }
 
 

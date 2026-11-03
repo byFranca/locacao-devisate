@@ -10,6 +10,18 @@ $cssExtra = [
     "usuarios.css",
 ];
 
+$mensagensStatus = [
+    "sucesso" => ["tipo" => "sucesso", "texto" => "Equipamento atualizado com sucesso."],
+    "method" => ["tipo" => "erro", "texto" => "Requisição inválida. Use o formulário para editar."],
+    "dados" => ["tipo" => "erro", "texto" => "Dados inválidos. Tente novamente."],
+    "quantidade" => ["tipo" => "erro", "texto" => "Quantidade inválida. O total e os disponíveis devem ser números inteiros, e os disponíveis não podem passar do total."],
+    "preco" => ["tipo" => "erro", "texto" => "Preço da diária inválido. Informe um valor maior que zero."],
+    "erro_banco" => ["tipo" => "erro", "texto" => "Não foi possível salvar as alterações. Tente novamente mais tarde."],
+];
+
+$codigoStatus = $_GET["status"] ?? "";
+$mensagem = is_string($codigoStatus) ? ($mensagensStatus[$codigoStatus] ?? null) : null;
+
 $filtro = [
     "busca" => $_GET["busca"] ?? "",
     "categoria" => $_GET["categoria"] ?? "",
@@ -37,6 +49,12 @@ $dados = $equipamentoRepository->pegarDados();
 require_once __DIR__ . "/../../includes/header.php";
 ?>
 
+<?php if ($mensagem): ?>
+    <p class="alerta alerta-<?= htmlspecialchars($mensagem["tipo"]) ?>" role="alert">
+        <?= htmlspecialchars($mensagem["texto"]) ?>
+    </p>
+<?php endif; ?>
+
 <div class="cabecalho-pagina">
     <div>
         <p class="etiqueta">Gestão de equipamentos</p>
@@ -45,7 +63,7 @@ require_once __DIR__ . "/../../includes/header.php";
     </div>
 
     <div class="cabecalho-acoes">
-        <a href="#" class="botao botao-secundario">Exportar lista</a>
+        <a href="#" class="botao botao-secundario">Adicionar promoção</a>
         <a href="<?= BASE_URL ?>/pages/equipamento_novo.php" class="botao">
             <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />
@@ -179,9 +197,19 @@ require_once __DIR__ . "/../../includes/header.php";
                             </td>
                             <td data-label="total"><?= $equipamento["total"] ?></td>
                             <td data-label="disponível"><span class="disponivel <?= $disponivel ? "ok" : "zero" ?>"><?= $equipamento["disponivel"] ?></span></td>
-                            <td data-label="status"><span class="status <?= $estaAtivo ? "ativo" : "inativo" ?>"><?= $estaAtivo ? "ativo" : "inativo" ?></span></td>
+                            <td data-label="status"><span class="status <?= $estaAtivo ? "ativo" : "inativo" ?>"><?= $estaAtivo ? "ATIVO" : "INATIVO" ?></span></td>
                             <td data-label="acoes" class="acoes">
-                                <a href="<?= BASE_URL ?>/pages/equipamento_editar.php?id=1">Editar</a>
+                                <button type="button" class="botao-editar-perfil"
+                                    data-id="<?= (int) $equipamento["id_equipamento"] ?>"
+                                    data-nome="<?= htmlspecialchars($equipamento["nome"], ENT_QUOTES, "UTF-8") ?>"
+                                    data-preco-dia="<?= htmlspecialchars($equipamento["preco"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                    data-preco-promo="<?= htmlspecialchars($equipamento["preco_promocao"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                    data-total="<?= htmlspecialchars($equipamento["total"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                    data-disponivel="<?= htmlspecialchars($equipamento["disponivel"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                    data-ativo="<?= (int) $equipamento["ativo"] ?>">
+                                    Editar
+                                </button>
+
                                 <a href="<?= $linkDetalhes ?>">Detalhes
                                     <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
                                         <path d="M7 17L17 7M8 7h9v9" />
@@ -203,6 +231,67 @@ require_once __DIR__ . "/../../includes/header.php";
 
 
 </section>
+
+<dialog id="modalEquipamento" class="modal-perfil">
+    <form action="<?= BASE_URL ?>/actions/alterar_equipamento_action.php"
+        method="POST">
+
+        <input type="hidden" name="id_equipamento" id="idEquipamento">
+
+        <div class="modal-cabecalho">
+            <div>
+                <p class="etiqueta">GESTÃO DE EQUIPAMENTOS</p>
+                <h2>Editar equipamento</h2>
+            </div>
+
+            <button type="button"
+                id="fecharModal"
+                aria-label="Fechar janela">
+                X
+            </button>
+        </div>
+
+        <p>
+            Alterando os dados de
+            <strong id="nomeEquipamento"></strong>.
+        </p>
+
+        <label for="precoDia">Preço da diária (R$)</label>
+        <input type="number" name="preco" id="precoDia"
+            step="0.01" min="0" required>
+
+
+        <label for="total">Total de unidades</label>
+        <input type="number" name="total" id="total"
+            min="0" required>
+
+        <label for="disponiveis">Unidades disponiveis</label>
+        <input type="number" name="disponiveis" id="disponiveis"
+            min="0" required>
+
+        <label for="ativo">Status</label>
+        <select name="ativo" id="ativo" required>
+            <option value="1">ATIVO</option>
+            <option value="0">INATIVO</option>
+        </select>
+
+        <p class="modal-aviso" id="avisoPreco" hidden>
+            Atenção: o preço promocional deve ser menor que o preço da diária.
+        </p>
+
+        <div class="modal-acoes">
+            <button type="button" id="cancelarModal">
+                Cancelar
+            </button>
+
+            <button type="submit">
+                Salvar alterações
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script src="<?= BASE_URL ?>/assets/js/janelaEquipamento.js"></script>
 
 <?php
 require_once __DIR__ . "/../../includes/footer.php";

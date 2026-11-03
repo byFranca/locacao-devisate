@@ -125,7 +125,8 @@ class EquipamentoRepository
         return $stmt->fetchAll();
     }
 
-    public function filtrarAdm($filtro){
+    public function filtrarAdm($filtro)
+    {
         $pdo = Conexao::getInstancia();
         $sql = "SELECT * FROM vw_equipamentos_admin 
         WHERE 1 = 1";
@@ -134,29 +135,29 @@ class EquipamentoRepository
 
         //busca
         $busca = $filtro["busca"];
-        if($busca != ""){
+        if ($busca != "") {
             $sql .= " AND (nome LIKE :busca1 OR id_equipamento LIKE :busca2)";
-            $parametros["busca1"] = "%".$busca."%";
-            $parametros["busca2"] = "%".$busca."%";
+            $parametros["busca1"] = "%" . $busca . "%";
+            $parametros["busca2"] = "%" . $busca . "%";
         }
 
         //categoria
         $categoria = $filtro["categoria"];
-        if($categoria != ""){
+        if ($categoria != "") {
             $sql .= " AND id_categoria = :categoria";
             $parametros["categoria"] = $categoria;
         }
 
         //marca
         $marca = $filtro["marca"];
-        if($marca != ""){
+        if ($marca != "") {
             $sql .= " AND id_marca = :marca";
             $parametros["marca"] = $marca;
         }
 
         //ativo
         $ativo = $filtro["ativo"];
-        if(is_string($ativo) && $ativo != ""){
+        if (is_string($ativo) && $ativo != "") {
             $sql .= " AND ativo = :ativo";
             $parametros["ativo"] = $ativo;
         }
@@ -168,7 +169,8 @@ class EquipamentoRepository
         return $stmt->fetchAll();
     }
 
-    public function pegarDados(){
+    public function pegarDados()
+    {
         $pdo = Conexao::getInstancia();
         $sql = "SELECT 
             COUNT(*) AS total_equipamentos,
@@ -180,10 +182,27 @@ class EquipamentoRepository
         return $stmt->fetch();
     }
 
-    public function apagarFoto($id){
+    public function apagarFoto($id)
+    {
         $pdo = Conexao::getInstancia();
         $sql = "DELETE FROM imagem_equipamentos WHERE id_equipamento = ?;";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$id]);
+    }
+
+    public function editarEquipamento($id, $precoDia, $total, $disponivel, $ativo)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "UPDATE equipamentos
+            SET preco_dia = ?, quantidade_total = ?, quantidade_disponivel = ?, ativo = ?
+            WHERE id_equipamento = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $precoDia,
+            $total,
+            $disponivel,
+            $ativo,
+            $id,
+        ]);
     }
 }
