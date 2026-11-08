@@ -10,14 +10,29 @@ $cssExtra = [
     "categoria.css"
 ];
 
+$mensagemStatus = [
+    "sucesso" => "Categoria adicionada com sucesso!",
+    "sucessoApagar" => "Categoria apagada com sucesso!",
+    "method" => "Erro no metodo de envio",
+    "campos" => "Preencha todos os campos antes de criar uma categoria!",
+    "comEquipamentos" => "Essa categoria possui equipamentos vinculados!!",
+    "vazio" => "passe um ID valido para apagar a categoria",
+    "banco" => "Nao foi possivel realizar a ação. Tente novamente em alguns instantes"
+];
+
+$mensagem = $_GET["status"] ?? "";
+
 $headerAtivo = "equipamentos.php";
 
 $categoriaRepository = new CategoriaRepository();
 $categorias = $categoriaRepository->buscarCards();
 
-
 require_once __DIR__ . "/../../includes/header.php";
 ?>
+
+<?php if ($mensagem !== ""): ?>
+    <p class="mensagem <?= htmlspecialchars(str_contains($mensagem, "sucesso") ? "acerto" : "erro") ?>"><?= htmlspecialchars($mensagemStatus[$mensagem] ?? "Ocorreu um erro inesperado") ?></p>
+<?php endif; ?>
 
 <div class="pagina-categorias">
 
@@ -88,9 +103,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
         <div class="categorias-lista">
 
-            <?php if (!$categorias): ?>
-                <p>tem nada</p>
-                <?php else:
+            <?php if ($categorias):
                 foreach ($categorias as $categoria): ?>
 
                     <article class="categoria-card <?= $categoria["total_equipamentos"] == "0" ? "categoria-sem-equipamentos" : "" ?>">
@@ -117,16 +130,22 @@ require_once __DIR__ . "/../../includes/header.php";
                                 <?= $categoria["total_equipamentos"] == "0" ? "Sem equipamentos" : "Possui equipamentos" ?>
                             </span>
                             <div class="categoria-acoes">
-                                <button type="button" class="botao-acao">
-                                    Editar
-                                </button>
-                                <button
-                                    type="button"
-                                    class="botao-acao perigo"
-                                    <?= $categoria["total_equipamentos"] != "0" ? "disabled" : "" ?>
-                                    title="Categoria com equipamentos vinculados">
-                                    Excluir
-                                </button>
+                                <form action="<?= BASE_URL ?>/actions/excluirCategoria.php" method="POST">
+
+                                    <input
+                                        type="hidden"
+                                        name="id_categoria"
+                                        value="<?= $categoria['id_categoria'] ?>">
+
+                                    <button
+                                        type="submit"
+                                        class="botao-acao perigo"
+                                        <?= $categoria["total_equipamentos"] != "0" ? "disabled" : "" ?>
+                                        title="Categoria com equipamentos vinculados">
+                                        Excluir
+                                    </button>
+
+                                </form>
                             </div>
                         </div>
 

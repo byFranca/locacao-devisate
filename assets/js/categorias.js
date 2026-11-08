@@ -21,7 +21,6 @@ busca.addEventListener("input", () => {
         }
 
     });
-
     vazio.style.display = visiveis ? "none" : "block";
 });
 
@@ -107,3 +106,5 @@ descricao.addEventListener("input", () => {
         descricao.value.length;
 
 });
+
+vazio.style.display = cards.length > 0 ? "none" : "block";
