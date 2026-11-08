@@ -10,6 +10,7 @@ $cssExtra = [
     "catalogo.css",
 ];
 
+
 $filtro = [
     "busca" => $_GET["busca"] ?? "",
     "ordem" => $_GET["ordem"] ?? "",
@@ -49,11 +50,11 @@ require_once __DIR__ . "/../../includes/header.php";
 <div class="cabecalho-pagina">
     <div>
         <p class="etiqueta">Sua obra, em movimento</p>
-        <h1>Catálogo de equipamentos</h1>
+        <h1>Catálogo de equipamentos  <?php echo $usuario["nome"];?></h1>
         <p class="subtitulo">Equipamentos revisados e prontos para cada etapa da sua obra.</p>
     </div>
     <?php if ($perfil == 'ADMIN' || $perfil == "GERENTE" || $perfil == "SUPER-ADMIN"): ?>
-        <a href="<?= BASE_URL ?>/pages/admin/criarEquipamento.php" class="botao">+ Adicionar locação</a>
+        <a href="<?= BASE_URL ?>/pages/admin/criarEquipamento.php" class="botao">+ Adicionar Equipamento</a>
     <?php endif; ?>
 </div>
 

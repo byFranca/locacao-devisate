@@ -73,7 +73,7 @@ $meses = [
 ];
 $dataHoje = date("d") . " de " . $meses[(int) date("n") - 1] . " de " . date("Y");
 
-$paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
+$headerAtivo = $headerAtivo ?? basename($_SERVER["SCRIPT_NAME"]);
 ?>
 
 <!DOCTYPE html>
@@ -112,7 +112,7 @@ $paginaAtual = basename($_SERVER["SCRIPT_NAME"]);
             <nav class="menu" id="menu" aria-label="Menu principal">
                 <?php foreach ($itens as [$texto, $arquivo]): ?>
                     <a href="<?= BASE_URL ?>/pages/<?= $arquivo ?>"
-                        <?= $arquivo === $paginaAtual ? 'class="ativo" aria-current="page"' : "" ?>>
+                        <?= str_contains($arquivo, $headerAtivo) ? 'class="ativo" aria-current="page"' : "" ?>>
                         <?= $texto ?>
 
                     </a>

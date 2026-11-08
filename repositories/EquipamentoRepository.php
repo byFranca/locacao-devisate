@@ -99,7 +99,7 @@ class EquipamentoRepository
         // se tem no estoque
 
         if ($filtro["somente_disponiveis"] == 1) {
-            $sql .= " AND estoque > 0";
+            $sql .= " AND disponivel > 0";
         }
 
         // ordem

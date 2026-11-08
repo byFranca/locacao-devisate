@@ -1,8 +1,9 @@
 <?php
 require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
+require_once __DIR__ . "/../config/app.php";
 $env = parse_ini_file(__DIR__ . "/../.env");
 $apiKey = $env['IMGBB_KEY'];
-$paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/home.php";
+$paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/user/home.php";
 
 $paginaAnterior = preg_replace('/([?&])erro=[^&]*&?/', '$1', $paginaAnterior);
 $paginaAnterior = rtrim($paginaAnterior, '?&');
