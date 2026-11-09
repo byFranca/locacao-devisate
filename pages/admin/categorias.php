@@ -53,13 +53,8 @@ require_once __DIR__ . "/../../includes/header.php";
         <div class="categorias-resumo">
 
             <div class="resumo-item">
-                <strong>6</strong>
+                <strong><?= htmlentities(count($categorias)) ?></strong>
                 <span>Categorias</span>
-            </div>
-
-            <div class="resumo-item">
-                <strong>120</strong>
-                <span>Equipamentos</span>
             </div>
 
         </div>
