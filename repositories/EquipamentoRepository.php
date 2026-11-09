@@ -190,11 +190,11 @@ class EquipamentoRepository
         $stmt->execute([$id]);
     }
 
-    public function editarEquipamento($id, $precoDia, $total, $disponivel, $ativo)
+    public function editarEquipamento($id, $precoDia, $total, $disponivel, $ativo, $idCategoria)
     {
         $pdo = Conexao::getInstancia();
         $sql = "UPDATE equipamentos
-            SET preco_dia = ?, quantidade_total = ?, quantidade_disponivel = ?, ativo = ?
+            SET preco_dia = ?, quantidade_total = ?, quantidade_disponivel = ?, ativo = ?, id_categoria = ?
             WHERE id_equipamento = ?";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
@@ -202,6 +202,7 @@ class EquipamentoRepository
             $total,
             $disponivel,
             $ativo,
+            $idCategoria,
             $id,
         ]);
     }

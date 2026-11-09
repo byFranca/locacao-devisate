@@ -29,10 +29,11 @@ $idEquipamento = filter_var(pegar("id_equipamento"), FILTER_VALIDATE_INT);
 $total = filter_var(pegar("total"), FILTER_VALIDATE_INT);
 $disponivel = filter_var(pegar("disponiveis"), FILTER_VALIDATE_INT);
 $ativo = pegar("ativo");
+$idCategoria = filter_var(pegar("categoria"), FILTER_VALIDATE_INT);
 $precoDia = pegar("preco");
 
 
-if ($idEquipamento === false || $idEquipamento <= 0) {
+if ($idEquipamento === false || $idEquipamento <= 0 || $idCategoria === false || $idCategoria <= 0) {
     header("Location: " . urlStatus($paginaAnterior, "dados"));
     exit;
 }
@@ -62,7 +63,7 @@ if ($disponivel > $total) {
 $equipamentoRepository = new EquipamentoRepository();
 
 try {
-    $equipamentoRepository->editarEquipamento($idEquipamento, $precoDia, $total, $disponivel, $ativo);
+    $equipamentoRepository->editarEquipamento($idEquipamento, $precoDia, $total, $disponivel, $ativo, $idCategoria);
     header("Location: " . urlStatus($paginaAnterior, "sucesso"));
     exit;
 } catch (PDOException $e) {

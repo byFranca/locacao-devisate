@@ -43,5 +43,3 @@ try {
 
 header("Location: " . urlStatus($paginaAnterior, "sucessoApagar"));
 exit;
-
-

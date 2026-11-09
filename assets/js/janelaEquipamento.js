@@ -5,6 +5,7 @@ const campoPrecoDia = document.getElementById("precoDia");
 const campoAtivo = document.getElementById("ativo");
 const avisoPreco = document.getElementById("avisoPreco");
 const campoTotal = document.getElementById("total");
+const campoCategoria = document.getElementById("categoria");
 const campoDisponiveis = document.getElementById("disponiveis");
 const btnFechar = document.getElementById("fecharModal");
 const campoCancelar = document.getElementById("cancelarModal");
@@ -24,9 +25,10 @@ botoesEditar.forEach(botao => {
         campoNome.textContent = botao.dataset.nome;
         campoPrecoDia.value = botao.dataset.precoDia;
         campoAtivo.value = botao.dataset.ativo;
+        campoCategoria.value = botao.dataset.categoria;
         campoTotal.value = botao.dataset.total;
         campoDisponiveis.value = botao.dataset.disponivel;
-
+        
         atualizarAvisos();
 
         modal.showModal();

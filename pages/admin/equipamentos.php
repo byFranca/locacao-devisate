@@ -205,6 +205,7 @@ require_once __DIR__ . "/../../includes/header.php";
                                     data-nome="<?= htmlspecialchars($equipamento["nome"], ENT_QUOTES, "UTF-8") ?>"
                                     data-preco-dia="<?= htmlspecialchars($equipamento["preco"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                                     data-preco-promo="<?= htmlspecialchars($equipamento["preco_promocao"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                    data-categoria="<?= htmlspecialchars($equipamento["id_categoria"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                                     data-total="<?= htmlspecialchars($equipamento["total"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                                     data-disponivel="<?= htmlspecialchars($equipamento["disponivel"] ?? "", ENT_QUOTES, "UTF-8") ?>"
                                     data-ativo="<?= (int) $equipamento["ativo"] ?>">
@@ -274,6 +275,15 @@ require_once __DIR__ . "/../../includes/header.php";
         <select name="ativo" id="ativo" required>
             <option value="1">ATIVO</option>
             <option value="0">INATIVO</option>
+        </select>
+
+        <label for="categoria">Categoria</label>
+        <select name="categoria" id="categoria">
+            <?php if ($categorias):
+                foreach ($categorias as $categoria): ?>
+                    <option value="<?= htmlspecialchars($categoria["id_categoria"]) ?>"><?= $categoria["nome"] ?></option>
+            <?php endforeach;
+            endif; ?>
         </select>
 
         <p class="modal-aviso" id="avisoPreco" hidden>
