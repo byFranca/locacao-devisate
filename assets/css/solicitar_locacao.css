@@ -1,0 +1,332 @@
+
+
+.solicitar-locacao {
+    --sl-destaque: var(--cor-destaque, #f48236);
+    --sl-superficie: var(--cor-superficie, #141a27);
+    --sl-campo: var(--cor-fundo, #0b0e16);
+    --sl-borda: var(--cor-borda, #2a3243);
+    --sl-texto: var(--cor-texto, #f5f6fa);
+    --sl-texto-suave: var(--cor-texto-suave, #a3aec2);
+    --sl-texto-fraco: var(--cor-texto-fraco, #707d94);
+
+    --sl-sucesso: #4fc98a;
+
+    display: block;
+}
+
+[data-tema="claro"] .solicitar-locacao {
+    --sl-sucesso: #1c8a52;
+    --sl-info: #2c5fb8;
+}
+
+/* ---------- Estrutura em duas colunas ---------- */
+
+.solicitar-locacao__form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 24px;
+}
+
+.solicitar-locacao__principal,
+.solicitar-locacao__lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.solicitar-locacao__lateral {
+    position: sticky;
+    top: 24px;
+}
+
+/* ---------- Cartão base ---------- */
+
+.cartao-locacao {
+    background: var(--sl-superficie);
+    border: 1px solid var(--sl-borda);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.cartao-locacao__titulo {
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--sl-texto);
+}
+
+.cartao-locacao__descricao {
+    margin: 4px 0 0;
+    font-size: 0.875rem;
+    color: var(--sl-texto-suave);
+}
+
+/* ---------- Equipamento escolhido ---------- */
+
+.equipamento-escolhido {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.equipamento-escolhido__foto {
+    width: 100px;
+    height: 72px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--sl-campo);
+}
+
+.equipamento-escolhido__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.equipamento-escolhido__nome {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--sl-texto);
+}
+
+.equipamento-escolhido__detalhe {
+    margin: 4px 0;
+    font-size: 0.8125rem;
+    color: var(--sl-texto-suave);
+}
+
+.equipamento-escolhido__disponivel {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--sl-sucesso);
+}
+
+/* ---------- Campos ---------- */
+
+.grade-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.grade-campos .campo {
+    margin-top: 0;
+}
+
+.campo label {
+    font-size: 0.8125rem;
+    color: var(--sl-texto-suave);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--sl-texto);
+    background: var(--sl-campo);
+    border: 1px solid var(--sl-borda);
+    border-radius: 10px;
+}
+
+.campo textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: var(--sl-texto-fraco);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.campo textarea:focus-visible,
+.aceite input:focus-visible {
+    outline: 2px solid var(--sl-destaque);
+    outline-offset: 2px;
+}
+
+/* ---------- Aceite ---------- */
+
+.aceite {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 0.875rem;
+    color: var(--sl-texto-suave);
+    cursor: pointer;
+}
+
+.aceite input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--sl-destaque);
+}
+
+/* ---------- Avisos ---------- */
+
+.aviso {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 20px;
+    padding: 14px 16px;
+    font-size: 0.8125rem;
+    color: var(--sl-texto-suave);
+    border-radius: 10px;
+}
+
+.aviso strong {
+    color: var(--sl-texto);
+    font-size: 0.875rem;
+}
+
+.aviso--info {
+    background: color-mix(in srgb, var(--sl-info) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sl-info) 25%, transparent);
+}
+
+.aviso--info strong {
+    color: var(--sl-info);
+}
+
+.solicitar-locacao__lateral>.aviso {
+    margin-top: 0;
+}
+
+/* ---------- Resumo ---------- */
+
+.situacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.8125rem;
+}
+
+.situacao::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.situacao--pendente {
+    color: var(--sl-destaque);
+}
+
+.resumo__lista {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumo__linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.875rem;
+}
+
+.resumo__linha dt {
+    color: var(--sl-texto-suave);
+}
+
+.resumo__linha dd {
+    margin: 0;
+    color: var(--sl-texto);
+}
+
+.resumo__total {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 20px;
+    border-top: 1px solid var(--sl-borda);
+}
+
+.resumo__total-rotulo {
+    font-size: 0.8125rem;
+    color: var(--sl-texto-suave);
+}
+
+.resumo__total-valor {
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--sl-destaque);
+}
+
+.resumo__total-conta {
+    font-size: 0.75rem;
+    color: var(--sl-texto-fraco);
+}
+
+.resumo__acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ---------- Botão secundário (o .botao principal vem do CSS global) ---------- */
+
+.solicitar-locacao .botao--secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    color: var(--sl-texto);
+    background: transparent;
+    border: 1px solid var(--sl-borda);
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.solicitar-locacao .botao--secundario:hover {
+    border-color: var(--sl-texto-fraco);
+}
+
+/* ---------- Telas menores ---------- */
+
+@media (max-width: 900px) {
+    .solicitar-locacao__form {
+        grid-template-columns: 1fr;
+    }
+
+    .solicitar-locacao__lateral {
+        position: static;
+    }
+}
+
+@media (max-width: 520px) {
+    .grade-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .equipamento-escolhido {
+        flex-wrap: wrap;
+    }
+
+    .equipamento-escolhido__info {
+        flex-basis: calc(100% - 116px);
+    }
+
+    .cartao-locacao {
+        padding: 18px;
+    }
+}

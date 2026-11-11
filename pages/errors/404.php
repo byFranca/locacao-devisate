@@ -1,6 +1,11 @@
 <?php
 http_response_code(404);
 require_once __DIR__ . "/../../config/app.php";
+$paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/user/home.php";
+
+$paginaAnterior = preg_replace('/([?&])erro=[^&]*&?/', '$1', $paginaAnterior);
+$paginaAnterior = rtrim($paginaAnterior, '?&');
+
 ?>
 
 <!DOCTYPE html>
@@ -28,7 +33,7 @@ require_once __DIR__ . "/../../config/app.php";
             <h1>Página não encontrada</h1>
             <img src="<?= BASE_URL ?>/assets/imgs/b.png" alt="">
             <p class="texto-erro">O endereço que você tentou acessar não existe ou foi movido.</p>
-            <a href="<?= BASE_URL ?>/index.php" class="botao">Voltar ao início</a>
+            <a href="<?= $paginaAnterior ?>" class="botao">Voltar</a>
         </div>
 
     </main>

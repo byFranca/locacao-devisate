@@ -176,7 +176,7 @@ require_once __DIR__ . "/../../includes/header.php";
             </div>
 
             <?php if ($disponivel): ?>
-                <a href="<?= BASE_URL ?>/pages/locacao.php?id=<?= (int) $id ?>" class="botao">
+                <a href="<?= BASE_URL ?>/pages/user/solicitarLocacao.php?id=<?= (int) $id ?>" class="botao">
                     <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="3" y="5" width="18" height="16" rx="2" />
                         <path d="M16 3v4M8 3v4M3 11h18" />

@@ -4,7 +4,7 @@ require_once __DIR__ . "/../config/conexao.php";
 
 class ClienteRepository
 {
-    public function criar($idUsuario, $cpfCnpj, $telefone,$cep, $endereco, $cidade, $estado)
+    public function criar($idUsuario, $cpfCnpj, $telefone, $cep, $endereco, $cidade, $estado)
     {
         $pdo = Conexao::getInstancia();
 
@@ -23,5 +23,19 @@ class ClienteRepository
         ]);
 
         return (int) $pdo->lastInsertId();
+    }
+
+    public function pegarDadosPorId($id)
+    {
+        $pdo = Conexao::getInstancia();
+
+        $sql = "SELECT * FROM vw_pegar_dados_cliente WHERE id_cliente = ?;";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $id
+        ]);
+
+        return $stmt->fetch();
     }
 }
