@@ -36,6 +36,8 @@ $imagemPrincipal = $imagens[0] ?? null;
 $perfil = $_SESSION["usuario"]["perfil"];
 $podeEditar = in_array($perfil, ["ADMIN", "GERENTE", "SUPER-ADMIN"], true);
 $mostrarFormulario = $podeEditar && !$imagemPrincipal;
+$link = BASE_URL . "/pages/user/gerenciarEquipamento.php?id=". $id;
+
 //ele só vai mostrar o formulario de enviar imagem se o cara for gerente ou adm
 // e tbm se o equipamento nao tiver uma imagem
 
@@ -85,6 +87,9 @@ require_once __DIR__ . "/../../includes/header.php";
         <h1><?= htmlspecialchars($equipamento["nome"]) ?></h1>
         <p class="subtitulo"><?= htmlspecialchars($subtitulo) ?></p>
     </div>
+    <?php if($podeEditar): ?>
+        <a href="<?= $link?>" class="botao-secundario btn-voltar">Editar</a>
+    <?php endif;?>    
     <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="btn-voltar">Voltar ao catálogo</a>
 </div>
 
@@ -112,7 +117,6 @@ require_once __DIR__ . "/../../includes/header.php";
                                 Nenhum arquivo selecionado
                             </span>
                         </label>
-
                         <input type="file" name="imagem" id="imagem" accept="image/jpeg, image/png, image/webp, image/jpg" required>
 
                         <div class="preview-container" id="preview-container">
@@ -142,6 +146,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
         <div class="card card-sobre">
             <h2>Sobre o equipamento</h2>
+
             <p><?= htmlspecialchars((string) $equipamento["descricao"]) ?></p>
         </div>
 

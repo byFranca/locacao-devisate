@@ -21,6 +21,14 @@
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
 }
+.cabecalho-pagina .botao-secundario{
+    border-color: var(--cor-borda);
+    background-color: var(--cor-destaque);
+}
+.cabecalho-pagina .botao-secundario:hover{
+    border-color: var(--cor-borda);
+    background-color: var(--cor-destaque-hover);
+}
 
 .btn-voltar:hover,
 .botao-secundario:hover {
