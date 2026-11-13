@@ -26,6 +26,7 @@ if (!$equipamento) {
 }
 
 $imagemEquipamento = $equipamento["imagem"] ? $equipamento["imagem"] : BASE_URL . "/assets/imgs/b.png";
+$precoDiaria = $equipamento["preco_promocao"] ? $equipamento["preco_promocao"] : $equipamento["preco_dia"];
 
 $clienteRepository = new ClienteRepository();
 $cliente = $clienteRepository->pegarDadosPorId($_SESSION["usuario"]["id"]);
@@ -34,8 +35,6 @@ $cliente = $clienteRepository->pegarDadosPorId($_SESSION["usuario"]["id"]);
 require_once __DIR__ . "/../../includes/header.php";
 ?>
 
-<!-- Conteúdo de <main class="conteudo-pagina"> da página "Solicitar locação".
-     CSS: assets/css/solicitar_locacao.css (carregar no <head> depois do CSS global) -->
 
 <section class="solicitar-locacao">
 
@@ -119,6 +118,12 @@ require_once __DIR__ . "/../../includes/header.php";
                             pattern="[A-Za-z]{2}" placeholder="SP"
                             value="<?= htmlspecialchars($cliente["estado"] ?? "") ?>">
                     </div>
+
+                </div>
+                <div class="campo">
+                    <label for="observacao">Observação</label>
+                    <textarea id="observacao" name="observacao" rows="4" maxlength="255"
+                        placeholder="Algo que a equipe precise saber? (opcional)"></textarea>
                 </div>
             </section>
 
@@ -129,27 +134,26 @@ require_once __DIR__ . "/../../includes/header.php";
 
             <section class="cartao-locacao resumo">
                 <h2 class="cartao-locacao__titulo">Resumo da locação</h2>
-                <span class="situacao situacao--pendente">Pendente</span>
 
                 <dl class="resumo__lista">
                     <div class="resumo__linha">
                         <dt>Diária por unidade</dt>
-                        <dd id="resumo-diaria">R$ 99,00</dd>
+                        <dd id="resumo-diaria"> <?= htmlspecialchars($precoDiaria)  ?> </dd>
                     </div>
                     <div class="resumo__linha">
                         <dt>Quantidade</dt>
-                        <dd id="resumo-quantidade">2 unidades</dd>
+                        <dd id="resumo-quantidade"></dd>
                     </div>
                     <div class="resumo__linha">
                         <dt>Período</dt>
-                        <dd id="resumo-periodo">7 diárias</dd>
+                        <dd id="resumo-periodo"></dd>
                     </div>
                 </dl>
 
                 <div class="resumo__total">
                     <span class="resumo__total-rotulo">Valor total estimado</span>
-                    <strong class="resumo__total-valor" id="resumo-total">R$ 1.386,00</strong>
-                    <span class="resumo__total-conta" id="resumo-conta">2 × 7 × R$ 99,00</span>
+                    <strong class="resumo__total-valor" id="resumo-total"></strong>
+                    <span class="resumo__total-conta" id="resumo-conta"></span>
                 </div>
 
                 <div class="resumo__acoes">
@@ -164,6 +168,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
 </section>
 
+<script src="<?= BASE_URL ?>/assets/js/solicitarLocacao.js"></script>
 <?php
 require_once __DIR__ . "/../../includes/footer.php";
 
