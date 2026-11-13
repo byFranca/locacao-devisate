@@ -1,32 +1,13 @@
-
-
-.solicitar-locacao {
-    --sl-destaque: var(--cor-destaque, #f48236);
-    --sl-superficie: var(--cor-superficie, #141a27);
-    --sl-campo: var(--cor-fundo, #0b0e16);
-    --sl-borda: var(--cor-borda, #2a3243);
-    --sl-texto: var(--cor-texto, #f5f6fa);
-    --sl-texto-suave: var(--cor-texto-suave, #a3aec2);
-    --sl-texto-fraco: var(--cor-texto-fraco, #707d94);
-
-    --sl-sucesso: #4fc98a;
-
-    display: block;
-}
-
-[data-tema="claro"] .solicitar-locacao {
-    --sl-sucesso: #1c8a52;
-    --sl-info: #2c5fb8;
-}
-
-/* ---------- Estrutura em duas colunas ---------- */
+/* =========================================================
+   FORMULÁRIO DE LOCAÇÃO
+   ========================================================= */
 
 .solicitar-locacao__form {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
+    gap: 28px;
     align-items: start;
-    margin-top: 24px;
+    margin-top: 28px;
 }
 
 .solicitar-locacao__principal,
@@ -41,69 +22,94 @@
     top: 24px;
 }
 
-/* ---------- Cartão base ---------- */
+
+/* =========================================================
+   CARTÕES
+   ========================================================= */
 
 .cartao-locacao {
-    background: var(--sl-superficie);
-    border: 1px solid var(--sl-borda);
-    border-radius: 14px;
-    padding: 24px;
+    background: var(--cor-fundo-destaque);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 26px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.cartao-locacao:hover {
+    border-color: color-mix(in srgb,
+            var(--cor-destaque) 30%,
+            var(--cor-borda));
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
 }
 
 .cartao-locacao__titulo {
     margin: 0;
     font-size: 1.25rem;
-    color: var(--sl-texto);
+    color: var(--cor-texto-principal);
 }
 
 .cartao-locacao__descricao {
-    margin: 4px 0 0;
+    margin: 5px 0 0;
     font-size: 0.875rem;
-    color: var(--sl-texto-suave);
+    line-height: 1.5;
+    color: var(--cor-texto-secundario);
 }
 
-/* ---------- Equipamento escolhido ---------- */
+
+/* =========================================================
+   EQUIPAMENTO
+   ========================================================= */
 
 .equipamento-escolhido {
-    display: flex;
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
     align-items: center;
     gap: 16px;
-    margin: 20px 0;
+    margin: 22px 0;
+    padding: 14px;
+    background: var(--cor-fundo-escuro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
 }
 
 .equipamento-escolhido__foto {
     width: 100px;
     height: 72px;
-    flex-shrink: 0;
     object-fit: cover;
-    border-radius: 8px;
-    background: var(--sl-campo);
+    border-radius: 9px;
+    background: var(--cor-fundo-escuro);
 }
 
 .equipamento-escolhido__info {
-    flex: 1;
     min-width: 0;
 }
 
 .equipamento-escolhido__nome {
     margin: 0;
     font-size: 1rem;
-    color: var(--sl-texto);
+    color: var(--cor-texto-principal);
 }
 
 .equipamento-escolhido__detalhe {
     margin: 4px 0;
     font-size: 0.8125rem;
-    color: var(--sl-texto-suave);
+    line-height: 1.4;
+    color: var(--cor-texto-secundario);
 }
 
 .equipamento-escolhido__disponivel {
-    margin: 0;
+    margin: 6px 0 0;
     font-size: 0.8125rem;
-    color: var(--sl-sucesso);
+    color: var(--cor-sucesso);
 }
 
-/* ---------- Campos ---------- */
+
+/* =========================================================
+   CAMPOS
+   ========================================================= */
 
 .grade-campos {
     display: grid;
@@ -114,7 +120,7 @@
 .campo {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
     margin-top: 16px;
 }
 
@@ -124,156 +130,167 @@
 
 .campo label {
     font-size: 0.8125rem;
-    color: var(--sl-texto-suave);
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
 }
 
 .campo input,
 .campo select,
 .campo textarea {
     width: 100%;
-    padding: 12px 14px;
+    min-height: 46px;
+    padding: 11px 13px;
     font: inherit;
-    color: var(--sl-texto);
-    background: var(--sl-campo);
-    border: 1px solid var(--sl-borda);
+    color: var(--cor-texto-principal);
+    background: var(--cor-fundo-escuro);
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
 }
 
 .campo textarea {
     resize: vertical;
-    min-height: 96px;
+    min-height: 110px;
+    line-height: 1.5;
 }
 
 .campo input::placeholder,
 .campo textarea::placeholder {
-    color: var(--sl-texto-fraco);
+    color: var(--cor-texto-apagado);
 }
 
-.campo input:focus-visible,
-.campo select:focus-visible,
-.campo textarea:focus-visible,
-.aceite input:focus-visible {
-    outline: 2px solid var(--sl-destaque);
-    outline-offset: 2px;
+.campo input:hover,
+.campo select:hover,
+.campo textarea:hover {
+    border-color: color-mix(in srgb,
+            var(--cor-texto-apagado) 45%,
+            var(--cor-borda));
 }
 
-/* ---------- Aceite ---------- */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--cor-destaque);
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb,
+            var(--cor-destaque) 15%,
+            transparent);
+}
+
+
+/* =========================================================
+   ACEITE
+   ========================================================= */
 
 .aceite {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     margin-top: 20px;
     font-size: 0.875rem;
-    color: var(--sl-texto-suave);
+    line-height: 1.4;
+    color: var(--cor-texto-secundario);
     cursor: pointer;
 }
 
 .aceite input {
     width: 18px;
     height: 18px;
-    accent-color: var(--sl-destaque);
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--cor-destaque);
 }
 
-/* ---------- Avisos ---------- */
+
+/* =========================================================
+   AVISO
+   ========================================================= */
 
 .aviso {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
     margin-top: 20px;
     padding: 14px 16px;
     font-size: 0.8125rem;
-    color: var(--sl-texto-suave);
+    line-height: 1.45;
+    color: var(--cor-texto-secundario);
     border-radius: 10px;
 }
 
 .aviso strong {
-    color: var(--sl-texto);
+    color: var(--cor-texto-principal);
     font-size: 0.875rem;
 }
 
-.aviso--info {
-    background: color-mix(in srgb, var(--sl-info) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--sl-info) 25%, transparent);
-}
 
-.aviso--info strong {
-    color: var(--sl-info);
-}
+/* =========================================================
+   RESUMO
+   ========================================================= */
 
-.solicitar-locacao__lateral>.aviso {
-    margin-top: 0;
-}
-
-/* ---------- Resumo ---------- */
-
-.situacao {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-    font-size: 0.8125rem;
-}
-
-.situacao::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-}
-
-.situacao--pendente {
-    color: var(--sl-destaque);
+.resumo {
+    overflow: hidden;
 }
 
 .resumo__lista {
-    margin: 20px 0;
+    margin: 22px 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
 }
 
 .resumo__linha {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    align-items: baseline;
+    gap: 16px;
     font-size: 0.875rem;
 }
 
 .resumo__linha dt {
-    color: var(--sl-texto-suave);
+    color: var(--cor-texto-secundario);
 }
 
 .resumo__linha dd {
     margin: 0;
-    color: var(--sl-texto);
+    max-width: 55%;
+    text-align: right;
+    color: var(--cor-texto-principal);
+    font-weight: 500;
 }
 
 .resumo__total {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     padding-top: 20px;
-    border-top: 1px solid var(--sl-borda);
+    border-top: 1px solid var(--cor-borda);
 }
 
 .resumo__total-rotulo {
     font-size: 0.8125rem;
-    color: var(--sl-texto-suave);
+    color: var(--cor-texto-secundario);
 }
 
 .resumo__total-valor {
-    font-size: 2rem;
+    font-size: clamp(1.8rem, 5vw, 2.2rem);
     line-height: 1.1;
-    color: var(--sl-destaque);
+    color: var(--cor-destaque);
 }
 
 .resumo__total-conta {
     font-size: 0.75rem;
-    color: var(--sl-texto-fraco);
+    line-height: 1.4;
+    color: var(--cor-texto-apagado);
 }
+
+
+/* =========================================================
+   BOTÕES
+   ========================================================= */
 
 .resumo__acoes {
     display: flex;
@@ -282,51 +299,240 @@
     margin-top: 24px;
 }
 
-/* ---------- Botão secundário (o .botao principal vem do CSS global) ---------- */
-
 .solicitar-locacao .botao--secundario {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-height: 44px;
     padding: 10px 18px;
-    color: var(--sl-texto);
+    color: var(--cor-texto-principal);
     background: transparent;
-    border: 1px solid var(--sl-borda);
+    border: 1px solid var(--cor-borda);
     border-radius: 10px;
     text-decoration: none;
     cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
 }
 
 .solicitar-locacao .botao--secundario:hover {
-    border-color: var(--sl-texto-fraco);
+    background: var(--cor-fundo-escuro);
+    border-color: var(--cor-texto-apagado);
 }
 
-/* ---------- Telas menores ---------- */
+
+/* =========================================================
+   TABLET
+   ========================================================= */
 
 @media (max-width: 900px) {
+
     .solicitar-locacao__form {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .solicitar-locacao__lateral {
         position: static;
     }
+
+    .resumo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .resumo .cartao-locacao__titulo {
+        grid-column: 1 / -1;
+    }
+
+    .resumo__lista {
+        margin: 0;
+    }
+
+    .resumo__total {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .resumo__acoes {
+        grid-column: 1 / -1;
+        flex-direction: row;
+    }
+
+    .resumo__acoes .botao {
+        flex: 1;
+    }
 }
 
-@media (max-width: 520px) {
+
+/* =========================================================
+   CELULAR
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .solicitar-locacao__form {
+        margin-top: 20px;
+        gap: 16px;
+    }
+
+    .solicitar-locacao__principal,
+    .solicitar-locacao__lateral {
+        gap: 16px;
+    }
+
+
+    /* ---------- Cards ---------- */
+
+    .cartao-locacao {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+
+    .cartao-locacao__titulo {
+        font-size: 1.1rem;
+    }
+
+    .cartao-locacao__descricao {
+        font-size: 0.8125rem;
+    }
+
+
+    /* ---------- Equipamento ---------- */
+
+    .equipamento-escolhido {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+        margin: 18px 0;
+    }
+
+    .equipamento-escolhido__foto {
+        width: 76px;
+        height: 64px;
+    }
+
+    .equipamento-escolhido__nome {
+        font-size: 0.9375rem;
+    }
+
+    .equipamento-escolhido__detalhe,
+    .equipamento-escolhido__disponivel {
+        font-size: 0.75rem;
+    }
+
+    .equipamento-escolhido .botao--secundario {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 42px;
+    }
+
+
+    /* ---------- Campos ---------- */
+
     .grade-campos {
         grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .grade-campos .campo {
+        margin-top: 16px;
+    }
+
+    .campo {
+        margin-top: 16px;
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+        min-height: 48px;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    /*
+     * Evita zoom automático em iPhone quando o usuário
+     * toca em inputs menores que 16px.
+     */
+
+    .campo textarea {
+        min-height: 120px;
+    }
+
+
+    /* ---------- Resumo ---------- */
+
+    .resumo {
+        display: block;
+    }
+
+    .resumo__lista {
+        margin: 20px 0;
+        gap: 13px;
+    }
+
+    .resumo__linha {
+        font-size: 0.8125rem;
+    }
+
+    .resumo__linha dd {
+        max-width: 60%;
+    }
+
+    .resumo__total {
+        padding-top: 18px;
+    }
+
+    .resumo__total-valor {
+        font-size: 2rem;
+    }
+
+
+    /* ---------- Botões ---------- */
+
+    .resumo__acoes {
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+    }
+
+    .resumo__acoes .botao {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+
+/* =========================================================
+   CELULARES MUITO PEQUENOS
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .cartao-locacao {
+        padding: 17px 14px;
     }
 
     .equipamento-escolhido {
-        flex-wrap: wrap;
+        grid-template-columns: 64px minmax(0, 1fr);
     }
 
-    .equipamento-escolhido__info {
-        flex-basis: calc(100% - 116px);
+    .equipamento-escolhido__foto {
+        width: 64px;
+        height: 58px;
     }
 
-    .cartao-locacao {
-        padding: 18px;
+    .resumo__linha {
+        gap: 8px;
+    }
+
+    .resumo__linha dd {
+        max-width: 55%;
     }
 }
