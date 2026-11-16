@@ -117,7 +117,7 @@ O banco de dados do projeto fica hospedado online e as credenciais ficam fora do
 
 Projeto desenvolvido em trio por estudantes do curso técnico em Desenvolvimento de Sistemas, com fins exclusivamente educacionais. A empresa, os equipamentos e os dados que aparecem no sistema são inventados.
 ## **Autores**
-| [<img src="https://github.com/byFranca.png" width="80" style="border-radius:50%"/>](https://github.com/byFranca) | [<img src="https://github.com/Ryan-XD-png.png" width="80" style="border-radius:50%"/>](https://github.com/Ryan-XD-png) | [<img src="https://github.com/apothesi.png" width="80" style="border-radius:50%"/>](https://github.com/apothesi)|
+| [<img src="https://github.com/byFranca.png" width="80" style="border-radius:50%"/>](https://github.com/byFranca) | [<img src="https://github.com/RyanAugustoResende.png" width="80" style="border-radius:50%"/>](https://github.com/RyanAugustoResende) | [<img src="https://github.com/apothesi.png" width="80" style="border-radius:50%"/>](https://github.com/apothesi)|
 |:---:|:---:|:---:|
 | **Miguel França** | **Ryan Resende** | **Murilo Souza Targa** |
-| [github.com/byFranca](https://github.com/byFranca) | [github.com/Ryan-XD-png](https://github.com/Ryan-XD-png) | [github.com/apothesi](https://github.com/apothesi)|
+| [github.com/byFranca](https://github.com/byFranca) | [github.com/RyanAugustoResende](https://github.com/RyanAugustoResende) | [github.com/apothesi](https://github.com/apothesi)|
