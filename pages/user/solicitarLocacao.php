@@ -24,6 +24,11 @@ if (!$equipamento) {
     header("Location: " . BASE_URL . "/pages/errors/404.php");
     exit;
 }
+$disponivel = $equipamento["disponivel"] > 0;
+if(!$disponivel){
+    header("Location: " . BASE_URL . "/pages/errors/404.php");
+    exit;
+}
 
 $imagemEquipamento = $equipamento["imagem"] ? $equipamento["imagem"] : BASE_URL . "/assets/imgs/b.png";
 $precoDiaria = $equipamento["preco_promocao"] ? $equipamento["preco_promocao"] : $equipamento["preco_dia"];
@@ -31,6 +36,36 @@ $precoDiaria = $equipamento["preco_promocao"] ? $equipamento["preco_promocao"] :
 $clienteRepository = new ClienteRepository();
 $cliente = $clienteRepository->pegarDadosPorId($_SESSION["usuario"]["id"]);
 
+
+$estados = [
+    "AC",
+    "AL",
+    "AP",
+    "AM",
+    "BA",
+    "CE",
+    "DF",
+    "ES",
+    "GO",
+    "MA",
+    "MT",
+    "MS",
+    "MG",
+    "PA",
+    "PB",
+    "PR",
+    "PE",
+    "PI",
+    "RJ",
+    "RN",
+    "RS",
+    "RO",
+    "RR",
+    "SC",
+    "SP",
+    "SE",
+    "TO"
+];
 
 require_once __DIR__ . "/../../includes/header.php";
 ?>
@@ -44,7 +79,7 @@ require_once __DIR__ . "/../../includes/header.php";
         <p class="subtitulo">Escolha o período e confira os valores antes de enviar sua solicitação.</p>
     </header>
 
-    <form class="solicitar-locacao__form" action="../actions/criar_locacao.php" method="post">
+    <form class="solicitar-locacao__form" action="<?= BASE_URL ?>/actions/criarLocacao_action.php" method="post">
         <!-- <input type="hidden" name="csrf_token" value="..."> -->
 
         <div class="solicitar-locacao__principal">
@@ -99,12 +134,7 @@ require_once __DIR__ . "/../../includes/header.php";
                 </div>
 
                 <div class="grade-campos grade-campos--local">
-                    <div class="campo">
-                        <label for="cep_obra">CEP</label>
-                        <input type="text" id="cep_obra" name="cep_obra" maxlength="8" inputmode="numeric"
-                            placeholder="Somente números"
-                            value="<?= htmlspecialchars($cliente["cep"] ?? "") ?>">
-                    </div>
+
 
                     <div class="campo">
                         <label for="cidade_obra">Cidade *</label>
@@ -113,15 +143,17 @@ require_once __DIR__ . "/../../includes/header.php";
                     </div>
 
                     <div class="campo">
-                        <label for="estado_obra">Estado *</label>
-                        <input type="text" id="estado_obra" name="estado_obra" maxlength="2" required
-                            pattern="[A-Za-z]{2}" placeholder="SP"
-                            value="<?= htmlspecialchars($cliente["estado"] ?? "") ?>">
+                        <label for="estado">Estado *</label>
+                        <select id="estado" name="estado" required>
+                            <?php foreach ($estados as $uf): ?>
+                                <option value="<?= $uf ?>" <?= htmlspecialchars($uf == $cliente["estado"] ? "selected" : "") ?>><?= $uf ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
 
                 </div>
                 <div class="campo">
-                    <label for="observacao">Observação</label>
+                    <label for="observacao">Observação max: 255</label>
                     <textarea id="observacao" name="observacao" rows="4" maxlength="255"
                         placeholder="Algo que a equipe precise saber? (opcional)"></textarea>
                 </div>
@@ -157,7 +189,7 @@ require_once __DIR__ . "/../../includes/header.php";
                 </div>
 
                 <div class="resumo__acoes">
-                    <button type="submit" class="botao">Enviar solicitação</button>
+                    <button id="botao_enviar" type="submit" disabled class="botao disabled">Enviar solicitação</button>
                     <a class="botao botao--secundario" href="catalogo.php">Cancelar</a>
                 </div>
             </section>

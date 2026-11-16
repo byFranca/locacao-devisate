@@ -281,6 +281,17 @@ a:hover {
     text-decoration: none;
 }
 
+.botao.disabled {
+    background-color: var(--cor-desabilitado, #6c757d);
+    color: var(--cor-texto-desabilitado, #adb5bd);
+
+    cursor: not-allowed;
+    opacity: 0.6;
+
+    pointer-events: none;
+    user-select: none;
+}
+
 #btn-troca{
     background-color: transparent;
     border: none;

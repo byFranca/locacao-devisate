@@ -206,4 +206,17 @@ class EquipamentoRepository
             $id,
         ]);
     }
+
+    public function pegarPrecoEQuantidade($id)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT preco_dia, preco_promocao, disponivel FROM vw_mostrar_equipamentos WHERE id_equipamento = ?;";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$id]);
+        $equipamento = $stmt->fetch();
+        if (!$equipamento) {
+            return null;
+        }
+        return [!is_null($equipamento["preco_promocao"]) ? $equipamento["preco_promocao"] : $equipamento["preco_dia"], $equipamento["disponivel"]];
+    }
 }

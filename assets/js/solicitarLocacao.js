@@ -6,6 +6,7 @@ const espDiaria = document.getElementById("resumo-periodo")
 const espTotal = document.getElementById("resumo-total");
 const espConta = document.getElementById("resumo-conta");
 const espPreco = document.getElementById("resumo-diaria");
+const btnEnviar = document.getElementById("botao_enviar");
 
 
 function calcularDias(dataInicio, dataFim) {
@@ -50,6 +51,8 @@ function atualizarTotal() {
     if (!dias) {
         espTotal.textContent = "- - -";
         espConta.textContent = "- - -";
+        btnEnviar.disabled = true;
+        btnEnviar.classList.add("disabled");
         return;
     }
     let quantidade = inputQuantidade.value;
@@ -57,6 +60,8 @@ function atualizarTotal() {
 
     espTotal.textContent = "R$ " + dias * quantidade * preco;
     espConta.textContent = "R$ " + preco + " X " + dias + " X " + quantidade;
+    btnEnviar.disabled = false;
+    btnEnviar.classList.remove("disabled");
 }
 
 function atualizarDataRetirada() {
@@ -82,3 +87,4 @@ inputRetirada.addEventListener("change", atualizarDataRetirada);
 atualizarQuantidade();
 atualizarDataDevolucao();
 atualizarDataRetirada();
+atualizarTotal();
