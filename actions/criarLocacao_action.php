@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/../includes/auth.php";
 require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
+require_once __DIR__ . "/../repositories/LocacoesRepository.php";
 
 $paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/home.php";
 
@@ -33,7 +34,7 @@ $quantidade = filter_var(pegar("quantidade"), FILTER_VALIDATE_INT);
 $dataInicio = lerData(pegar("data_inicio"));
 $dataFim = lerData(pegar("data_prevista_devolucao"));
 $hoje = new DateTime("today");
-echo $hoje->format('y-m-d');
+
 
 $logradouroObra = pegar("local_obra");
 $cidade = pegar("cidade_obra");
@@ -60,3 +61,26 @@ if ($quantidade > $quantidadeEquipamento || $quantidade <= 0) {
     exit;
 }
 
+$localObra = $logradouroObra . ", " . $cidade . ", " . $estado;
+
+try {
+    $locacoesRepository = new LocacoesRepository();
+    $locacoesRepository->add(
+        $idUsuario,
+        $idEquipamento,
+        $quantidade,
+        $dataInicio->format("Y-m-d"),
+        $dataFim->format("Y-m-d"),
+        $precoEquipamento,
+        round($total, 2),
+        $localObra,
+        $observacao === "" ? null : $observacao
+    );
+
+    header("Location: " . urlStatus($paginaAnterior, "sucesso"));
+    exit;
+} catch (PDOException $e) {
+    error_log("ERRO: " . $e->getMessage());
+    header("Location: " . urlStatus($paginaAnterior, "banco"));
+    exit;
+}
