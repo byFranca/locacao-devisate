@@ -10,7 +10,6 @@ require_once __DIR__ . "/../../repositories/UsuarioRepository.php";
 $perfil = $_SESSION["usuario"]["perfil"];
 
 
-$ficha = array_filter($ficha, fn($valor) => $valor !== null && $valor !== "");
 
 $titulo = $perfil["nome"];
 
@@ -20,10 +19,6 @@ $cssExtra = [
 
 require_once __DIR__ . "/../../includes/header.php";
 ?>
-
-<?php if ($textoMensagem !== null): ?>
-    <p class="mensagem <?= $mensagem === "sucesso" || $mensagem === "apagarSucesso" ? "acerto" : "errado" ?>"><?= htmlspecialchars($textoMensagem) ?></p>
-<?php endif; ?>
 
 <div class="cabecalho-pagina">
     <div>
