@@ -219,4 +219,11 @@ class EquipamentoRepository
         }
         return [!is_null($equipamento["preco_promocao"]) ? $equipamento["preco_promocao"] : $equipamento["preco_dia"], $equipamento["disponivel"]];
     }
+
+    public function buscarTodos(){
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT * FROM vw_mostrar_equipamentos";
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll();
+    }
 }

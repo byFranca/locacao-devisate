@@ -1,0 +1,307 @@
+/* =====================================================
+   PÁGINA DE PROMOÇÕES
+   Carregar DEPOIS de categoria.css: reaproveita o cabeçalho,
+   a busca, o modal, os campos e os botões de lá.
+   Aqui ficam só as partes novas.
+   ===================================================== */
+
+/* ---------- Card ---------- */
+
+.promocao-card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 9px;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.promocao-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--cor-destaque-borda);
+    box-shadow: 0 14px 32px -22px var(--cor-destaque-brilho);
+}
+
+.promocao-card-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* ---------- Selo de situação ---------- */
+
+.promocao-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    color: var(--cor-texto-apagado);
+}
+
+.promocao-selo span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cor-texto-apagado);
+}
+
+.promocao-selo-ativa {
+    background-color: var(--cor-sucesso-fundo);
+    border-color: var(--cor-sucesso);
+    color: var(--cor-sucesso);
+}
+
+.promocao-selo-ativa span {
+    background-color: var(--cor-sucesso);
+}
+
+.promocao-selo-agendada {
+    background-color: var(--cor-destaque-suave);
+    border-color: var(--cor-destaque-borda);
+    color: var(--cor-destaque-texto);
+}
+
+.promocao-selo-agendada span {
+    background-color: var(--cor-destaque);
+}
+
+/* expirada e inativa usam o estilo neutro padrão do selo */
+
+/* ---------- Conteúdo ---------- */
+
+.promocao-card-conteudo {
+    flex: 1;
+    padding: 26px 0 22px;
+}
+
+.promocao-card-conteudo h2 {
+    margin: 0 0 18px;
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 32px;
+    line-height: .95;
+    color: var(--cor-texto-principal);
+}
+
+.promocao-precos {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.promocao-preco small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--cor-texto-apagado);
+}
+
+.promocao-preco s {
+    font-size: 16px;
+    color: var(--cor-texto-apagado);
+    text-decoration-thickness: 1.5px;
+}
+
+.promocao-preco-novo strong {
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 44px;
+    line-height: .85;
+    color: var(--cor-destaque-texto);
+}
+
+.promocao-desconto {
+    align-self: center;
+    padding: 4px 9px;
+    background-color: var(--cor-destaque);
+    border-radius: 6px;
+    font-family: "Barlow Condensed", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #fff;
+}
+
+.promocao-diaria {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--cor-texto-apagado);
+}
+
+/* ---------- Validade ---------- */
+
+.promocao-validade {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.promocao-validade small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--cor-texto-apagado);
+}
+
+.promocao-validade span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cor-texto-principal);
+}
+
+/* ---------- Rodapé do card ---------- */
+
+.promocao-card .categoria-card-rodape {
+    justify-content: flex-end;
+}
+
+/* ---------- Promoções encerradas / desativadas ---------- */
+
+.promocao-expirada .promocao-card-conteudo,
+.promocao-inativa .promocao-card-conteudo {
+    opacity: .6;
+}
+
+.promocao-expirada .promocao-preco-novo strong,
+.promocao-inativa .promocao-preco-novo strong {
+    color: var(--cor-texto-secundario);
+}
+
+.promocao-expirada .promocao-desconto,
+.promocao-inativa .promocao-desconto {
+    background-color: var(--cor-texto-apagado);
+}
+
+/* =====================================================
+   FORMULÁRIO (extras do modal)
+   ===================================================== */
+
+.campo select {
+    width: 100%;
+    padding: 12px 13px;
+    background-color: var(--cor-fundo-escuro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--cor-texto-principal);
+}
+
+.campo select:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px var(--cor-destaque-suave);
+}
+
+.campo-dica {
+    margin: 6px 0 0;
+    font-size: 11px;
+    color: var(--cor-texto-apagado);
+}
+
+.campo-linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.campo-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+}
+
+.campo-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--cor-destaque);
+    cursor: pointer;
+}
+
+/* Modal de confirmação mais estreito */
+.modal-confirmacao {
+    width: min(440px, 100%);
+}
+
+.modal-confirmacao .modal-cabecalho {
+    margin-bottom: 0;
+}
+
+.modal-confirmacao .modal-cabecalho p {
+    line-height: 1.6;
+}
+
+.modal-confirmacao .modal-cabecalho strong {
+    color: var(--cor-texto-principal);
+}
+
+.botao-perigo {
+    background-color: var(--cor-erro);
+    border-color: var(--cor-erro);
+    color: #fff;
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 600px) {
+    .promocao-card {
+        padding: 16px;
+        border-radius: 8px;
+    }
+
+    .promocao-card-conteudo {
+        padding: 18px 0 16px;
+    }
+
+    .promocao-card-conteudo h2 {
+        font-size: 26px;
+        margin-bottom: 14px;
+    }
+
+    .promocao-preco-novo strong {
+        font-size: 38px;
+    }
+
+    .promocao-precos {
+        gap: 16px;
+    }
+
+    .promocao-validade {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .promocao-validade div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .promocao-card .categoria-card-rodape {
+        padding-top: 12px;
+    }
+
+    .campo-linha {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

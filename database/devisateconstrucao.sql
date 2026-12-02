@@ -288,3 +288,18 @@ SELECT
 FROM usuarios u
 LEFT JOIN clientes c
     ON u.id_usuario = c.id_usuario;
+
+    
+
+CREATE OR REPLACE VIEW vw_promocoes_cards AS
+SELECT
+    p.id_promocao,
+    p.id_equipamento,
+    e.nome,
+    e.preco_dia,
+    p.preco_promocional,
+    p.data_inicio,
+    p.data_fim,
+    p.ativo
+FROM promocoes p
+INNER JOIN equipamentos e ON e.id_equipamento = p.id_equipamento;
