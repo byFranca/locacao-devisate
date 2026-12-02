@@ -31,7 +31,7 @@ class Conexao
             );
         } catch (PDOException $e) {
             error_log("Erro de conexão com o banco: " . $e->getMessage()); 
-            require __DIR__ . "/../pages/errors/500.php";
+            header("Location: " . BASE_URL . "/pages/errors/500.php");
             exit;
         }
     }

@@ -1,6 +1,3 @@
-// Só comportamento de tela: abrir/fechar modais, preencher o de edição
-// e filtrar os cards pela busca. A gravação no banco fica nas actions.
-
 const modalPromocao = document.getElementById("modal-promocao");
 const modalExcluir = document.getElementById("modal-excluir-promocao");
 
@@ -37,7 +34,7 @@ function atualizarDicaPreco() {
 
 campoEquipamento.addEventListener("change", atualizarDicaPreco);
 
-/* ---------- Nova promoção ---------- */
+/*Nova promoção*/
 
 document.getElementById("abrir-modal-promocao").addEventListener("click", () => {
     form.reset();
@@ -50,7 +47,7 @@ document.getElementById("abrir-modal-promocao").addEventListener("click", () => 
     abrir(modalPromocao);
 });
 
-/* ---------- Editar promoção ---------- */
+/*Editar promoção */
 
 document.querySelectorAll(".botao-editar-promocao").forEach((botao) => {
     botao.addEventListener("click", () => {
@@ -78,7 +75,7 @@ document.querySelectorAll(".botao-excluir-promocao").forEach((botao) => {
     });
 });
 
-/* ---------- Fechar modais ---------- */
+/* Fechar modais */
 
 ["fechar-modal-promocao", "cancelar-modal-promocao"].forEach((id) => {
     document.getElementById(id).addEventListener("click", () => fechar(modalPromocao));
@@ -101,13 +98,13 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-/* ---------- Data final nunca antes da inicial ---------- */
+/* Data final nunca antes da inicial */
 
 campoInicio.addEventListener("change", () => {
     campoFim.min = campoInicio.value;
 });
 
-/* ---------- Busca por produto ---------- */
+/*Busca */
 
 const busca = document.getElementById("busca-promocao");
 const cards = document.querySelectorAll(".promocao-card");
