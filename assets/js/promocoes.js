@@ -34,7 +34,7 @@ function atualizarDicaPreco() {
 
 campoEquipamento.addEventListener("change", atualizarDicaPreco);
 
-/*Nova promoção*/
+/*nova*/
 
 document.getElementById("abrir-modal-promocao").addEventListener("click", () => {
     form.reset();
@@ -47,7 +47,7 @@ document.getElementById("abrir-modal-promocao").addEventListener("click", () => 
     abrir(modalPromocao);
 });
 
-/*Editar promoção */
+/*Editar*/
 
 document.querySelectorAll(".botao-editar-promocao").forEach((botao) => {
     botao.addEventListener("click", () => {
@@ -65,7 +65,7 @@ document.querySelectorAll(".botao-editar-promocao").forEach((botao) => {
     });
 });
 
-/* ---------- Excluir promoção ---------- */
+/*Excluir promoção*/
 
 document.querySelectorAll(".botao-excluir-promocao").forEach((botao) => {
     botao.addEventListener("click", () => {
@@ -75,7 +75,7 @@ document.querySelectorAll(".botao-excluir-promocao").forEach((botao) => {
     });
 });
 
-/* Fechar modais */
+/*Fechar modais*/
 
 ["fechar-modal-promocao", "cancelar-modal-promocao"].forEach((id) => {
     document.getElementById(id).addEventListener("click", () => fechar(modalPromocao));
@@ -98,27 +98,62 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-/* Data final nunca antes da inicial */
+/*Data final nunca antes da inicial*/
 
 campoInicio.addEventListener("change", () => {
     campoFim.min = campoInicio.value;
 });
 
-/*Busca */
+/*Filtro por situação + busca por produto */
 
 const busca = document.getElementById("busca-promocao");
 const cards = document.querySelectorAll(".promocao-card");
 const vazio = document.getElementById("promocoes-vazio");
+const botoesFiltro = document.querySelectorAll(".filtro-promocao");
 
-busca.addEventListener("input", () => {
+const mensagensVazio = {
+    ativa: "Nenhuma promoção em vigor no momento.",
+    agendada: "Nenhuma promoção agendada.",
+    expirada: "Nenhuma promoção encerrada.",
+    inativa: "Nenhuma promoção desativada.",
+    todas: "Nenhuma promoção cadastrada.",
+};
+
+let filtroAtual = "ativa"; // padrão: só as em vigor
+
+function aplicarFiltros() {
     const termo = busca.value.trim().toLowerCase();
     let visiveis = 0;
 
     cards.forEach((card) => {
-        const bate = card.dataset.produto.includes(termo);
-        card.style.display = bate ? "" : "none";
-        if (bate) visiveis++;
+        const bateEstado = filtroAtual === "todas" || card.dataset.estado === filtroAtual;
+        const bateBusca = card.dataset.produto.includes(termo);
+        const mostrar = bateEstado && bateBusca;
+
+        card.hidden = !mostrar;
+        if (mostrar) visiveis++;
     });
 
+    vazio.textContent = termo !== ""
+        ? "Nenhuma promoção encontrada nesse filtro."
+        : mensagensVazio[filtroAtual];
     vazio.style.display = visiveis === 0 ? "block" : "none";
+}
+
+botoesFiltro.forEach((botao) => {
+    botao.addEventListener("click", () => {
+        filtroAtual = botao.dataset.filtro;
+
+        botoesFiltro.forEach((b) => {
+            const ativo = b === botao;
+            b.classList.toggle("ativo", ativo);
+            b.setAttribute("aria-pressed", ativo ? "true" : "false");
+        });
+
+        aplicarFiltros();
+    });
 });
+
+busca.addEventListener("input", aplicarFiltros);
+
+aplicarFiltros();

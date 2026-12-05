@@ -87,20 +87,14 @@ function textoPrazo(array $p, DateTime $hoje): string
     return $dias === 1 ? "Resta 1 dia" : "Restam $dias dias";
 }
 
-$totalEmVigor = 0;
-$totalAgendadas = 0;
-$totalEncerradas = 0;
+$contagem = ["ativa" => 0, "agendada" => 0, "expirada" => 0, "inativa" => 0];
 
 foreach ($promocoes as $p) {
     [$estado] = estadoPromocao($p, $hoje);
-    if ($estado === "ativa") {
-        $totalEmVigor++;
-    } elseif ($estado === "agendada") {
-        $totalAgendadas++;
-    } else {
-        $totalEncerradas++;
-    }
+    $contagem[$estado]++;
 }
+
+$totalPromocoes = count($promocoes);
 
 require_once __DIR__ . "/../../includes/header.php";
 ?>
@@ -130,18 +124,18 @@ require_once __DIR__ . "/../../includes/header.php";
         <div class="categorias-resumo">
 
             <div class="resumo-item">
-                <strong><?= $totalEmVigor ?></strong>
+                <strong><?= $contagem["ativa"] ?></strong>
                 <span>Em vigor</span>
             </div>
 
             <div class="resumo-item">
-                <strong><?= $totalAgendadas ?></strong>
+                <strong><?= $contagem["agendada"] ?></strong>
                 <span>Agendadas</span>
             </div>
 
             <div class="resumo-item">
-                <strong><?= $totalEncerradas ?></strong>
-                <span>Encerradas</span>
+                <strong><?= $totalPromocoes ?></strong>
+                <span>Total</span>
             </div>
 
         </div>
@@ -170,6 +164,29 @@ require_once __DIR__ . "/../../includes/header.php";
     </div>
 
 
+    <!-- FILTRO POR SITUAÇÃO -->
+    <div class="promocoes-filtros" role="group" aria-label="Filtrar promoções por situação">
+        <?php
+        $filtros = [
+            "ativa" => "Em vigor",
+            "agendada" => "Agendadas",
+            "expirada" => "Encerradas",
+            "inativa" => "Desativadas",
+            "todas" => "Todas",
+        ];
+
+        foreach ($filtros as $valor => $rotulo):
+            $quantidade = $valor === "todas" ? $totalPromocoes : $contagem[$valor];
+            ?>
+            <button type="button" class="filtro-promocao <?= $valor === "ativa" ? "ativo" : "" ?>"
+                data-filtro="<?= $valor ?>" aria-pressed="<?= $valor === "ativa" ? "true" : "false" ?>">
+                <?= $rotulo ?>
+                <span><?= $quantidade ?></span>
+            </button>
+        <?php endforeach; ?>
+    </div>
+
+
     <!-- LISTA -->
     <section class="categorias-conteudo">
 
@@ -182,12 +199,13 @@ require_once __DIR__ . "/../../includes/header.php";
                     : 0;
                 ?>
 
-                <article class="promocao-card promocao-<?= $estado ?>"
-                    data-produto="<?= htmlspecialchars(mb_strtolower($promocao["nome"])) ?>">
+                <article class="promocao-card promocao-<?= $estado ?>" data-estado="<?= $estado ?>"
+                    data-produto="<?= htmlspecialchars(mb_strtolower($promocao["nome"])) ?>"
+                    <?= $estado !== "ativa" ? "hidden" : "" ?>>
 
                     <div class="promocao-card-topo">
                         <span class="categoria-id">
-                            <?= htmlspecialchars($promocao["id_equipamento"]) ?>
+                            Produto <?= htmlspecialchars($promocao["id_equipamento"]) ?>
                         </span>
 
                         <span class="promocao-selo promocao-selo-<?= $estado ?>">

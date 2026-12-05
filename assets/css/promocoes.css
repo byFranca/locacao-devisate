@@ -1,10 +1,3 @@
-/* =====================================================
-   PÁGINA DE PROMOÇÕES
-   Carregar DEPOIS de categoria.css: reaproveita o cabeçalho,
-   a busca, o modal, os campos e os botões de lá.
-   Aqui ficam só as partes novas.
-   ===================================================== */
-
 /* ---------- Card ---------- */
 
 .promocao-card {
@@ -28,6 +21,62 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
+}
+
+/* O display:flex do card sobrescreve o atributo hidden, então reforça aqui */
+.promocao-card[hidden] {
+    display: none;
+}
+
+/* ---------- Filtro por situação ---------- */
+
+.promocoes-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.filtro-promocao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.filtro-promocao span {
+    min-width: 20px;
+    padding: 1px 6px;
+    background-color: var(--cor-fundo-escuro);
+    border-radius: 999px;
+    font-size: 10px;
+    text-align: center;
+    color: var(--cor-texto-apagado);
+}
+
+.filtro-promocao:hover {
+    border-color: var(--cor-destaque-borda);
+    color: var(--cor-destaque-texto);
+}
+
+.filtro-promocao.ativo {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: #fff;
+}
+
+.filtro-promocao.ativo span {
+    background-color: rgba(255, 255, 255, .22);
+    color: #fff;
 }
 
 /* ---------- Selo de situação ---------- */
