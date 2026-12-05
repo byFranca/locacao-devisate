@@ -29,4 +29,35 @@ class PromocaoRepository
         ]);
     }
 
-}   
+    public function editarPromocao($idPromocao, $idEquipamento, $precoPromocional, $dataInicio, $dataFim, $ativo)
+    {
+        $pdo = Conexao::getInstancia();
+
+        $sql = "UPDATE promocoes
+                SET id_equipamento = :id_equipamento,
+                    preco_promocional = :preco_promocional,
+                    data_inicio = :data_inicio,
+                    data_fim = :data_fim,
+                    ativo = :ativo
+                WHERE id_promocao = :id_promocao;";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ":id_equipamento" => $idEquipamento,
+            ":preco_promocional" => $precoPromocional,
+            ":data_inicio" => $dataInicio,
+            ":data_fim" => $dataFim,
+            ":ativo" => $ativo,
+            ":id_promocao" => $idPromocao
+        ]);
+    }
+
+    public function excluirPromocao($idPromocao)
+    {
+        $pdo = Conexao::getInstancia();
+
+        $sql = "DELETE FROM promocoes WHERE id_promocao = :id_promocao;";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([":id_promocao" => $idPromocao]);
+    }
+
+}
