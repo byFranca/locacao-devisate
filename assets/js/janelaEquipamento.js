@@ -28,7 +28,7 @@ botoesEditar.forEach(botao => {
         campoCategoria.value = botao.dataset.categoria;
         campoTotal.value = botao.dataset.total;
         campoDisponiveis.value = botao.dataset.disponivel;
-        
+
         atualizarAvisos();
 
         modal.showModal();
@@ -44,4 +44,39 @@ btnFechar.addEventListener("click", () => {
 
 campoCancelar.addEventListener("click", () => {
     modal.close();
+});
+
+// ========== Modal de exclusão ==========
+
+const modalExcluir = document.getElementById("modalExcluirEquipamento");
+
+const campoIdExcluir = document.getElementById("idExcluirEquipamento");
+const campoNomeExcluir = document.getElementById("nomeExcluirEquipamento");
+
+const botoesExcluir = document.querySelectorAll(".botao-excluir-equipamento");
+
+const btnFecharExcluir = document.getElementById("fecharModalExcluir");
+const btnCancelarExcluir = document.getElementById("cancelarExcluir");
+
+// Abrir modal
+botoesExcluir.forEach(botao => {
+
+    botao.addEventListener("click", () => {
+
+        campoIdExcluir.value = botao.dataset.id;
+        campoNomeExcluir.textContent = botao.dataset.nome;
+
+        modalExcluir.showModal();
+
+    });
+
+});
+
+// Fechar modal
+btnFecharExcluir.addEventListener("click", () => {
+    modalExcluir.close();
+});
+
+btnCancelarExcluir.addEventListener("click", () => {
+    modalExcluir.close();
 });

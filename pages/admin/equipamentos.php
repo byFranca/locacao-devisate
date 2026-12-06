@@ -17,6 +17,9 @@ $mensagensStatus = [
     "quantidade" => ["tipo" => "erro", "texto" => "Quantidade inválida. O total e os disponíveis devem ser números inteiros, e os disponíveis não podem passar do total."],
     "preco" => ["tipo" => "erro", "texto" => "Preço da diária inválido. Informe um valor maior que zero."],
     "erro_banco" => ["tipo" => "erro", "texto" => "Não foi possível salvar as alterações. Tente novamente mais tarde."],
+    "excluido" => ["tipo" => "sucesso", "texto" => "Equipamento excluido!"],
+    "erroExcluir" => ["tipo" => "erro", "texto" => "Erro ao excluir equipamento"],
+    "emUso" => ["tipo" => "erro", "texto" => "Este equipamento possui locações e não pode ser excluído. Inative-o em vez disso."]
 ];
 
 $codigoStatus = $_GET["status"] ?? "";
@@ -199,24 +202,37 @@ require_once __DIR__ . "/../../includes/header.php";
                             <td data-label="total"><?= $equipamento["total"] ?></td>
                             <td data-label="disponível"><span class="disponivel <?= $disponivel ? "ok" : "zero" ?>"><?= $equipamento["disponivel"] ?></span></td>
                             <td data-label="status"><span class="status <?= $estaAtivo ? "ativo" : "inativo" ?>"><?= $estaAtivo ? "ATIVO" : "INATIVO" ?></span></td>
-                            <td data-label="acoes" class="acoes">
-                                <button type="button" class="botao-editar-perfil"
-                                    data-id="<?= (int) $equipamento["id_equipamento"] ?>"
-                                    data-nome="<?= htmlspecialchars($equipamento["nome"], ENT_QUOTES, "UTF-8") ?>"
-                                    data-preco-dia="<?= htmlspecialchars($equipamento["preco"] ?? "", ENT_QUOTES, "UTF-8") ?>"
-                                    data-preco-promo="<?= htmlspecialchars($equipamento["preco_promocao"] ?? "", ENT_QUOTES, "UTF-8") ?>"
-                                    data-categoria="<?= htmlspecialchars($equipamento["id_categoria"] ?? "", ENT_QUOTES, "UTF-8") ?>"
-                                    data-total="<?= htmlspecialchars($equipamento["total"] ?? "", ENT_QUOTES, "UTF-8") ?>"
-                                    data-disponivel="<?= htmlspecialchars($equipamento["disponivel"] ?? "", ENT_QUOTES, "UTF-8") ?>"
-                                    data-ativo="<?= (int) $equipamento["ativo"] ?>">
-                                    Editar
-                                </button>
+                            <td data-label="Ações" class="acoes">
+                                <div class="acoes-container">
 
-                                <a href="<?= $linkDetalhes ?>">Detalhes
-                                    <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path d="M7 17L17 7M8 7h9v9" />
-                                    </svg>
-                                </a>
+                                    <button type="button"
+                                        class="botao-editar-perfil"
+                                        data-id="<?= (int) $equipamento["id_equipamento"] ?>"
+                                        data-nome="<?= htmlspecialchars($equipamento["nome"], ENT_QUOTES, "UTF-8") ?>"
+                                        data-preco-dia="<?= htmlspecialchars($equipamento["preco"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                        data-preco-promo="<?= htmlspecialchars($equipamento["preco_promocao"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                        data-categoria="<?= htmlspecialchars($equipamento["id_categoria"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                        data-total="<?= htmlspecialchars($equipamento["total"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                        data-disponivel="<?= htmlspecialchars($equipamento["disponivel"] ?? "", ENT_QUOTES, "UTF-8") ?>"
+                                        data-ativo="<?= (int) $equipamento["ativo"] ?>">
+                                        Editar
+                                    </button>
+
+                                    <button type="button"
+                                        class="botao-excluir-equipamento"
+                                        data-id="<?= (int) $equipamento["id_equipamento"] ?>"
+                                        data-nome="<?= htmlspecialchars($equipamento["nome"], ENT_QUOTES, "UTF-8") ?>">
+                                        Excluir
+                                    </button>
+
+                                    <a href="<?= $linkDetalhes ?>" class="botao-detalhes">
+                                        Detalhes
+                                        <svg class="icone pequeno" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M7 17L17 7M8 7h9v9" />
+                                        </svg>
+                                    </a>
+
+                                </div>
                             </td>
                         </tr>
 
@@ -300,6 +316,51 @@ require_once __DIR__ . "/../../includes/header.php";
             </button>
         </div>
     </form>
+</dialog>
+
+<dialog id="modalExcluirEquipamento" class="modal-perfil">
+
+    <form method="POST"
+        action="<?= BASE_URL ?>/actions/excluirEquipamento.php">
+
+        <input type="hidden"
+            name="id_equipamento"
+            id="idExcluirEquipamento">
+
+        <div class="modal-cabecalho">
+            <div>
+                <p class="etiqueta">GESTÃO DE EQUIPAMENTOS</p>
+                <h2>Excluir equipamento</h2>
+            </div>
+
+            <button type="button"
+                id="fecharModalExcluir"
+                aria-label="Fechar janela">
+                X
+            </button>
+        </div>
+
+        <p>
+            Tem certeza de que deseja excluir
+            <strong id="nomeExcluirEquipamento"></strong>?
+
+            Essa ação não poderá ser desfeita.
+        </p>
+
+        <div class="modal-acoes">
+
+            <button type="button" id="cancelarExcluir">
+                Cancelar
+            </button>
+
+            <button type="submit" class="botao-excluir-confirmar">
+                Excluir equipamento
+            </button>
+
+        </div>
+
+    </form>
+
 </dialog>
 
 <script src="<?= BASE_URL ?>/assets/js/janelaEquipamento.js"></script>

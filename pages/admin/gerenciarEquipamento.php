@@ -5,6 +5,20 @@ require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 require_once __DIR__ . "/../../repositories/MarcaRepository.php";
 require_once __DIR__ . "/../../repositories/CategoriaRepository.php";
 
+$mensagensErro = [
+    "vazio" => "Preencha todos os campos obrigatórios.",
+    "tamanho" => "Algum campo passou do tamanho máximo.",
+    "descricao" => "A descrição pode ter no máximo 250 caracteres.",
+    "status" => "Status inválido.",
+    "preco" => "O preço não pode ser negativo.",
+    "estoque" => "As quantidades precisam ser números inteiros não negativos.",
+    "disponivel" => "A quantidade disponível não pode ser maior que o total.",
+    "banco" => "Erro ao inserir dados no banco. Tente novamente em alguns instantes"
+];
+
+$erro = $_GET["erro"] ?? "";
+$mensagemErro = $mensagensErro[$erro] ?? "";
+
 $id = $_GET["id"] ?? null;
 
 $categoriaRepository = new CategoriaRepository();
@@ -48,6 +62,10 @@ $headerAtivo = "catalogo";
 
 require_once __DIR__ . "/../../includes/header.php";
 ?>
+
+<?php if ($mensagemErro !== ""): ?>
+    <div class="mensagem errado"><?= htmlspecialchars($mensagemErro) ?></div>
+<?php endif; ?>
 <div class="cabecalho-pagina">
     <div>
         <p class="etiqueta">GESTÃO DE EQUIPAMENTOS</p>
@@ -60,7 +78,7 @@ require_once __DIR__ . "/../../includes/header.php";
 <div class="form-wrap">
     <!-- ATENÇÃO: ajuste o caminho da action e a função do CSRF -->
     <form class="gerenciar" method="post" novalidate enctype="multipart/form-data"
-        action="<?= BASE_URL ?>/actions/equipamento_salvar.php">
+        action="<?= BASE_URL ?>/actions/gerenciarEquipamento.php">
 
         <input type="hidden" name="id_equipamento" value="<?= htmlspecialchars($infoEquipamento['id_equipamento']) ?>">
 

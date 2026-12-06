@@ -220,10 +220,72 @@ class EquipamentoRepository
         return [!is_null($equipamento["preco_promocao"]) ? $equipamento["preco_promocao"] : $equipamento["preco_dia"], $equipamento["disponivel"]];
     }
 
-    public function buscarTodos(){
+    public function buscarTodos()
+    {
         $pdo = Conexao::getInstancia();
         $sql = "SELECT * FROM vw_mostrar_equipamentos";
         $stmt = $pdo->query($sql);
         return $stmt->fetchAll();
+    }
+
+    public function criar($nome, $descricao, $modelo, $motor, $preco_dia, $quantidade_disponivel, $quantidade_total, $ativo, $id_categoria, $id_marca)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "INSERT INTO equipamentos(nome, descricao, modelo, motor, preco_dia, quantidade_disponivel, quantidade_total, ativo, id_categoria, id_marca)
+            VALUES(?,?,?,?,?,?,?,?,?,?);";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $nome,
+            $descricao,
+            $modelo,
+            $motor,
+            $preco_dia,
+            $quantidade_disponivel,
+            $quantidade_total,
+            $ativo,
+            $id_categoria,
+            $id_marca
+        ]);
+    }
+
+    public function atualizar($id_equipamento, $nome, $descricao, $modelo, $motor, $preco_dia, $quantidade_disponivel, $quantidade_total, $ativo, $id_categoria, $id_marca)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "UPDATE equipamentos
+            SET nome = ?,
+                descricao = ?,
+                modelo = ?,
+                motor = ?,
+                preco_dia = ?,
+                quantidade_disponivel = ?,
+                quantidade_total = ?,
+                ativo = ?,
+                id_categoria = ?,
+                id_marca = ?
+            WHERE id_equipamento = ?;";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $nome,
+            $descricao,
+            $modelo,
+            $motor,
+            $preco_dia,
+            $quantidade_disponivel,
+            $quantidade_total,
+            $ativo,
+            $id_categoria,
+            $id_marca,
+            $id_equipamento
+        ]);
+    }
+
+    function excluir($idEquipamento)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "DELETE FROM equipamentos where id_equipamento = ?;";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            $idEquipamento
+        ]);
     }
 }
