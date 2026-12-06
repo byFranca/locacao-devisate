@@ -21,11 +21,13 @@
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
 }
-.cabecalho-pagina .botao-secundario{
+
+.cabecalho-pagina .botao-secundario {
     border-color: var(--cor-borda);
     background-color: var(--cor-destaque);
 }
-.cabecalho-pagina .botao-secundario:hover{
+
+.cabecalho-pagina .botao-secundario:hover {
     border-color: var(--cor-borda);
     background-color: var(--cor-destaque-hover);
 }
@@ -576,4 +578,221 @@
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+/* ========== Formulário de equipamento ========== */
+
+.form-wrap {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.gerenciar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.coluna-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.gerenciar .card {
+    gap: 16px;
+    padding: 22px;
+}
+
+.card-titulo {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.card-titulo h2 {
+    margin: 0;
+}
+
+.card-titulo p {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+/* ========== Campos ========== */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo label {
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    background-color: var(--cor-fundo-destaque);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    color: var(--cor-texto-principal);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.campo input,
+.campo select {
+    height: 42px;
+}
+
+.campo textarea {
+    display: block;
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
+}
+
+.campo input[type="file"] {
+    height: auto;
+    padding: 8px;
+    font-size: 13px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* ========== Ações ========== */
+
+.acoes-form {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-salvar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    background-color: var(--cor-destaque);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--cor-fundo-escuro);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-salvar:hover {
+    background-color: var(--cor-destaque-hover);
+}
+
+/* ========== Responsivo ========== */
+
+@media (max-width: 900px) {
+    .gerenciar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .campos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .acoes-form {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-form .btn-voltar,
+    .acoes-form .btn-salvar {
+        width: 100%;
+    }
+}
+
+
+/* ===== Blindagem dos campos do formulário ===== */
+
+.gerenciar .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    min-width: 0;
+}
+
+.gerenciar .campo input,
+.gerenciar .campo select,
+.gerenciar .campo textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 12px;
+    background-color: var(--cor-fundo-destaque);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    color: var(--cor-texto-principal);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.gerenciar .campo input,
+.gerenciar .campo select {
+    height: 42px;
+}
+
+.gerenciar .campo input[type="file"] {
+    height: auto;
+    padding: 8px;
+}
+
+.gerenciar .campo textarea {
+    height: auto;
+    min-height: 110px;
+    resize: vertical;
+}
+
+.gerenciar .campo select {
+    padding-right: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+}
+
+.gerenciar .campo input:focus,
+.gerenciar .campo select:focus,
+.gerenciar .campo textarea:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
 }

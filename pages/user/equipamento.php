@@ -36,7 +36,7 @@ $imagemPrincipal = $imagens[0] ?? null;
 $perfil = $_SESSION["usuario"]["perfil"];
 $podeEditar = in_array($perfil, ["ADMIN", "GERENTE", "SUPER-ADMIN"], true);
 $mostrarFormulario = $podeEditar && !$imagemPrincipal;
-$link = BASE_URL . "/pages/user/gerenciarEquipamento.php?id=". $id;
+$link = BASE_URL . "/pages/admin/gerenciarEquipamento.php?id=". $id;
 
 //ele só vai mostrar o formulario de enviar imagem se o cara for gerente ou adm
 // e tbm se o equipamento nao tiver uma imagem
@@ -73,6 +73,8 @@ $titulo = $equipamento["nome"];
 $cssExtra = [
     "equipamento.css",
 ];
+
+$headerAtivo = "catalogo";
 
 require_once __DIR__ . "/../../includes/header.php";
 ?>
