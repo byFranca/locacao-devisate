@@ -51,3 +51,14 @@
     flex-direction: column;
     gap: 24px;
 }
+
+.gerenciar .campo input.invalido,
+.gerenciar .campo select.invalido,
+.gerenciar .campo textarea.invalido {
+    border-color: var(--cor-erro);
+}
+
+.erro-campo {
+    font-size: 12px;
+    color: var(--cor-erro-texto, var(--cor-erro));
+}

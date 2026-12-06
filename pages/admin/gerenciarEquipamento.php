@@ -59,7 +59,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
 <div class="form-wrap">
     <!-- ATENÇÃO: ajuste o caminho da action e a função do CSRF -->
-    <form class="gerenciar" method="post" enctype="multipart/form-data"
+    <form class="gerenciar" method="post" novalidate enctype="multipart/form-data"
         action="<?= BASE_URL ?>/actions/equipamento_salvar.php">
 
         <input type="hidden" name="id_equipamento" value="<?= htmlspecialchars($infoEquipamento['id_equipamento']) ?>">
@@ -115,7 +115,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
             <div class="campo">
                 <label for="descricao">Descrição *</label>
-                <textarea id="descricao" name="descricao" required rows="5"><?= htmlspecialchars($infoEquipamento['descricao']) ?></textarea>
+                <textarea id="descricao" name="descricao" maxlength="250" required rows="5"><?= htmlspecialchars($infoEquipamento['descricao']) ?></textarea>
             </div>
         </div>
 
@@ -140,11 +140,11 @@ require_once __DIR__ . "/../../includes/header.php";
                             value="<?= htmlspecialchars($infoEquipamento['preco_dia']) ?>">
                     </div>
 
-                    <div class="campo">
+                    <!-- <div class="campo">
                         <label for="preco_promocao">Preço promocional (R$)</label>
                         <input type="number" id="preco_promocao" name="preco_promocao" step="0.01" min="0"
-                            value="<?= htmlspecialchars($infoEquipamento['preco_promocao']) ?>">
-                    </div>
+                            value=" htmlspecialchars($infoEquipamento['preco_promocao']) ">
+                    </div> -->
                 </div>
             </div>
 
@@ -190,11 +190,13 @@ require_once __DIR__ . "/../../includes/header.php";
         <!-- Barra de ações (linha inteira embaixo) -->
         <div class="acoes-form">
             <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="btn-voltar">Cancelar</a>
-            <button type="submit" class="btn-salvar">
+            <button id="btn-enviar" type="submit" class="btn-salvar">
                 <?= $equipamento ? 'Salvar alterações' : 'Cadastrar equipamento' ?>
             </button>
         </div>
 
     </form>
 </div>
+
+<script src="<?= BASE_URL ?>/assets/js/gerenciarEquipamento.js"></script>
 <?php require_once __DIR__ . "/../../includes/footer.php"; ?>
