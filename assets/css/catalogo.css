@@ -178,6 +178,20 @@
     cursor: pointer;
 }
 
+.botao-secundario {
+    background-color: var(--cor-fundo-claro);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-principal);
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+}
+
 .botao-limpar {
     display: flex;
     justify-content: center;
@@ -407,14 +421,14 @@
 }
 
 
-.sem-resultados{
+.sem-resultados {
     background-color: var(--cor-erro-fundo);
     color: var(--cor-erro-texto);
     padding: 20px 30px;
     border-radius: 10px;
     border-left: 5px solid var(--cor-erro);
     border-right: 5px solid var(--cor-erro);
-    
+
 }
 
 .produto-descricao {
@@ -635,7 +649,7 @@
     }
 }
 
-.botao-filtros-mobile{
+.botao-filtros-mobile {
     display: none;
 }
 

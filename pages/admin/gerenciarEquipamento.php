@@ -4,7 +4,7 @@ require_once __DIR__ . "/../../includes/csrf.php";
 require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 require_once __DIR__ . "/../../repositories/MarcaRepository.php";
 require_once __DIR__ . "/../../repositories/CategoriaRepository.php";
-
+exigirPerfil(["ADMIN", "SUPER-ADMIN", "GERENTE"]);
 $mensagensErro = [
     "vazio" => "Preencha todos os campos obrigatórios.",
     "tamanho" => "Algum campo passou do tamanho máximo.",
@@ -20,6 +20,9 @@ $erro = $_GET["erro"] ?? "";
 $mensagemErro = $mensagensErro[$erro] ?? "";
 
 $id = $_GET["id"] ?? null;
+if($id){
+    exigirPerfil(["ADMIN", "SUPER-ADMIN"]);
+}
 
 $categoriaRepository = new CategoriaRepository();
 $marcaRepository = new MarcaRepository();

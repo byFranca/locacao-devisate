@@ -89,9 +89,9 @@ require_once __DIR__ . "/../../includes/header.php";
         <h1><?= htmlspecialchars($equipamento["nome"]) ?></h1>
         <p class="subtitulo"><?= htmlspecialchars($subtitulo) ?></p>
     </div>
-    <?php if($podeEditar): ?>
+    <?php if($perfil == "ADMIN" || $perfil == "SUPER-ADMIN"): ?>
         <a href="<?= $link?>" class="botao-secundario btn-voltar">Editar</a>
-    <?php endif;?>    
+    <?php endif;?> 
     <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="btn-voltar">Voltar ao catálogo</a>
 </div>
 

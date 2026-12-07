@@ -50,12 +50,15 @@ require_once __DIR__ . "/../../includes/header.php";
 <div class="cabecalho-pagina">
     <div>
         <p class="etiqueta">Sua obra, em movimento</p>
-        <h1>Catálogo de equipamentos  <?php echo $usuario["nome"];?></h1>
+        <h1>Catálogo de equipamentos <?php echo $usuario["nome"]; ?></h1>
         <p class="subtitulo">Equipamentos revisados e prontos para cada etapa da sua obra.</p>
     </div>
-    <?php if ($perfil == 'ADMIN' || $perfil == "GERENTE" || $perfil == "SUPER-ADMIN"): ?>
-        <a href="<?= BASE_URL ?>/pages/admin/gerenciarEquipamento.php" class="botao">+ Adicionar Equipamento</a>
-    <?php endif; ?>
+    <div class="botoes">
+        <?php if ($perfil == 'ADMIN' || $perfil == "GERENTE" || $perfil == "SUPER-ADMIN"): ?>
+            <a href="<?= BASE_URL ?>/pages/admin/promocoes.php" class="botao botao-secundario">Gerenciar promoções</a>
+            <a href="<?= BASE_URL ?>/pages/admin/gerenciarEquipamento.php" class="botao">+ Adicionar Equipamento</a>
+        <?php endif; ?>
+    </div>
 </div>
 
 <!-- um formulário só (GET): busca, ordenação e filtros -->
@@ -163,7 +166,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
                 <!-- ===== CARD (repete para cada equipamento) ===== -->
                 <?php if ($equipamentos):
-                    foreach ($equipamentos as $equipamento):    
+                    foreach ($equipamentos as $equipamento):
                         $disponivel = $equipamento["disponivel"] > 0;
                         $emPromocao = !is_null($equipamento["preco_promocao"]);
                         $imagemUrl = ($equipamento["imagem"]) ? $equipamento["imagem"] : BASE_URL . "/assets/imgs/b.png";

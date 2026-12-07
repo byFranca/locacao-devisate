@@ -4,7 +4,7 @@ require_once __DIR__ . "/../../config/app.php";
 require_once __DIR__ . "/../../repositories/PromocaoRepository.php";
 require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 
-exigirPerfil(["ADMIN", "SUPER-ADMIN"]);
+exigirPerfil(["ADMIN", "SUPER-ADMIN", "GERENTE"]);
 
 $titulo = "Promoções";
 $cssExtra = [
