@@ -11,3 +11,15 @@ botaoMenu.addEventListener("click", function () {
     imgMenu.setAttribute("src", `${BASE_URL}/assets/imgs/menu_off.png`);
   }
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const modal = document.getElementById("demoModal");
+  const fechar = document.getElementById("fecharDemo");
+
+  fechar.addEventListener("click", () => {
+    modal.hidden = true;
+  });
+
+});

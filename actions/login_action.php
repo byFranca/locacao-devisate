@@ -62,6 +62,7 @@ $_SESSION["usuario"] = [
     "nome"   => $user["nome"],
     "perfil" => $user["perfil"],
 ];
+$_SESSION['mostrarAvisoDemo'] = true;
 
 header("Location: " . BASE_URL . "/pages/user/home.php");
 exit;

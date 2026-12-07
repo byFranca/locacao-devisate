@@ -98,6 +98,7 @@ $headerAtivo = $headerAtivo ?? basename($_SERVER["SCRIPT_NAME"]);
 
 <body>
 
+
     <header class="topo-site" id="topo">
         <div class="topo-conteudo">
 
@@ -107,6 +108,7 @@ $headerAtivo = $headerAtivo ?? basename($_SERVER["SCRIPT_NAME"]);
                     <strong>DEVISATE</strong>
                     <small>CONSTRUÇÕES</small>
                 </div>
+                <span class="demo-badge">DEMO-SITE</span>
             </a>
 
             <nav class="menu" id="menu" aria-label="Menu principal">

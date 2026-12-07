@@ -14,6 +14,9 @@ body {
     display: flex;
     flex-direction: column;
 
+    /* segurança: nada empurra a página para os lados */
+    overflow-x: clip;
+
     font-family: "Barlow", Arial, sans-serif;
     font-size: 15px;
     color: var(--cor-texto-principal);
@@ -28,9 +31,11 @@ a {
     color: var(--cor-destaque);
     text-decoration: none;
 }
-li{
+
+li {
     list-style: none;
 }
+
 a:hover {
     text-decoration: underline;
 }
@@ -52,6 +57,7 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 10;
+    width: 100%;
     background-color: var(--fundo-topo);
     border-bottom: 1px solid #1B2232;
 }
@@ -210,6 +216,9 @@ a:hover {
 
 .botao-menu {
     display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 
     background: none;
     border: 1px solid var(--cor-borda);
@@ -220,9 +229,18 @@ a:hover {
     cursor: pointer;
 }
 
-.botao-menu.aberto{
+.botao-menu.aberto {
     border: 1px solid var(--cor-destaque);
     background: var(--cor-fundo-claro);
+}
+
+/* imagens dos botões com tamanho controlado */
+
+#btn-troca img,
+.botao-menu img {
+    display: block;
+    width: 24px;
+    height: 24px;
 }
 
 /* ========== Conteúdo ========== */
@@ -292,9 +310,12 @@ a:hover {
     user-select: none;
 }
 
-#btn-troca{
+#btn-troca {
+    display: flex;
+    flex-shrink: 0;
     background-color: transparent;
     border: none;
+    cursor: pointer;
 }
 
 /* ========== Rodapé ========== */
@@ -334,6 +355,11 @@ a:hover {
 
 @media (max-width: 1615px) {
 
+    /* o header ocupa a tela toda (antes ficava em 80% e sobrava espaço) */
+    .topo-conteudo {
+        max-width: 100%;
+    }
+
     .botao-menu {
         display: flex;
     }
@@ -367,8 +393,9 @@ a:hover {
 @media (max-width: 600px) {
 
     .topo-conteudo {
-        gap: 12px;
-        padding: 0 16px;
+        height: 56px;
+        gap: 8px;
+        padding: 0 12px;
     }
 
     .data,
@@ -376,14 +403,58 @@ a:hover {
         display: none;
     }
 
+    .logo {
+        gap: 6px;
+        min-width: 0;
+    }
+
+    .logo-img {
+        height: 32px;
+    }
+
+    .logo-texto strong {
+        font-size: 14px;
+    }
+
+    .logo-texto small {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .demo-badge {
+        padding: 2px 5px;
+        font-size: 9px;
+    }
+
     .usuario {
         margin-left: auto;
+        gap: 8px;
         padding-left: 0;
         border-left: none;
     }
 
     .usuario-info strong {
-        max-width: 90px;
+        max-width: 80px;
+        font-size: 13px;
+    }
+
+    .botao-sair {
+        padding: 5px 10px;
+        font-size: 13px;
+    }
+
+    #btn-troca img,
+    .botao-menu img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .botao-menu {
+        padding: 5px;
+    }
+
+    .menu {
+        padding: 12px 12px 16px;
     }
 
     .cabecalho-pagina {
@@ -406,5 +477,155 @@ a:hover {
     /* no celular pequeno fica só o emblema da logo */
     .logo-texto {
         display: none;
+    }
+
+    /* e o nome do usuário sai do topo para caber tudo em uma linha */
+    .usuario-info {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .logo-img {
+        height: 28px;
+    }
+
+    .demo-badge {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .botao-sair {
+        padding: 5px 8px;
+    }
+}
+
+
+.demo-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 7px 11px;
+    margin: 12px 0;
+
+    background: #252525;
+    border: 1px solid #444;
+    border-radius: 7px;
+
+    color: #eee;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.demo-badge {
+    background: #f0a33a;
+    color: #252525;
+
+    padding: 3px 7px;
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.demo-texto {
+    color: #ddd;
+}
+
+@media (max-width: 600px) {
+    .demo-container {
+        flex-wrap: wrap;
+    }
+}
+
+
+.demo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+    background: rgba(0, 0, 0, .75);
+}
+
+.demo-modal[hidden] {
+    display: none;
+}
+
+.demo-modal-conteudo {
+    width: 100%;
+    max-width: 700px;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: #202020;
+    color: #fff;
+
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+
+.demo-modal-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.demo-modal-topo i {
+    color: #f0a33a;
+}
+
+.demo-modal-conteudo h3 {
+    font-size: 19px;
+    margin: 0 0 14px;
+}
+
+.demo-modal-conteudo p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ddd;
+    margin-bottom: 12px;
+}
+
+.demo-modal-conteudo button {
+    width: 100%;
+    margin-top: 5px;
+
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+
+    background: #f0a33a;
+    color: #252525;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.demo-modal-conteudo button:hover {
+    background: #e3972e;
+}
+
+@media (max-width: 600px) {
+    .demo-modal-conteudo {
+        padding: 16px;
     }
 }

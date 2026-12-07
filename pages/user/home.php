@@ -3,12 +3,52 @@ require_once __DIR__ . "/../../includes/auth.php";
 exigirPerfil([]);
 
 $titulo = "Dashboard";
-
+$mostrarAvisoDemo = $_SESSION['mostrarAvisoDemo'] ?? false;
+unset($_SESSION['mostrarAvisoDemo']);
 require_once __DIR__ . "/../../includes/header.php";
 
 // primeiro nome para a saudação
 $primeiroNome = explode(" ", trim($_SESSION["usuario"]["nome"]))[0];
 ?>
+
+
+
+<div class="demo-modal" id="demoModal"
+    <?= !$mostrarAvisoDemo ? 'hidden' : '' ?>>
+    <div class="demo-modal-conteudo"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="demoTitulo">
+
+        <div class="demo-modal-topo">
+            <span class="demo-badge">DEMO SITE</span>
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+
+        <h3 id="demoTitulo">Bem-vindo à demonstração!</h3>
+
+        <p>
+            A <strong>Devisate Construções</strong> é uma empresa fictícia.
+            Esta plataforma foi desenvolvida exclusivamente para fins acadêmicos,
+            de estudo e portfólio.
+        </p>
+
+        <p>
+            Todos os equipamentos, preços e locações apresentados são simulados.
+            Nenhuma atividade comercial real é realizada por este site.
+        </p>
+
+        <p style="font-size: 0.85em; opacity: 0.8;">
+            <em>Demo Site: Fictional company created strictly for educational and portfolio purposes. No real commercial transactions take place here.</em>
+        </p>
+
+        <button type="button" id="fecharDemo">
+            Entendi, acessar o site
+        </button>
+
+    </div>
+</div>
+
 
 <div class="cabecalho-pagina">
     <div>

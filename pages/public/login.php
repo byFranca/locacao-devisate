@@ -47,6 +47,9 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
 
         <section class="lado-direito">
 
+            <div style="background: #f59e0b; color: #000; text-align: center; padding: 8px; font-weight: bold; font-size: 14px;">
+                DEMO SITE — Academic / Educational Project (Fictional Company)
+            </div>
 
             <div class="conteudo">
 
