@@ -50,7 +50,7 @@ function atualizarCoresGrafico(grafico) {
 function criarGrafico(id, tipo, titulo, rotulos, valores) {
 
     const canvas = document.getElementById(id);
-    
+
 
 
     if (!canvas) {
@@ -73,24 +73,32 @@ function criarGrafico(id, tipo, titulo, rotulos, valores) {
                         data: valores,
                         backgroundColor: [
                             pegarCorCSS("--cor-destaque"),
-                           pegarCorCSS("--cor-sucesso"),
+                            pegarCorCSS("--cor-sucesso"),
                             pegarCorCSS("--cor-erro")
-                        ],borderColor: pegarCorCSS("--cor-texto-principal"),
-                        borderWidth:2
+                        ], borderColor: pegarCorCSS("--cor-texto-principal"),
+                        borderWidth: 2
                     }]
-                },options :{
-        ...configuracoes.options,
+                }, options: {
+                    ...configuracoes.options,
 
-        plugins: {
-            ...configuracoes.options?.plugins,
+                    plugins: {
+                        ...configuracoes.options?.plugins,
 
-            legend: {
-                ...configuracoes.options?.plugins?.legend,
-                labels: {
-                    ...configuracoes.options?.plugins?.legend?.labels,
-                    color: pegarCorCSS("--cor-texto-principal")
+                        title: {
+                            display: true,
+                            text: titulo,
+                            color: pegarCorCSS("--cor-texto-principal")
+                        },
+
+                        legend: {
+                            ...configuracoes.options?.plugins?.legend,
+                            labels: {
+                                ...configuracoes.options?.plugins?.legend?.labels,
+                                color: pegarCorCSS("--cor-texto-principal")
+                            }
+                        }
+                    }
                 }
-            }}}
             };
 
             break;
@@ -107,40 +115,46 @@ function criarGrafico(id, tipo, titulo, rotulos, valores) {
                         data: valores,
                         backgroundColor: pegarCorCSS("--cor-destaque-texto")
                     }]
-                },options :{
-        ...configuracoes.options,
+                }, options: {
+                    ...configuracoes.options,
 
-        plugins: {
-            ...configuracoes.options?.plugins,
+                    plugins: {
+                        ...configuracoes.options?.plugins,
 
-            legend: {
-                ...configuracoes.options?.plugins?.legend,
-                labels: {
-                    ...configuracoes.options?.plugins?.legend?.labels,
-                    color: pegarCorCSS("--cor-texto-principal")
+                        title: {
+                            display: true,
+                            text: titulo,
+                            color: pegarCorCSS("--cor-texto-principal")
+                        },
+
+                        legend: {
+                            ...configuracoes.options?.plugins?.legend,
+                            labels: {
+                                ...configuracoes.options?.plugins?.legend?.labels,
+                                color: pegarCorCSS("--cor-texto-principal")
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: pegarCorCSS("--cor-texto-secundario")
+                            },
+                            grid: {
+                                color: pegarCorCSS("--cor-borda")
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: pegarCorCSS("--cor-texto-secundario")
+                            },
+                            grid: {
+                                color: pegarCorCSS("--cor-borda")
+                            }
+                        }
+                    }
                 }
-            }
-        },
-
-        scales: {
-            x: {
-                ticks: {
-                    color: pegarCorCSS("--cor-texto-secundario")
-                },
-                grid: {
-            color: pegarCorCSS("--cor-borda")
-        }
-            },
-            y: {
-                ticks: {
-                    color: pegarCorCSS("--cor-texto-secundario")
-                },
-                grid: {
-            color: pegarCorCSS("--cor-borda")
-        }
-            }
-        }
-    }
             };
 
             break;
@@ -158,41 +172,47 @@ function criarGrafico(id, tipo, titulo, rotulos, valores) {
                         borderColor: pegarCorCSS("--cor-destaque"),
                         tension: 0.3
                     }]
-                },options :{
-        ...configuracoes.options,
+                }, options: {
+                    ...configuracoes.options,
 
-        plugins: {
-            ...configuracoes.options?.plugins,
+                    plugins: {
+                        ...configuracoes.options?.plugins,
 
-            legend: {
-                ...configuracoes.options?.plugins?.legend,
-                labels: {
-                    ...configuracoes.options?.plugins?.legend?.labels,
-                    color: pegarCorCSS("--cor-texto-principal")
+                        title: {
+                            display: true,
+                            text: titulo,
+                            color: pegarCorCSS("--cor-texto-principal")
+                        },
+
+                        legend: {
+                            ...configuracoes.options?.plugins?.legend,
+                            labels: {
+                                ...configuracoes.options?.plugins?.legend?.labels,
+                                color: pegarCorCSS("--cor-texto-principal")
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: pegarCorCSS("--cor-texto-secundario")
+                            },
+                            grid: {
+                                color: pegarCorCSS("--cor-borda")
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: pegarCorCSS("--cor-texto-secundario")
+                            },
+                            grid: {
+                                color: pegarCorCSS("--cor-borda")
+                            }
+                        }
+                    }
                 }
-            }
-        },
-
-        scales: {
-            x: {
-                ticks: {
-                    color: pegarCorCSS("--cor-texto-secundario")
-                },
-                grid: {
-            color: pegarCorCSS("--cor-borda")
-        }
-            },
-            y: {
-                ticks: {
-                    color: pegarCorCSS("--cor-texto-secundario")
-                },
-                grid: {
-            color: pegarCorCSS("--cor-borda")
-        }
-            }
-        }
-    }
-};
+            };
 
             break;
 
@@ -201,14 +221,14 @@ function criarGrafico(id, tipo, titulo, rotulos, valores) {
             console.error("Tipo de gráfico não reconhecido:", tipo);
             return;
     }
-    
+
 
 
     const grafico = new Chart(canvas, configuracoes);
 
-graficos.push(grafico);
+    graficos.push(grafico);
 
-return grafico;
+    return grafico;
 }
 
 const observadorTema = new MutationObserver(() => {
@@ -298,7 +318,7 @@ function carregarGraficosAdmin(dados) {
         dados.locacoesPorMes.map(item => item.mes),
         dados.locacoesPorMes.map(item => Number(item.total))
     );
-} 
+}
 function carregarGraficosCliente(dados) {
 
     // ID 1 - Situação das minhas locações
@@ -376,10 +396,10 @@ async function carregarGraficos() {
 
         if (dados.perfil === "ADMIN") {
             carregarGraficosAdmin(dados)
-    } else {
-        carregarGraficosCliente(dados);
+        } else {
+            carregarGraficosCliente(dados);
 
-    }
+        }
 
 
     } catch (erro) {
