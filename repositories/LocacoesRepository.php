@@ -120,4 +120,46 @@ class LocacoesRepository
         $stmt->execute([$idUsuario]);
         return $stmt->fetchAll();
     }
+    function locacoesPorMesUsuario($idUsuario)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "
+        SELECT
+            DATE_FORMAT(data_inicio, '%Y-%m') AS mes,
+            COUNT(*) AS total
+        FROM locacoes
+        WHERE id_usuario = :idUsuario
+        GROUP BY DATE_FORMAT(data_inicio, '%Y-%m')
+        ORDER BY mes ASC
+    ";
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->bindValue(':idUsuario', $idUsuario);
+
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    public function gastosPorLocacaoUsuario($idUsuario) {
+    $pdo = Conexao::getInstancia();
+    $sql = "
+        SELECT
+            CONCAT('Locação #', id_locacao) AS rotulo,
+            valor_total AS total
+        FROM locacoes
+        WHERE id_usuario = :idUsuario
+        ORDER BY data_inicio DESC
+        LIMIT 10
+    ";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->bindValue(':idUsuario', $idUsuario);
+
+    $stmt->execute();
+
+    return $stmt->fetchAll();
+}
 }

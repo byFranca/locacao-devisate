@@ -14,3 +14,5 @@ $locacoesRepository = new LocacoesRepository();
 $dados["situacaoLocacoesUsuario"] = $locacoesRepository->situacaoLocacoesUsuario($idUsuario);
 $dados["gastoPorCategoria"] = $locacoesRepository->gastoPorCategoria($idUsuario);
 $dados["gastosPorMes"] = $locacoesRepository->gastosPorMes($idUsuario);
+$dados["locacoesPorMesUsuario"] = $locacoesRepository->locacoesPorMesUsuario($idUsuario);
+$dados["gastosPorLocacaoUsuario"] = $locacoesRepository->gastosPorLocacaoUsuario($idUsuario);

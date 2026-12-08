@@ -3,6 +3,9 @@ require_once __DIR__ . "/../../includes/auth.php";
 exigirPerfil([]);
 
 $titulo = "Dashboard";
+$cssExtra = [
+    "dashboard.css",
+];
 $mostrarAvisoDemo = $_SESSION['mostrarAvisoDemo'] ?? false;
 unset($_SESSION['mostrarAvisoDemo']);
 require_once __DIR__ . "/../../includes/header.php";
@@ -58,12 +61,45 @@ $primeiroNome = explode(" ", trim($_SESSION["usuario"]["nome"]))[0];
     </div>
 
     <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="botao">+ Solicitar locação</a>
-    <div style="max-width: 500px;">
-        <canvas id="grafico"></canvas>
+</div>
+<div class="bottom">
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Carregando gráficos...</p>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="<?= BASE_URL ?>/assets/js/graficos.js"></script>
+    <div class="dashboard" id="dashboard" >
+        <div style="max-width: 500px;">
+            <canvas id="grafico1"></canvas>
+        </div>
+        <div style="max-width: 500px;">
+            <canvas id="grafico2"></canvas>
+        </div>
+        <div style="max-width: 500px;">
+            <canvas id="grafico3"></canvas>
+        </div>
+        <div style="max-width: 500px;">
+            <canvas id="grafico4"></canvas>
+        </div>
+        <div style="max-width: 500px;">
+            <canvas id="grafico5"></canvas>
+        </div>
+        <?php if($_SESSION["usuario"]["perfil"]!="CLIENTE"): ?>
+        <div style="max-width: 500px;">
+            <canvas id="grafico6"></canvas>
+        </div>
+        <div style="max-width: 500px;">
+            <canvas id="grafico7"></canvas>
+        </div>
+        <?php endif; ?>
+    </div>
+
 </div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="<?= BASE_URL ?>/assets/js/graficos.js"></script>
+
 
 <?php require_once __DIR__ . "/../../includes/footer.php"; ?>

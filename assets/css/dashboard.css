@@ -1,0 +1,42 @@
+.bottom{
+    display: flex;
+    width: 100%;
+    align-items: center;
+    padding-top:30px ;
+    flex-direction: column;
+}
+.dashboard{
+    padding-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap:60px;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.spinner {
+    width: 90px;
+    height: 90px;
+
+    border: 10px solid var(--cor-texto-principal);
+    border-top: 10px solid var(--cor-destaque);
+
+    border-radius: 50%;
+
+    animation: girar 0.95s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}

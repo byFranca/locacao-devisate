@@ -131,7 +131,7 @@ $headerAtivo = $headerAtivo ?? basename($_SERVER["SCRIPT_NAME"]);
                     <span><?= htmlspecialchars($perfil) ?></span>
                 </div>
 
-                <a href="<?= BASE_URL ?>/actions/logout.php" class="botao-sair">Sair</a>
+                <a href="<?= BASE_URL ?>/actions/auth/logout.php" class="botao-sair">Sair</a>
 
                 <button id="btn-troca">
                     <img id="img-troca" src="<?= BASE_URL ?>/assets/imgs/light_mode.png" alt="">
