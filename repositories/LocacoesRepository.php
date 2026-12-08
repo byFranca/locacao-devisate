@@ -43,7 +43,8 @@ class LocacoesRepository
             FROM locacoes
             GROUP BY mes
             ORDER BY mes";
-        return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll();
     }
 
     function locacoesPorSituacao()
@@ -53,7 +54,9 @@ class LocacoesRepository
             FROM locacoes
             GROUP BY status
             ORDER BY total DESC";
-        return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll();
     }
 
     function locacoesPorCategoria()
@@ -76,6 +79,45 @@ class LocacoesRepository
         FROM locacoes
         GROUP BY rotulo ORDER BY rotulo";
         $stmt = $pdo->query($sql);
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $stmt->fetchAll();
+    }
+
+    function situacaoLocacoesUsuario($idUsuario)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT status AS rotulo, COUNT(*) AS total
+        FROM locacoes WHERE id_usuario = ?
+        GROUP BY status";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$idUsuario]);
+        return $stmt->fetchAll();
+    }
+
+    function gastoPorCategoria($idUsuario)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT c.nome AS rotulo, SUM(l.valor_total) AS total
+        FROM locacoes l
+        JOIN equipamentos e ON e.id_equipamento = l.id_equipamento
+        JOIN categorias c ON c.id_categoria = e.id_categoria
+        WHERE l.id_usuario = ?
+        GROUP BY c.id_categoria, c.nome";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$idUsuario]);
+        return $stmt->fetchAll();
+    }
+
+    function gastosPorMes($idUsuario)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT DATE_FORMAT(data_inicio, '%Y-%m') AS mes, SUM(valor_total) AS total
+            FROM locacoes
+            WHERE id_usuario = ?
+            GROUP BY mes
+            ORDER BY mes";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$idUsuario]);
+        return $stmt->fetchAll();
     }
 }

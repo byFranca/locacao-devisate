@@ -15,5 +15,6 @@ if ($cargo === "SUPER-ADMIN" || $cargo === "ADMIN" || $cargo === "GERENTE") {
 } else {
     require __DIR__ . "/graficos/usuario.php";
 }
+$dados["perfil"] = ($cargo === "SUPER-ADMIN" || $cargo === "ADMIN" || $cargo === "GERENTE") ? "ADMIN" : "CLIENTE";
 
 echo json_encode($dados);

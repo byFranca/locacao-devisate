@@ -5,6 +5,12 @@ if (!isset($cargo)) {
     exit;
 }
 
-$dados = [
-    "status" => "user"
-];
+$idUsuario = $_SESSION["usuario"]["id"];
+
+require_once __DIR__ . "/../../repositories/LocacoesRepository.php";
+
+$locacoesRepository = new LocacoesRepository();
+
+$dados["situacaoLocacoesUsuario"] = $locacoesRepository->situacaoLocacoesUsuario($idUsuario);
+$dados["gastoPorCategoria"] = $locacoesRepository->gastoPorCategoria($idUsuario);
+$dados["gastosPorMes"] = $locacoesRepository->gastosPorMes($idUsuario);
