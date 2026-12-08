@@ -79,7 +79,7 @@ require_once __DIR__ . "/../../includes/header.php";
         <p class="subtitulo">Escolha o período e confira os valores antes de enviar sua solicitação.</p>
     </header>
 
-    <form class="solicitar-locacao__form" action="<?= BASE_URL ?>/actions/locacoes/adicionarLocacao_action.php" method="post">
+    <form class="solicitar-locacao__form" action="<?= BASE_URL ?>/actions/locacoes/adicionarLocacao.php" method="post">
         <!-- <input type="hidden" name="csrf_token" value="..."> -->
 
         <div class="solicitar-locacao__principal">
