@@ -35,4 +35,24 @@ class LocacoesRepository
         $stmt->execute([date("Y-m-d")]);
         return $stmt->rowCount();
     }
+
+    function locacoesPorMes()
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT DATE_FORMAT(data_inicio, '%Y-%m') AS mes, COUNT(*) AS total
+            FROM locacoes
+            GROUP BY mes
+            ORDER BY mes";
+        return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    function locacoesPorSituacao()
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT status, COUNT(*) AS total
+            FROM locacoes
+            GROUP BY status
+            ORDER BY total DESC";
+        return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

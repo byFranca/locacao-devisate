@@ -288,4 +288,30 @@ class EquipamentoRepository
             $idEquipamento
         ]);
     }
+
+    function situacaoPorEquipamento()
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT 
+            COUNT(CASE WHEN ativo = 0 THEN 1 END) AS inativos,
+            COUNT(CASE WHEN ativo = 1 AND quantidade_disponivel > 0 THEN 1 END) AS disponiveis,
+            COUNT(CASE WHEN ativo = 1 AND quantidade_disponivel = 0 THEN 1 END) AS esgotados
+        FROM equipamentos;";
+
+        $stmt = $pdo->query($sql);
+        return $stmt->fetch();
+    }
+
+    function promocoesPorEquipamento()
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT 
+            COUNT(CASE WHEN preco_promocao IS NOT NULL THEN 1 END) as com_promocao,
+            COUNT(CASE WHEN preco_promocao IS NULL THEN 1 END) as sem_promocao
+        FROM vw_equipamentos_admin;";
+
+        $stmt = $pdo->query($sql);
+        return $stmt->fetch();
+    }
+
 }
