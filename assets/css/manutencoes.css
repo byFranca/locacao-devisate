@@ -1,0 +1,49 @@
+/* Complementa o promocoes.css */
+
+.promocao-selo-andamento {
+    background-color: rgba(245, 184, 46, .15);
+    border-color: #d99a0b;
+    color: #d99a0b;
+}
+
+.promocao-selo-andamento span {
+    background-color: #d99a0b;
+}
+
+.manutencao-tipo {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cor-destaque-texto);
+}
+
+.manutencao-descricao {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--cor-texto-secundario);
+    overflow-wrap: anywhere;
+}
+
+.manutencao-card .categoria-card-rodape {
+    justify-content: flex-end;
+}
+
+.campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    background-color: var(--cor-fundo-escuro);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--cor-texto-principal);
+    resize: vertical;
+}
+
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 3px var(--cor-destaque-suave);
+}
