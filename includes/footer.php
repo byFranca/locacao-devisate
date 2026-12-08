@@ -11,10 +11,6 @@
     </div>
 </footer>
 
-<script>
-    const BASE_URL = <?= json_encode(BASE_URL) ?>;
-</script>
-
 <script src="<?= BASE_URL ?>/assets/js/menu.js"></script>
 <script src="<?= BASE_URL ?>/assets/js/tema.js"></script>
 </body>

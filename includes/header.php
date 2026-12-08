@@ -94,10 +94,12 @@ $headerAtivo = $headerAtivo ?? basename($_SERVER["SCRIPT_NAME"]);
             <link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/<?= $css ?>">
         <?php endforeach; ?>
     <?php endif; ?>
+    <script>
+        const BASE_URL = <?= json_encode(BASE_URL) ?>;
+    </script>
 </head>
 
 <body>
-
 
     <header class="topo-site" id="topo">
         <div class="topo-conteudo">

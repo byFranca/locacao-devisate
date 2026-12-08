@@ -58,6 +58,12 @@ $primeiroNome = explode(" ", trim($_SESSION["usuario"]["nome"]))[0];
     </div>
 
     <a href="<?= BASE_URL ?>/pages/user/catalogo.php" class="botao">+ Solicitar locação</a>
+    <div style="max-width: 500px;">
+        <canvas id="grafico"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="<?= BASE_URL ?>/assets/js/graficos.js"></script>
 </div>
 
 <?php require_once __DIR__ . "/../../includes/footer.php"; ?>
