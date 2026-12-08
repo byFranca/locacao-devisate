@@ -22,4 +22,35 @@ class MarcaRepository
             LIMIT 5";
         return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    function buscarCards()
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT m.id_marca, m.nome,
+            COUNT(e.id_equipamento) AS total_equipamentos
+            FROM marcas m
+            LEFT JOIN equipamentos e
+            ON e.id_marca = m.id_marca
+            GROUP BY m.id_marca;";
+
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll();
+    }
+
+    function cadastrarMarca($nome)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "INSERT INTO marcas(nome)
+            VALUES(?);";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$nome]);
+
+    }
+
+    function excluirMarca($idMarca){
+        $pdo = Conexao::getInstancia();
+        $sql = "DELETE FROM marcas WHERE id_marca = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$idMarca]);
+    }
 }

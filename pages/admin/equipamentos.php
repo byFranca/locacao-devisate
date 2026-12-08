@@ -67,8 +67,9 @@ require_once __DIR__ . "/../../includes/header.php";
 
     <div class="cabecalho-acoes">
         <a href="<?= BASE_URL ?>/pages/admin/promocoes.php" class="botao botao-secundario">Gerenciar promoções</a>
+        <a href="<?= BASE_URL ?>/pages/admin/marcas.php" class="botao botao-secundario">Gerenciar marcas</a>
         <a href="<?= BASE_URL ?>/pages/admin/categorias.php" class="botao botao-secundario">Gerenciar categorias</a>
-        <a href="<?= BASE_URL ?>/pages/admin/equipamento_novo.php" class="botao">
+        <a href="<?= BASE_URL ?>/pages/admin/gerenciarEquipamento.php" class="botao">
             <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 5v14M5 12h14" />
             </svg>
