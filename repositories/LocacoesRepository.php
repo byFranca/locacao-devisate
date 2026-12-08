@@ -142,9 +142,10 @@ class LocacoesRepository
         return $stmt->fetchAll();
     }
 
-    public function gastosPorLocacaoUsuario($idUsuario) {
-    $pdo = Conexao::getInstancia();
-    $sql = "
+    public function gastosPorLocacaoUsuario($idUsuario)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "
         SELECT
             CONCAT('Locação #', id_locacao) AS rotulo,
             valor_total AS total
@@ -154,12 +155,63 @@ class LocacoesRepository
         LIMIT 10
     ";
 
-    $stmt = $pdo->prepare($sql);
+        $stmt = $pdo->prepare($sql);
 
-    $stmt->bindValue(':idUsuario', $idUsuario);
+        $stmt->bindValue(':idUsuario', $idUsuario);
 
-    $stmt->execute();
+        $stmt->execute();
 
-    return $stmt->fetchAll();
-}
+        return $stmt->fetchAll();
+    }
+
+    public function listar($idUsuario = null)
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT l.*, e.nome AS equipamento, u.nome AS cliente
+            FROM locacoes l
+            JOIN equipamentos e ON e.id_equipamento = l.id_equipamento
+            JOIN usuarios u ON u.id_usuario = l.id_usuario";
+        $parametros = [];
+
+        if ($idUsuario !== null) {
+            $sql .= " WHERE l.id_usuario = ?";
+            $parametros[] = $idUsuario;
+        }
+
+        $stmt = $pdo->prepare($sql . " ORDER BY l.data_criacao DESC");
+        $stmt->execute($parametros);
+        return $stmt->fetchAll();
+    }
+
+    public function aprovar($idLocacao)
+    {
+        return $this->executar("UPDATE locacoes SET status = 'ATIVA'
+            WHERE id_locacao = ? AND status = 'PENDENTE'", [$idLocacao]);
+    }
+
+    public function devolver($idLocacao)
+    {
+        return $this->executar("UPDATE locacoes SET status = 'DEVOLVIDA', data_devolucao = CURDATE()
+            WHERE id_locacao = ? AND status = 'ATIVA'", [$idLocacao]);
+    }
+
+    public function cancelar($idLocacao)
+    {
+        return $this->executar("UPDATE locacoes SET status = 'CANCELADA'
+            WHERE id_locacao = ? AND status = 'PENDENTE'", [$idLocacao]);
+    }
+
+    public function cancelarDoUsuario($idLocacao, $idUsuario)
+    {
+        return $this->executar("UPDATE locacoes SET status = 'CANCELADA'
+            WHERE id_locacao = ? AND id_usuario = ? AND status = 'PENDENTE'", [$idLocacao, $idUsuario]);
+    }
+
+    private function executar($sql, $parametros)
+    {
+        $pdo = Conexao::getInstancia();
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($parametros);
+        return $stmt->rowCount() > 0;
+    }
 }
