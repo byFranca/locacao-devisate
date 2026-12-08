@@ -106,7 +106,7 @@ require_once __DIR__ . "/../../includes/header.php";
                     <img loading="lazy" src="<?= htmlspecialchars($imagemPrincipal["caminho"]) ?>" alt="<?= htmlspecialchars($equipamento["nome"]) ?>">
 
                 <?php elseif ($podeEditar): ?>
-                    <form action="<?= BASE_URL ?>/actions/salvarFoto_action.php" method="post" enctype="multipart/form-data" class="form-foto">
+                    <form action="<?= BASE_URL ?>/actions/equipamentos/salvarFoto.php" method="post" enctype="multipart/form-data" class="form-foto">
                         <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
                         <input type="hidden" name="id" value="<?= $id ?>">
                         <div class="upload-info">
@@ -137,7 +137,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
             <?php if ($imagemPrincipal && $podeEditar): ?>
                 <div style="display:flex; justify-content:center; width:100%;">
-                    <form action="<?= BASE_URL ?>/actions/apagarFoto_action.php" class="form-foto" method="POST">
+                    <form action="<?= BASE_URL ?>/actions/equipamentos/apagarFoto.php" class="form-foto" method="POST">
                         <input type="hidden" name="idEquipamento" value="<?= $id ?>">
                         <button class="botao apagar" type="submit">Excluir foto</button>
                     </form>

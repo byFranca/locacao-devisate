@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../repositories/PromocaoRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../repositories/PromocaoRepository.php";
 
 $paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/home.php";
 

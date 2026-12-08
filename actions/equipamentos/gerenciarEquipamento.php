@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../repositories/EquipamentoRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../repositories/EquipamentoRepository.php";
 
 
 exigirPerfil(["GERENTE", "ADMIN", "SUPER-ADMIN"]);

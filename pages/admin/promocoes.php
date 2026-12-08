@@ -177,7 +177,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
         foreach ($filtros as $valor => $rotulo):
             $quantidade = $valor === "todas" ? $totalPromocoes : $contagem[$valor];
-            ?>
+        ?>
             <button type="button" class="filtro-promocao <?= $valor === "ativa" ? "ativo" : "" ?>"
                 data-filtro="<?= $valor ?>" aria-pressed="<?= $valor === "ativa" ? "true" : "false" ?>">
                 <?= $rotulo ?>
@@ -197,7 +197,7 @@ require_once __DIR__ . "/../../includes/header.php";
                 $desconto = $promocao["preco_dia"] > 0
                     ? (int) round((1 - $promocao["preco_promocional"] / $promocao["preco_dia"]) * 100)
                     : 0;
-                ?>
+            ?>
 
                 <article class="promocao-card promocao-<?= $estado ?>" data-estado="<?= $estado ?>"
                     data-produto="<?= htmlspecialchars(mb_strtolower($promocao["nome"])) ?>"
@@ -320,9 +320,9 @@ require_once __DIR__ . "/../../includes/header.php";
         </div>
 
 
-        <form id="form-promocao" method="POST" action="<?= BASE_URL ?>/actions/adicionarPromocao.php"
-            data-action-adicionar="<?= BASE_URL ?>/actions/adicionarPromocao.php"
-            data-action-editar="<?= BASE_URL ?>/actions/editarPromocao.php">
+        <form id="form-promocao" method="POST" action="<?= BASE_URL ?>/actions/promocoes/adicionarPromocao.php"
+            data-action-adicionar="<?= BASE_URL ?>/actions/promocoes/adicionarPromocao.php"
+            data-action-editar="<?= BASE_URL ?>/actions/promocoes/editarPromocao.php">
 
             <input type="hidden" name="id_promocao" id="campo-id-promocao" value="">
 
@@ -421,7 +421,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
         </div>
 
-        <form method="POST" action="<?= BASE_URL ?>/actions/excluirPromocao.php">
+        <form method="POST" action="<?= BASE_URL ?>/actions/promocoes/excluirPromocao.php">
 
             <input type="hidden" name="id_promocao" id="excluir-promocao-id" value="">
 

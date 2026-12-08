@@ -81,7 +81,7 @@ $estados = [
                     <p class="erro"><?= htmlspecialchars($mensagens[$chave] ?? "Ocorreu um erro inesperado.") ?></p>
                 <?php endif; ?>
 
-                <form action="<?= BASE_URL ?>/actions/cadastro_action.php" method="POST">
+                <form action="<?= BASE_URL ?>/actions/auth/cadastro.php" method="POST">
 
                     <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
 

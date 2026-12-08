@@ -81,7 +81,7 @@ require_once __DIR__ . "/../../includes/header.php";
 <div class="form-wrap">
     <!-- ATENÇÃO: ajuste o caminho da action e a função do CSRF -->
     <form class="gerenciar" method="post" novalidate enctype="multipart/form-data"
-        action="<?= BASE_URL ?>/actions/gerenciarEquipamento.php">
+        action="<?= BASE_URL ?>/actions/equipamentos/gerenciarEquipamento.php">
 
         <input type="hidden" name="id_equipamento" value="<?= htmlspecialchars($infoEquipamento['id_equipamento']) ?>">
 

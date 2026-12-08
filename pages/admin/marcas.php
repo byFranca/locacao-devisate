@@ -122,7 +122,7 @@ require_once __DIR__ . "/../../includes/header.php";
                             <?= $marca["total_equipamentos"] == 0 ? "Sem equipamentos" : "Possui equipamentos" ?>
                         </span>
                         <div class="categoria-acoes">
-                            <form action="<?= BASE_URL ?>/actions/excluirMarca.php" method="POST">
+                            <form action="<?= BASE_URL ?>/actions/marcas/excluirMarca.php" method="POST">
 
                                 <input
                                     type="hidden"
@@ -197,7 +197,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
 
         <form
-            action="<?= BASE_URL ?>/actions/adicionarMarca.php"
+            action="<?= BASE_URL ?>/actions/marcas/adicionarMarca.php"
             method="POST">
 
             <label class="campo">

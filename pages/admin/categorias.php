@@ -125,7 +125,7 @@ require_once __DIR__ . "/../../includes/header.php";
                                 <?= $categoria["total_equipamentos"] == "0" ? "Sem equipamentos" : "Possui equipamentos" ?>
                             </span>
                             <div class="categoria-acoes">
-                                <form action="<?= BASE_URL ?>/actions/excluirCategoria.php" method="POST">
+                                <form action="<?= BASE_URL ?>/actions/categorias/excluirCategoria.php" method="POST">
 
                                     <input
                                         type="hidden"
@@ -201,7 +201,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
 
         <form
-            action="<?= BASE_URL ?>/actions/adicionarCategoria.php"
+            action="<?= BASE_URL ?>/actions/categorias/adicionarCategoria.php"
             method="POST">
 
             <label class="campo">

@@ -65,7 +65,7 @@ $emailDigitado  = isset($_GET["email"]) ? (string) $_GET["email"] : "";
                     <p class="erro"><?= htmlspecialchars($mensagens[$chave] ?? "Ocorreu um erro inesperado.") ?></p>
                 <?php endif; ?>
 
-                <form action="<?= BASE_URL ?>/actions/login_action.php" method="POST">
+                <form action="<?= BASE_URL ?>/actions/auth/login.php" method="POST">
 
                     <input type="hidden" name="csrf_token" value="<?= csrfToken() ?>">
 

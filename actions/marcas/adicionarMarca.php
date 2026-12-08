@@ -1,11 +1,13 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../repositories/CategoriaRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../repositories/MarcaRepository.php";
+
+exigirPerfil(["ADMIN", "SUPER-ADMIN"]);
 
 $paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/home.php";
 
-$paginaAnterior = preg_replace('/([?&])erro=[^&]*&?/', '$1', $paginaAnterior);
+$paginaAnterior = preg_replace('/([?&])status=[^&]*&?/', '$1', $paginaAnterior);
 $paginaAnterior = rtrim($paginaAnterior, '?&');
 
 function urlStatus($pagina, $codigo)
@@ -14,30 +16,24 @@ function urlStatus($pagina, $codigo)
     return $pagina . $separador . "status=" . $codigo;
 }
 
-function pegar($chave)
-{
-    $retorno = $_POST[$chave] ?? "";
-    return is_string($retorno) ? $retorno : "";
-}
-
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: " . urlStatus($paginaAnterior, "method"));
     exit;
 }
 
-$nome = pegar("nome");
-$descricao = pegar("descricao");
+$nome = $_POST["nome"] ?? "";
+$nome = is_string($nome) ? trim($nome) : "";
 
-if ($nome == "" || $descricao == "") {
+if ($nome === "") {
     header("Location: " . urlStatus($paginaAnterior, "campos"));
     exit;
 }
 
 try {
-    $categoriaRepository = new CategoriaRepository();
-    $categoriaRepository->cadastrarCategoria($nome, $descricao);
+    $marcaRepository = new MarcaRepository();
+    $marcaRepository->cadastrarMarca($nome);
 } catch (PDOException $e) {
-    error_log("Erro no cadastro: " . $e->getMessage());
+    error_log("Erro no cadastro da marca: " . $e->getMessage());
     header("Location: " . urlStatus($paginaAnterior, "banco"));
     exit;
 }

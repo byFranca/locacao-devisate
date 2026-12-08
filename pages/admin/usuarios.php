@@ -211,7 +211,7 @@ if ($status == "ok"): ?>
 
 
 <dialog id="modalPerfil" class="modal-perfil">
-    <form action="<?= BASE_URL ?>/actions/alterar_perfil_action.php"
+    <form action="<?= BASE_URL ?>/actions/usuarios/alterarPerfil.php"
         method="POST">
 
         <input type="hidden" name="id_usuario" id="idUsuario">

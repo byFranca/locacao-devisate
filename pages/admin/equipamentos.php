@@ -252,7 +252,7 @@ require_once __DIR__ . "/../../includes/header.php";
 </section>
 
 <dialog id="modalEquipamento" class="modal-perfil">
-    <form action="<?= BASE_URL ?>/actions/alterar_equipamento_action.php"
+    <form action="<?= BASE_URL ?>/actions/equipamentos/alterarEquipamento.php"
         method="POST">
 
         <input type="hidden" name="id_equipamento" id="idEquipamento">
@@ -322,7 +322,7 @@ require_once __DIR__ . "/../../includes/header.php";
 <dialog id="modalExcluirEquipamento" class="modal-perfil">
 
     <form method="POST"
-        action="<?= BASE_URL ?>/actions/excluirEquipamento.php">
+        action="<?= BASE_URL ?>/actions/equipamentos/excluirEquipamento.php">
 
         <input type="hidden"
             name="id_equipamento"

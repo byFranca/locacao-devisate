@@ -1,10 +1,10 @@
 <?php
 
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../config/conexao.php";
-require_once __DIR__ . "/../includes/csrf.php";
-require_once __DIR__ . "/../repositories/UsuarioRepository.php";
-require_once __DIR__ . "/../repositories/ClienteRepository.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../config/conexao.php";
+require_once __DIR__ . "/../../includes/csrf.php";
+require_once __DIR__ . "/../../repositories/UsuarioRepository.php";
+require_once __DIR__ . "/../../repositories/ClienteRepository.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: " . BASE_URL . "/pages/public/cadastro.php");

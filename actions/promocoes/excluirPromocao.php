@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../repositories/CategoriaRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../repositories/PromocaoRepository.php";
 
 $paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/home.php";
 
@@ -14,29 +14,29 @@ function urlStatus($pagina, $codigo)
     return $pagina . $separador . "status=" . $codigo;
 }
 
+function pegar($chave)
+{
+    $retorno = $_POST[$chave] ?? "";
+    return is_string($retorno) ? $retorno : "";
+}
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: " . urlStatus($paginaAnterior, "method"));
     exit;
 }
 
-$idCategoria = $_POST["id_categoria"] ?? "";
+$idPromocao = pegar("id_promocao");
 
-if($idCategoria == ""){
+if ($idPromocao == "" || !is_numeric($idPromocao)) {
     header("Location: " . urlStatus($paginaAnterior, "vazio"));
     exit;
 }
 
 try {
-    $categoriaRepository = new CategoriaRepository();
-    $categoriaRepository->excluirCategoria($idCategoria);
+    $promocaoRepository = new PromocaoRepository();
+    $promocaoRepository->excluirPromocao((int) $idPromocao);
 } catch (PDOException $e) {
-    error_log("Erro no cadastro: " . $e->getMessage());
-
-    if ((int) $e->errorInfo[1] === 1451) {
-        header("Location: " . urlStatus($paginaAnterior, "comEquipamentos"));
-        exit;
-    }
-
+    error_log("Erro na exclusao da promocao: " . $e->getMessage());
     header("Location: " . urlStatus($paginaAnterior, "banco"));
     exit;
 }

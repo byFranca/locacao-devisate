@@ -1,13 +1,11 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../repositories/MarcaRepository.php";
-
-exigirPerfil(["ADMIN", "SUPER-ADMIN"]);
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../repositories/CategoriaRepository.php";
 
 $paginaAnterior = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : BASE_URL . "/pages/home.php";
 
-$paginaAnterior = preg_replace('/([?&])status=[^&]*&?/', '$1', $paginaAnterior);
+$paginaAnterior = preg_replace('/([?&])erro=[^&]*&?/', '$1', $paginaAnterior);
 $paginaAnterior = rtrim($paginaAnterior, '?&');
 
 function urlStatus($pagina, $codigo)
@@ -21,21 +19,20 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-$idMarca = $_POST["id_marca"] ?? "";
+$idCategoria = $_POST["id_categoria"] ?? "";
 
-if ($idMarca == "") {
+if($idCategoria == ""){
     header("Location: " . urlStatus($paginaAnterior, "vazio"));
     exit;
 }
 
 try {
-    $marcaRepository = new MarcaRepository();
-    $marcaRepository->excluirMarca($idMarca);
+    $categoriaRepository = new CategoriaRepository();
+    $categoriaRepository->excluirCategoria($idCategoria);
 } catch (PDOException $e) {
-    error_log("Erro ao excluir a marca: " . $e->getMessage());
+    error_log("Erro no cadastro: " . $e->getMessage());
 
-
-    if ((int) ($e->errorInfo[1] ?? 0) === 1451) {
+    if ((int) $e->errorInfo[1] === 1451) {
         header("Location: " . urlStatus($paginaAnterior, "comEquipamentos"));
         exit;
     }

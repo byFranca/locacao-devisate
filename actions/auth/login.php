@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../includes/csrf.php";
-require_once __DIR__ . "/../repositories/UsuarioRepository.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../includes/csrf.php";
+require_once __DIR__ . "/../../repositories/UsuarioRepository.php";
 
 define("MAX_TENTATIVAS", 5);
 define("BLOQUEIO_MINUTOS", 5);

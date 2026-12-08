@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . "/../includes/auth.php";
-require_once __DIR__ . "/../config/app.php";
-require_once __DIR__ . "/../repositories/MarcaRepository.php";
+require_once __DIR__ . "/../../includes/auth.php";
+require_once __DIR__ . "/../../config/app.php";
+require_once __DIR__ . "/../../repositories/MarcaRepository.php";
 
 exigirPerfil(["ADMIN", "SUPER-ADMIN"]);
 
@@ -21,22 +21,28 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
-$nome = $_POST["nome"] ?? "";
-$nome = is_string($nome) ? trim($nome) : "";
+$idMarca = $_POST["id_marca"] ?? "";
 
-if ($nome === "") {
-    header("Location: " . urlStatus($paginaAnterior, "campos"));
+if ($idMarca == "") {
+    header("Location: " . urlStatus($paginaAnterior, "vazio"));
     exit;
 }
 
 try {
     $marcaRepository = new MarcaRepository();
-    $marcaRepository->cadastrarMarca($nome);
+    $marcaRepository->excluirMarca($idMarca);
 } catch (PDOException $e) {
-    error_log("Erro no cadastro da marca: " . $e->getMessage());
+    error_log("Erro ao excluir a marca: " . $e->getMessage());
+
+
+    if ((int) ($e->errorInfo[1] ?? 0) === 1451) {
+        header("Location: " . urlStatus($paginaAnterior, "comEquipamentos"));
+        exit;
+    }
+
     header("Location: " . urlStatus($paginaAnterior, "banco"));
     exit;
 }
 
-header("Location: " . urlStatus($paginaAnterior, "sucesso"));
+header("Location: " . urlStatus($paginaAnterior, "sucessoApagar"));
 exit;
