@@ -20,3 +20,9 @@ $dados["equipamentosPorMarca"] = $marcaRepository->equipamentosPorMarca();
 
 $dados["locacoesPorMes"] = $locacoesRepository->locacoesPorMes();
 $dados["locacoesPorSituacao"] = $locacoesRepository->locacoesPorSituacao();
+$dados["locacoesPorCategoria"] = $locacoesRepository->locacoesPorCategoria();
+$dados["faturamentoPorMes"] = $locacoesRepository->faturamentoPorMes();
+
+# mano, aqui tem os principais dados, decide ai qual vc vai usar pra fazer os graficos
+# se precisar de mais algum me avisa que eu faço
+

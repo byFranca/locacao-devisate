@@ -55,4 +55,27 @@ class LocacoesRepository
             ORDER BY total DESC";
         return $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    function locacoesPorCategoria()
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT c.nome AS rotulo, COUNT(*) AS total
+        FROM locacoes l
+        JOIN equipamentos e ON e.id_equipamento = l.id_equipamento
+        JOIN categorias c ON c.id_categoria = e.id_categoria
+        GROUP BY c.id_categoria, c.nome";
+        $stmt = $pdo->query($sql);
+
+        return $stmt->fetchAll();
+    }
+
+    function faturamentoPorMes()
+    {
+        $pdo = Conexao::getInstancia();
+        $sql = "SELECT DATE_FORMAT(data_inicio, '%Y-%m') AS rotulo, SUM(valor_total) AS total
+        FROM locacoes
+        GROUP BY rotulo ORDER BY rotulo";
+        $stmt = $pdo->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
