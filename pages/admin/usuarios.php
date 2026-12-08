@@ -77,12 +77,6 @@ if ($status == "ok"): ?>
         <p class="subtitulo">Cadastros, contatos e situação comercial de quem constrói com a Devisate.</p>
     </div>
 
-    <a href="<?= BASE_URL ?>/pages/cliente_novo.php" class="botao">
-        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" />
-        </svg>
-        Adicionar cliente
-    </a>
 </div>
 
 

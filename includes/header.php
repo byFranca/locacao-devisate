@@ -16,8 +16,7 @@ $menus = [
     "CLIENTE" => [
         ["Dashboard", "user/home.php"],
         ["Catálogo", "user/catalogo.php"],
-        ["Minhas locações", "user/minhas_locacoes.php"],
-        ["Histórico", "user/historico.php"],
+        ["Minhas locações", "user/minhasLocacoes.php"],
         ["Perfil", "user/perfil.php"],
     ],
     "GERENTE" => [
