@@ -200,5 +200,5 @@ require_once __DIR__ . "/../../includes/header.php";
     </div>
 
 </div>
-
+<script src="<?= BASE_URL ?>/assets/js/perfil.js"></script>
 <?php require_once __DIR__ . "/../../includes/footer.php"; ?>
