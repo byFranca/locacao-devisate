@@ -1,0 +1,45 @@
+.avatar-iniciais{
+    font-weight: 900;
+    font-size: 60px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-destaque);
+}
+.card-perfil{
+    align-items: center;
+}
+.atividade{
+    color: var(--cor-sucesso);
+    font-weight: 600;
+    font-size: 14px;
+}
+h6{
+    font-weight: 500;
+    font-size: 12px;
+}
+.formulario-perfil{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    .btn-voltar{
+        background-color: var(--cor-destaque);
+    }
+}
+.grupo-formulario{
+    display: flex;
+    gap: 8px;
+    input{
+        padding-left: 5px;
+        outline: none;
+        border: none;
+        background-color: var(--cor-borda);
+        border-top-right-radius: 5px;
+    }
+    input:focus{
+        border-bottom: 1px solid var(--cor-texto-apagado);
+    }
+}
