@@ -1,305 +1,532 @@
-CREATE DATABASE IF NOT EXISTS devisateconstrucao
+-- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: teste_local
+-- ------------------------------------------------------
+-- Server version	8.4.3
 
-USE devisateconstrucao;
+-- RODE ESSE ARQUIVO EM UM EDITOR DE SQL (eu uso o WORKBENCH)
 
-CREATE TABLE IF NOT EXISTS categorias (
-    id_categoria INT          NOT NULL AUTO_INCREMENT,
-    nome         VARCHAR(100) NOT NULL,
-    descricao    VARCHAR(255),
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
-    CONSTRAINT pk_categorias PRIMARY KEY (id_categoria),
-    CONSTRAINT uq_categorias_nome UNIQUE (nome)
-);
+--
+-- Table structure for table `categorias`
+--
 
-CREATE TABLE IF NOT EXISTS marcas (
-    id_marca INT          NOT NULL AUTO_INCREMENT,
-    nome     VARCHAR(100) NOT NULL,
+DROP TABLE IF EXISTS `categorias`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `categorias` (
+  `id_categoria` int NOT NULL AUTO_INCREMENT,
+  `nome` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `descricao` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`id_categoria`),
+  UNIQUE KEY `uq_categorias_nome` (`nome`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    CONSTRAINT pk_marcas PRIMARY KEY (id_marca),
-    CONSTRAINT uq_marcas_nome UNIQUE (nome)
-);
+--
+-- Table structure for table `clientes`
+--
 
-CREATE TABLE IF NOT EXISTS usuarios (
-    id_usuario         INT          NOT NULL AUTO_INCREMENT,
-    nome               VARCHAR(120) NOT NULL,
-    email              VARCHAR(120) NOT NULL,
-    senha              VARCHAR(255) NOT NULL,
-    perfil             ENUM('ADMIN', 'GERENTE', 'CLIENTE') NOT NULL DEFAULT 'CLIENTE',
-    ativo              BOOLEAN      NOT NULL DEFAULT TRUE,
-    data_criacao       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    data_atualizacao   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+DROP TABLE IF EXISTS `clientes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `clientes` (
+  `id_cliente` int NOT NULL AUTO_INCREMENT,
+  `id_usuario` int NOT NULL,
+  `cpf_cnpj` varchar(14) NOT NULL,
+  `telefone` varchar(20) DEFAULT NULL,
+  `cep` char(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `endereco` varchar(200) DEFAULT NULL,
+  `cidade` varchar(80) DEFAULT NULL,
+  `estado` char(2) DEFAULT NULL,
+  `data_cadastro` date NOT NULL DEFAULT '2026-01-01',
+  PRIMARY KEY (`id_cliente`),
+  UNIQUE KEY `uq_clientes_usuario` (`id_usuario`),
+  UNIQUE KEY `uq_clientes_cpf_cnpj` (`cpf_cnpj`),
+  CONSTRAINT `fk_clientes_usuarios` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`)
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    CONSTRAINT pk_usuarios PRIMARY KEY (id_usuario),
-    CONSTRAINT uq_usuarios_email UNIQUE (email),
-    CONSTRAINT ck_usuarios_email CHECK (email LIKE '%_@_%._%'),
-    CONSTRAINT ck_usuarios_nome CHECK (CHAR_LENGTH(TRIM(nome)) > 0)
-);
+--
+-- Table structure for table `equipamentos`
+--
 
-CREATE TABLE IF NOT EXISTS clientes (
-    id_cliente    INT          NOT NULL AUTO_INCREMENT,
-    id_usuario    INT          NOT NULL,
-    cpf_cnpj      VARCHAR(14)  NOT NULL,
-    telefone      VARCHAR(20),
-    endereco      VARCHAR(200),
-    cidade        VARCHAR(80),
-    estado        CHAR(2),
-    data_cadastro DATE         NOT NULL DEFAULT (CURRENT_DATE),
+DROP TABLE IF EXISTS `equipamentos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `equipamentos` (
+  `id_equipamento` int NOT NULL AUTO_INCREMENT,
+  `nome` varchar(150) NOT NULL,
+  `descricao` text,
+  `modelo` varchar(100) DEFAULT NULL,
+  `capacidade_litros` int DEFAULT NULL,
+  `motor` varchar(100) DEFAULT NULL,
+  `preco_dia` decimal(10,2) NOT NULL,
+  `quantidade_disponivel` int NOT NULL DEFAULT '0',
+  `quantidade_total` int NOT NULL DEFAULT '0',
+  `ativo` tinyint(1) NOT NULL DEFAULT '1',
+  `id_categoria` int NOT NULL,
+  `id_marca` int NOT NULL,
+  PRIMARY KEY (`id_equipamento`),
+  KEY `fk_equipamentos_categorias` (`id_categoria`),
+  KEY `fk_equipamentos_marcas` (`id_marca`),
+  CONSTRAINT `fk_equipamentos_categorias` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id_categoria`),
+  CONSTRAINT `fk_equipamentos_marcas` FOREIGN KEY (`id_marca`) REFERENCES `marcas` (`id_marca`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    CONSTRAINT pk_clientes PRIMARY KEY (id_cliente),
-    CONSTRAINT uq_clientes_usuario UNIQUE (id_usuario),
-    CONSTRAINT uq_clientes_cpf_cnpj UNIQUE (cpf_cnpj),
-    CONSTRAINT fk_clientes_usuarios
-        FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario),
-    CONSTRAINT ck_clientes_cpf_cnpj CHECK (cpf_cnpj REGEXP '^([0-9]{11}|[0-9]{14})$'),
-    CONSTRAINT ck_clientes_estado CHECK (estado IS NULL OR estado REGEXP '^[A-Z]{2}$')
-);
+--
+-- Table structure for table `imagem_equipamentos`
+--
 
-CREATE TABLE IF NOT EXISTS equipamentos (
-    id_equipamento    INT           NOT NULL AUTO_INCREMENT,
-    nome              VARCHAR(150)  NOT NULL,
-    descricao         TEXT,
-    modelo            VARCHAR(100),
-    capacidade_litros INT,
-    motor             VARCHAR(100),
-    preco_dia         DECIMAL(10,2) NOT NULL,
-    preco_promocional DECIMAL(10,2),
-    promocao_inicio   DATE,
-    promocao_fim      DATE,
-    quantidade_total  INT           NOT NULL DEFAULT 0,
-    ativo             BOOLEAN       NOT NULL DEFAULT TRUE,
-    id_categoria      INT           NOT NULL,
-    id_marca          INT           NOT NULL,
+DROP TABLE IF EXISTS `imagem_equipamentos`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `imagem_equipamentos` (
+  `id_imagem` int NOT NULL AUTO_INCREMENT,
+  `id_equipamento` int NOT NULL,
+  `caminho` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ordem` int NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id_imagem`),
+  UNIQUE KEY `uq_imagem_equipamentos_ordem` (`id_equipamento`,`ordem`),
+  CONSTRAINT `fk_imagem_equipamentos_equipamentos` FOREIGN KEY (`id_equipamento`) REFERENCES `equipamentos` (`id_equipamento`)
+) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    CONSTRAINT pk_equipamentos PRIMARY KEY (id_equipamento),
-    CONSTRAINT fk_equipamentos_categorias
-        FOREIGN KEY (id_categoria) REFERENCES categorias (id_categoria),
-    CONSTRAINT fk_equipamentos_marcas
-        FOREIGN KEY (id_marca) REFERENCES marcas (id_marca),
-    CONSTRAINT ck_equipamentos_preco CHECK (preco_dia >= 0),
-    CONSTRAINT ck_equipamentos_capacidade CHECK (capacidade_litros IS NULL OR capacidade_litros > 0),
-    CONSTRAINT ck_equipamentos_promo CHECK (
-        (preco_promocional IS NULL AND promocao_inicio IS NULL AND promocao_fim IS NULL)
-        OR
-        (preco_promocional IS NOT NULL AND promocao_inicio IS NOT NULL AND promocao_fim IS NOT NULL
-         AND preco_promocional >= 0
-         AND preco_promocional < preco_dia
-         AND promocao_fim >= promocao_inicio)
-    ),
-    CONSTRAINT ck_equipamentos_qtd CHECK (quantidade_total >= 0)
-);
+--
+-- Table structure for table `locacoes`
+--
 
-CREATE TABLE IF NOT EXISTS imagem_equipamentos (
-    id_imagem      INT          NOT NULL AUTO_INCREMENT,
-    id_equipamento INT          NOT NULL,
-    caminho        VARCHAR(255) NOT NULL,
-    ordem          INT          NOT NULL DEFAULT 1,
+DROP TABLE IF EXISTS `locacoes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `locacoes` (
+  `id_locacao` int NOT NULL AUTO_INCREMENT,
+  `id_usuario` int NOT NULL,
+  `id_equipamento` int NOT NULL,
+  `quantidade` int NOT NULL,
+  `data_inicio` date NOT NULL,
+  `data_prevista_devolucao` date NOT NULL,
+  `data_devolucao` date DEFAULT NULL,
+  `preco_dia_contratado` decimal(10,2) NOT NULL,
+  `valor_total` decimal(12,2) NOT NULL,
+  `local_obra` varchar(255) NOT NULL,
+  `observacao` varchar(255) DEFAULT NULL,
+  `status` enum('PENDENTE','ATIVA','DEVOLVIDA','CANCELADA') NOT NULL DEFAULT 'PENDENTE',
+  `data_criacao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_locacao`),
+  KEY `fk_locacoes_equipamentos` (`id_equipamento`),
+  KEY `fk_locacoes_usuarios` (`id_usuario`),
+  CONSTRAINT `fk_locacoes_equipamentos` FOREIGN KEY (`id_equipamento`) REFERENCES `equipamentos` (`id_equipamento`),
+  CONSTRAINT `fk_locacoes_usuarios` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    CONSTRAINT pk_imagem_equipamentos PRIMARY KEY (id_imagem),
-    CONSTRAINT uq_imagem_equipamentos_ordem UNIQUE (id_equipamento, ordem),
-    CONSTRAINT fk_imagem_equipamentos_equipamentos
-        FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento)
-);
+--
+-- Table structure for table `manutencoes`
+--
 
-CREATE TABLE IF NOT EXISTS locacoes (
-    id_locacao              INT           NOT NULL AUTO_INCREMENT,
-    id_cliente              INT           NOT NULL,
-    id_equipamento          INT           NOT NULL,
-    quantidade              INT           NOT NULL,
-    data_inicio             DATE          NOT NULL,
-    data_prevista_devolucao DATE          NOT NULL,
-    data_devolucao          DATE,
-    preco_dia_contratado    DECIMAL(10,2) NOT NULL,
-    valor_total             DECIMAL(12,2) NOT NULL,
-    status                  ENUM('PENDENTE', 'ATIVA', 'DEVOLVIDA', 'CANCELADA') NOT NULL DEFAULT 'PENDENTE',
-    observacao_devolucao    VARCHAR(255),
-    data_criacao            DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    data_atualizacao        DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+DROP TABLE IF EXISTS `manutencoes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `manutencoes` (
+  `id_manutencao` int NOT NULL AUTO_INCREMENT,
+  `id_equipamento` int NOT NULL,
+  `quantidade` int NOT NULL DEFAULT '1',
+  `tipo` enum('CORRETIVA','PREVENTIVA') NOT NULL,
+  `descricao` varchar(255) DEFAULT NULL,
+  `data_agendada` date NOT NULL,
+  `data_conclusao` date DEFAULT NULL,
+  `custo` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `status` enum('AGENDADA','EM_ANDAMENTO','CONCLUIDA','CANCELADA') NOT NULL DEFAULT 'AGENDADA',
+  PRIMARY KEY (`id_manutencao`),
+  KEY `fk_manutencoes_equipamentos` (`id_equipamento`),
+  CONSTRAINT `fk_manutencoes_equipamentos` FOREIGN KEY (`id_equipamento`) REFERENCES `equipamentos` (`id_equipamento`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    CONSTRAINT pk_locacoes PRIMARY KEY (id_locacao),
-    CONSTRAINT fk_locacoes_clientes
-        FOREIGN KEY (id_cliente) REFERENCES clientes (id_cliente),
-    CONSTRAINT fk_locacoes_equipamentos
-        FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento),
-    CONSTRAINT ck_locacoes_qtd CHECK (quantidade > 0),
-    CONSTRAINT ck_locacoes_prazo CHECK (data_prevista_devolucao >= data_inicio),
-    CONSTRAINT ck_locacoes_devolucao CHECK (data_devolucao IS NULL OR data_devolucao >= data_inicio),
-    CONSTRAINT ck_locacoes_status_devolucao CHECK ((status = 'DEVOLVIDA') = (data_devolucao IS NOT NULL)),
-    CONSTRAINT ck_locacoes_valores CHECK (preco_dia_contratado >= 0 AND valor_total >= 0)
-);
+--
+-- Table structure for table `marcas`
+--
 
-CREATE TABLE IF NOT EXISTS manutencoes (
-    id_manutencao  INT           NOT NULL AUTO_INCREMENT,
-    id_equipamento INT           NOT NULL,
-    quantidade     INT           NOT NULL DEFAULT 1,
-    tipo           ENUM('CORRETIVA', 'PREVENTIVA') NOT NULL,
-    descricao      VARCHAR(255),
-    data_agendada  DATE          NOT NULL,
-    data_conclusao DATE,
-    custo          DECIMAL(10,2) NOT NULL DEFAULT 0,
-    status         ENUM('AGENDADA', 'EM_ANDAMENTO', 'CONCLUIDA', 'CANCELADA') NOT NULL DEFAULT 'AGENDADA',
+DROP TABLE IF EXISTS `marcas`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `marcas` (
+  `id_marca` int NOT NULL AUTO_INCREMENT,
+  `nome` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id_marca`),
+  UNIQUE KEY `uq_marcas_nome` (`nome`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-    CONSTRAINT pk_manutencoes PRIMARY KEY (id_manutencao),
-    CONSTRAINT fk_manutencoes_equipamentos
-        FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento),
-    CONSTRAINT ck_manutencoes_qtd CHECK (quantidade > 0),
-    CONSTRAINT ck_manutencoes_custo CHECK (custo >= 0),
-    CONSTRAINT ck_manutencoes_datas CHECK (data_conclusao IS NULL OR data_conclusao >= data_agendada),
-    CONSTRAINT ck_manutencoes_status_conclusao CHECK ((status = 'CONCLUIDA') = (data_conclusao IS NOT NULL))
-);
+--
+-- Table structure for table `promocoes`
+--
 
-CREATE OR REPLACE VIEW vw_locacoes_atrasadas AS
-SELECT
-    l.id_locacao,
-    c.id_cliente,
-    u.nome                                              AS cliente,
-    e.id_equipamento,
-    e.nome                                              AS equipamento,
-    l.quantidade,
-    l.data_inicio,
-    l.data_prevista_devolucao,
-    DATEDIFF(CURRENT_DATE, l.data_prevista_devolucao)   AS dias_atraso
-FROM locacoes l
-JOIN clientes     c ON c.id_cliente     = l.id_cliente
-JOIN usuarios     u ON u.id_usuario     = c.id_usuario
-JOIN equipamentos e ON e.id_equipamento = l.id_equipamento
-WHERE l.status = 'ATIVA'
-  AND l.data_prevista_devolucao < CURRENT_DATE;
+DROP TABLE IF EXISTS `promocoes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `promocoes` (
+  `id_promocao` int NOT NULL AUTO_INCREMENT,
+  `id_equipamento` int NOT NULL,
+  `preco_promocional` decimal(10,2) NOT NULL,
+  `data_inicio` date NOT NULL,
+  `data_fim` date NOT NULL,
+  `ativo` tinyint(1) NOT NULL DEFAULT '1',
+  PRIMARY KEY (`id_promocao`),
+  KEY `fk_promocoes_equipamentos` (`id_equipamento`),
+  CONSTRAINT `fk_promocoes_equipamentos` FOREIGN KEY (`id_equipamento`) REFERENCES `equipamentos` (`id_equipamento`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE OR REPLACE VIEW vw_estoque_disponivel AS
-SELECT
-    e.id_equipamento,
-    e.nome,
-    e.quantidade_total,
-    COALESCE(loc.qtd_locada, 0)      AS quantidade_locada,
-    COALESCE(man.qtd_manutencao, 0)  AS quantidade_em_manutencao,
-    e.quantidade_total
-        - COALESCE(loc.qtd_locada, 0)
-        - COALESCE(man.qtd_manutencao, 0) AS quantidade_disponivel
-FROM equipamentos e
-LEFT JOIN (
-    SELECT id_equipamento, SUM(quantidade) AS qtd_locada
-    FROM locacoes
-    WHERE status = 'ATIVA'
-    GROUP BY id_equipamento
-) loc ON loc.id_equipamento = e.id_equipamento
-LEFT JOIN (
-    SELECT id_equipamento, SUM(quantidade) AS qtd_manutencao
-    FROM manutencoes
-    WHERE status = 'EM_ANDAMENTO'
-    GROUP BY id_equipamento
-) man ON man.id_equipamento = e.id_equipamento
-WHERE e.ativo = TRUE;
+--
+-- Table structure for table `usuarios`
+--
 
+DROP TABLE IF EXISTS `usuarios`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `usuarios` (
+  `id_usuario` int NOT NULL AUTO_INCREMENT,
+  `nome` varchar(120) NOT NULL,
+  `email` varchar(120) NOT NULL,
+  `senha` varchar(255) NOT NULL,
+  `perfil` enum('SUPER-ADMIN','ADMIN','GERENTE','CLIENTE') NOT NULL DEFAULT 'CLIENTE',
+  `ativo` tinyint(1) NOT NULL DEFAULT '1',
+  `data_criacao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `data_atualizacao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_usuario`),
+  UNIQUE KEY `uq_usuarios_email` (`email`)
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 
-CREATE TABLE promocoes (
-    id_promocao       INT           AUTO_INCREMENT,
-    id_equipamento    INT           NOT NULL,
-    preco_promocional DECIMAL(10,2) NOT NULL,
-    data_inicio       DATE          NOT NULL,
-    data_fim          DATE          NOT NULL,
-    ativo             BOOLEAN       NOT NULL DEFAULT TRUE,
+--
+-- Temporary view structure for view `vw_equipamentos_admin`
+--
 
-    CONSTRAINT pk_promocoes PRIMARY KEY (id_promocao),
-    CONSTRAINT fk_promocoes_equipamentos
-        FOREIGN KEY (id_equipamento) REFERENCES equipamentos (id_equipamento),
-    CONSTRAINT ck_promocoes_preco CHECK (preco_promocional >= 0),
-    CONSTRAINT ck_promocoes_datas CHECK (data_fim >= data_inicio)
-);
+DROP TABLE IF EXISTS `vw_equipamentos_admin`;
+/*!50001 DROP VIEW IF EXISTS `vw_equipamentos_admin`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_equipamentos_admin` AS SELECT 
+ 1 AS `id_equipamento`,
+ 1 AS `nome`,
+ 1 AS `modelo`,
+ 1 AS `preco`,
+ 1 AS `preco_promocao`,
+ 1 AS `total`,
+ 1 AS `disponivel`,
+ 1 AS `ativo`,
+ 1 AS `id_categoria`,
+ 1 AS `categoria`,
+ 1 AS `id_marca`,
+ 1 AS `marca`,
+ 1 AS `imagem`*/;
+SET character_set_client = @saved_cs_client;
 
-ALTER TABLE equipamentos DROP CHECK ck_equipamentos_qtd;
+--
+-- Temporary view structure for view `vw_estoque_disponivel`
+--
 
-ALTER TABLE equipamentos
-    CHANGE quantidade_total quantidade_disponivel INT NOT NULL DEFAULT 0;
+DROP TABLE IF EXISTS `vw_estoque_disponivel`;
+/*!50001 DROP VIEW IF EXISTS `vw_estoque_disponivel`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_estoque_disponivel` AS SELECT 
+ 1 AS `id_equipamento`,
+ 1 AS `nome`,
+ 1 AS `quantidade_total`,
+ 1 AS `quantidade_locada`,
+ 1 AS `quantidade_em_manutencao`,
+ 1 AS `quantidade_disponivel`*/;
+SET character_set_client = @saved_cs_client;
 
-ALTER TABLE equipamentos
-    ADD COLUMN quantidade_total INT NOT NULL DEFAULT 0
-    AFTER quantidade_disponivel;
+--
+-- Temporary view structure for view `vw_locacoes_atrasadas`
+--
 
-ALTER TABLE equipamentos
-    DROP COLUMN preco_promocional,
-    DROP COLUMN promocao_inicio,
-    DROP COLUMN promocao_fim;
+DROP TABLE IF EXISTS `vw_locacoes_atrasadas`;
+/*!50001 DROP VIEW IF EXISTS `vw_locacoes_atrasadas`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_locacoes_atrasadas` AS SELECT 
+ 1 AS `id_locacao`,
+ 1 AS `id_cliente`,
+ 1 AS `cliente`,
+ 1 AS `id_equipamento`,
+ 1 AS `equipamento`,
+ 1 AS `quantidade`,
+ 1 AS `data_inicio`,
+ 1 AS `data_prevista_devolucao`,
+ 1 AS `dias_atraso`*/;
+SET character_set_client = @saved_cs_client;
 
+--
+-- Temporary view structure for view `vw_mostrar_clientes`
+--
 
-CREATE VIEW vw_promocoes_ativas as
-SELECT id_equipamento, preco_promocional AS preco_promocao
-    FROM promocoes
-    WHERE ativo = 1
-    AND CURRENT_DATE BETWEEN data_inicio AND data_fim;
+DROP TABLE IF EXISTS `vw_mostrar_clientes`;
+/*!50001 DROP VIEW IF EXISTS `vw_mostrar_clientes`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_mostrar_clientes` AS SELECT 
+ 1 AS `id_usuario`,
+ 1 AS `nome`,
+ 1 AS `email`,
+ 1 AS `perfil`,
+ 1 AS `ativo`,
+ 1 AS `documento`,
+ 1 AS `telefone`,
+ 1 AS `cidade`,
+ 1 AS `estado`,
+ 1 AS `total_ativos`,
+ 1 AS `total_gerentes`*/;
+SET character_set_client = @saved_cs_client;
 
-CREATE OR REPLACE VIEW vw_mostrar_equipamentos AS
-SELECT
-    e.id_equipamento,
-    e.nome,
-    e.descricao,
-    e.modelo,
-    e.motor,
-    e.preco_dia,
-    p.preco_promocao,
-    e.quantidade_total AS total,
-    e.quantidade_disponivel AS disponivel,
-    e.id_categoria,
-    c.nome AS categoria,
-    e.id_marca,
-    m.nome AS marca,
-    ie.caminho AS imagem
-FROM equipamentos e
-JOIN categorias c ON c.id_categoria = e.id_categoria
-JOIN marcas m     ON m.id_marca = e.id_marca
-LEFT JOIN vw_promocoes_ativas p ON p.id_equipamento = e.id_equipamento
-LEFT JOIN imagem_equipamentos ie ON ie.id_equipamento = e.id_equipamento
-WHERE e.ativo = 1
-  AND (ie.ordem IS NULL OR ie.ordem = 1);
+--
+-- Temporary view structure for view `vw_mostrar_equipamentos`
+--
 
-CREATE OR REPLACE VIEW vw_equipamentos_admin AS
-SELECT
-    e.id_equipamento,
-    e.nome,
-    e.modelo,
-    e.preco_dia,
-    p.preco_promocao,
-    e.quantidade_total AS total,
-    e.quantidade_disponivel AS disponivel,
-    e.ativo,
-    c.nome AS categoria,
-    m.nome AS marca,
-    ie.caminho AS imagem
-FROM equipamentos e
-JOIN categorias c ON c.id_categoria = e.id_categoria
-JOIN marcas m     ON m.id_marca = e.id_marca
-LEFT JOIN vw_promocoes_ativas p ON p.id_equipamento = e.id_equipamento
-LEFT JOIN imagem_equipamentos ie ON ie.id_equipamento = e.id_equipamento
-                                AND ie.ordem = 1;
+DROP TABLE IF EXISTS `vw_mostrar_equipamentos`;
+/*!50001 DROP VIEW IF EXISTS `vw_mostrar_equipamentos`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_mostrar_equipamentos` AS SELECT 
+ 1 AS `id_equipamento`,
+ 1 AS `nome`,
+ 1 AS `descricao`,
+ 1 AS `modelo`,
+ 1 AS `motor`,
+ 1 AS `preco_dia`,
+ 1 AS `preco_promocao`,
+ 1 AS `total`,
+ 1 AS `disponivel`,
+ 1 AS `ativo`,
+ 1 AS `id_categoria`,
+ 1 AS `categoria`,
+ 1 AS `id_marca`,
+ 1 AS `marca`,
+ 1 AS `imagem`*/;
+SET character_set_client = @saved_cs_client;
 
-create or replace view vw_mostrar_clientes as
-SELECT
-    u.id_usuario,
-    u.nome,
-    u.email,
-    u.perfil,
-    u.ativo,
-    c.cpf_cnpj AS documento,
-    c.telefone,
-    c.cidade,
-    c.estado,
-    (SELECT COUNT(*) AS total_ativo
-		FROM usuarios
-		WHERE ativo = 1) as total_ativo
-FROM usuarios u
-LEFT JOIN clientes c
-    ON u.id_usuario = c.id_usuario;
+--
+-- Temporary view structure for view `vw_pegar_dados_cliente`
+--
 
-    
+DROP TABLE IF EXISTS `vw_pegar_dados_cliente`;
+/*!50001 DROP VIEW IF EXISTS `vw_pegar_dados_cliente`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_pegar_dados_cliente` AS SELECT 
+ 1 AS `id_cliente`,
+ 1 AS `id_usuario`,
+ 1 AS `nome`,
+ 1 AS `email`,
+ 1 AS `perfil`,
+ 1 AS `ativo`,
+ 1 AS `cpf_cnpj`,
+ 1 AS `telefone`,
+ 1 AS `cep`,
+ 1 AS `endereco`,
+ 1 AS `cidade`,
+ 1 AS `estado`,
+ 1 AS `data_cadastro`*/;
+SET character_set_client = @saved_cs_client;
 
-CREATE OR REPLACE VIEW vw_promocoes_cards AS
-SELECT
-    p.id_promocao,
-    p.id_equipamento,
-    e.nome,
-    e.preco_dia,
-    p.preco_promocional,
-    p.data_inicio,
-    p.data_fim,
-    p.ativo
-FROM promocoes p
-INNER JOIN equipamentos e ON e.id_equipamento = p.id_equipamento;
+--
+-- Temporary view structure for view `vw_promocoes_ativas`
+--
+
+DROP TABLE IF EXISTS `vw_promocoes_ativas`;
+/*!50001 DROP VIEW IF EXISTS `vw_promocoes_ativas`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_promocoes_ativas` AS SELECT 
+ 1 AS `id_equipamento`,
+ 1 AS `preco_promocao`*/;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Temporary view structure for view `vw_promocoes_cards`
+--
+
+DROP TABLE IF EXISTS `vw_promocoes_cards`;
+/*!50001 DROP VIEW IF EXISTS `vw_promocoes_cards`*/;
+SET @saved_cs_client     = @@character_set_client;
+/*!50503 SET character_set_client = utf8mb4 */;
+/*!50001 CREATE VIEW `vw_promocoes_cards` AS SELECT 
+ 1 AS `id_promocao`,
+ 1 AS `id_equipamento`,
+ 1 AS `nome`,
+ 1 AS `preco_dia`,
+ 1 AS `preco_promocional`,
+ 1 AS `data_inicio`,
+ 1 AS `data_fim`,
+ 1 AS `ativo`*/;
+SET character_set_client = @saved_cs_client;
+
+--
+-- Final view structure for view `vw_equipamentos_admin`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_equipamentos_admin`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_equipamentos_admin` AS select `e`.`id_equipamento` AS `id_equipamento`,`e`.`nome` AS `nome`,`e`.`modelo` AS `modelo`,`e`.`preco_dia` AS `preco`,`p`.`preco_promocao` AS `preco_promocao`,`e`.`quantidade_total` AS `total`,`e`.`quantidade_disponivel` AS `disponivel`,`e`.`ativo` AS `ativo`,`c`.`id_categoria` AS `id_categoria`,`c`.`nome` AS `categoria`,`m`.`id_marca` AS `id_marca`,`m`.`nome` AS `marca`,`ie`.`caminho` AS `imagem` from ((((`equipamentos` `e` join `categorias` `c` on((`c`.`id_categoria` = `e`.`id_categoria`))) join `marcas` `m` on((`m`.`id_marca` = `e`.`id_marca`))) left join `vw_promocoes_ativas` `p` on((`p`.`id_equipamento` = `e`.`id_equipamento`))) left join `imagem_equipamentos` `ie` on(((`ie`.`id_equipamento` = `e`.`id_equipamento`) and (`ie`.`ordem` = 1)))) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vw_estoque_disponivel`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_estoque_disponivel`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_estoque_disponivel` AS select `e`.`id_equipamento` AS `id_equipamento`,`e`.`nome` AS `nome`,`e`.`quantidade_total` AS `quantidade_total`,coalesce(`loc`.`qtd_locada`,0) AS `quantidade_locada`,coalesce(`man`.`qtd_manutencao`,0) AS `quantidade_em_manutencao`,((`e`.`quantidade_total` - coalesce(`loc`.`qtd_locada`,0)) - coalesce(`man`.`qtd_manutencao`,0)) AS `quantidade_disponivel` from ((`equipamentos` `e` left join (select `locacoes`.`id_equipamento` AS `id_equipamento`,sum(`locacoes`.`quantidade`) AS `qtd_locada` from `locacoes` where (`locacoes`.`status` = 'ATIVA') group by `locacoes`.`id_equipamento`) `loc` on((`loc`.`id_equipamento` = `e`.`id_equipamento`))) left join (select `manutencoes`.`id_equipamento` AS `id_equipamento`,sum(`manutencoes`.`quantidade`) AS `qtd_manutencao` from `manutencoes` where (`manutencoes`.`status` = 'EM_ANDAMENTO') group by `manutencoes`.`id_equipamento`) `man` on((`man`.`id_equipamento` = `e`.`id_equipamento`))) where (`e`.`ativo` = 1) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vw_locacoes_atrasadas`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_locacoes_atrasadas`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_locacoes_atrasadas` AS select `l`.`id_locacao` AS `id_locacao`,`c`.`id_cliente` AS `id_cliente`,`u`.`nome` AS `cliente`,`e`.`id_equipamento` AS `id_equipamento`,`e`.`nome` AS `equipamento`,`l`.`quantidade` AS `quantidade`,`l`.`data_inicio` AS `data_inicio`,`l`.`data_prevista_devolucao` AS `data_prevista_devolucao`,(to_days(curdate()) - to_days(`l`.`data_prevista_devolucao`)) AS `dias_atraso` from (((`locacoes` `l` join `clientes` `c` on((`c`.`id_usuario` = `l`.`id_usuario`))) join `usuarios` `u` on((`u`.`id_usuario` = `c`.`id_usuario`))) join `equipamentos` `e` on((`e`.`id_equipamento` = `l`.`id_equipamento`))) where ((`l`.`status` = 'ATIVA') and (`l`.`data_prevista_devolucao` < curdate())) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vw_mostrar_clientes`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_mostrar_clientes`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_mostrar_clientes` AS select `u`.`id_usuario` AS `id_usuario`,`u`.`nome` AS `nome`,`u`.`email` AS `email`,`u`.`perfil` AS `perfil`,`u`.`ativo` AS `ativo`,`c`.`cpf_cnpj` AS `documento`,`c`.`telefone` AS `telefone`,`c`.`cidade` AS `cidade`,`c`.`estado` AS `estado`,(select count(0) AS `total_ativo` from `usuarios` where (`usuarios`.`ativo` = 1)) AS `total_ativos`,(select count(0) AS `total_ativo` from `usuarios` where (`usuarios`.`perfil` = 'GERENTE')) AS `total_gerentes` from (`usuarios` `u` left join `clientes` `c` on((`u`.`id_usuario` = `c`.`id_usuario`))) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vw_mostrar_equipamentos`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_mostrar_equipamentos`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_mostrar_equipamentos` AS select `e`.`id_equipamento` AS `id_equipamento`,`e`.`nome` AS `nome`,`e`.`descricao` AS `descricao`,`e`.`modelo` AS `modelo`,`e`.`motor` AS `motor`,`e`.`preco_dia` AS `preco_dia`,`p`.`preco_promocao` AS `preco_promocao`,`e`.`quantidade_total` AS `total`,`e`.`quantidade_disponivel` AS `disponivel`,`e`.`ativo` AS `ativo`,`e`.`id_categoria` AS `id_categoria`,`c`.`nome` AS `categoria`,`e`.`id_marca` AS `id_marca`,`m`.`nome` AS `marca`,`ie`.`caminho` AS `imagem` from ((((`equipamentos` `e` join `categorias` `c` on((`c`.`id_categoria` = `e`.`id_categoria`))) join `marcas` `m` on((`m`.`id_marca` = `e`.`id_marca`))) left join `vw_promocoes_ativas` `p` on((`p`.`id_equipamento` = `e`.`id_equipamento`))) left join `imagem_equipamentos` `ie` on((`ie`.`id_equipamento` = `e`.`id_equipamento`))) where ((`e`.`ativo` = 1) and ((`ie`.`ordem` is null) or (`ie`.`ordem` = 1))) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vw_pegar_dados_cliente`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_pegar_dados_cliente`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_pegar_dados_cliente` AS select `c`.`id_cliente` AS `id_cliente`,`u`.`id_usuario` AS `id_usuario`,`u`.`nome` AS `nome`,`u`.`email` AS `email`,`u`.`perfil` AS `perfil`,`u`.`ativo` AS `ativo`,`c`.`cpf_cnpj` AS `cpf_cnpj`,`c`.`telefone` AS `telefone`,`c`.`cep` AS `cep`,`c`.`endereco` AS `endereco`,`c`.`cidade` AS `cidade`,`c`.`estado` AS `estado`,`c`.`data_cadastro` AS `data_cadastro` from (`clientes` `c` join `usuarios` `u` on((`u`.`id_usuario` = `c`.`id_usuario`))) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vw_promocoes_ativas`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_promocoes_ativas`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_promocoes_ativas` AS select `promocoes`.`id_equipamento` AS `id_equipamento`,`promocoes`.`preco_promocional` AS `preco_promocao` from `promocoes` where ((`promocoes`.`ativo` = 1) and (curdate() between `promocoes`.`data_inicio` and `promocoes`.`data_fim`)) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+
+--
+-- Final view structure for view `vw_promocoes_cards`
+--
+
+/*!50001 DROP VIEW IF EXISTS `vw_promocoes_cards`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = utf8mb4 */;
+/*!50001 SET character_set_results     = utf8mb4 */;
+/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `vw_promocoes_cards` AS select `p`.`id_promocao` AS `id_promocao`,`p`.`id_equipamento` AS `id_equipamento`,`e`.`nome` AS `nome`,`e`.`preco_dia` AS `preco_dia`,`p`.`preco_promocional` AS `preco_promocional`,`p`.`data_inicio` AS `data_inicio`,`p`.`data_fim` AS `data_fim`,`p`.`ativo` AS `ativo` from (`promocoes` `p` join `equipamentos` `e` on((`e`.`id_equipamento` = `p`.`id_equipamento`))) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-12-08 18:53:43
