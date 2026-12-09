@@ -6,7 +6,7 @@ A Devisate é uma empresa fictícia. Nada aqui é real nem tem a pretensão de v
 
 **Site no ar:** https://byfranca.helioho.st/
 
-> O projeto continua em desenvolvimento. O que está descrito abaixo é o que já existe hoje, e a lista de pendências está no final.
+> O projeto está concluído. O que vier daqui para frente é adicional.
 
 ---
 
@@ -17,24 +17,29 @@ A ideia é simples: a empresa tem um catálogo de equipamentos e os clientes alu
 O sistema tem três tipos de usuário, cada um com um nível de acesso diferente:
 
 **Cliente**
-Navega pelo catálogo, abre a página de cada equipamento e acompanha as próprias locações e o histórico. Não altera nada além do que o sistema oferece para ele, como adicionar uma locação.
+Navega pelo catálogo, abre a página de cada equipamento, solicita locações e acompanha as próprias em "Minhas locações", onde também pode cancelá-las. Não altera nada além do que o sistema oferece para ele.
 
 **Gerente**
-Cuida do dia a dia dos equipamentos: cadastra equipamentos novos e troca as fotos. No futuro vai acompanhar e gerenciar as manutenções. Não tem acesso a áreas críticas, como preços.
+Cuida do dia a dia da operação: gerencia locações, manutenções e promoções, cadastra equipamentos novos e troca as fotos. Não pode editar os equipamentos já cadastrados.
 
 **Administrador**
-Tem acesso total ao painel em `/admin`. Gerencia equipamentos, usuários, marcas e categorias, pode inativar registros, alterar preços e mudar o perfil de acesso de outros usuários.
+Tem acesso total ao painel em `/admin`. Gerencia equipamentos, usuários, marcas, categorias, locações, manutenções e promoções, pode inativar registros, alterar preços e mudar o perfil de acesso de outros usuários.
 
 ---
 
-## Funcionalidades atuais
+## Funcionalidades
 
 - Cadastro e login com sessão, proteção contra CSRF e limite de tentativas de login
 - Validação de CPF/CNPJ no cadastro
 - Preenchimento automático de endereço a partir do CEP
 - Catálogo de equipamentos e página individual de cada item
-- Painel administrativo com gerenciamento de equipamentos, usuários e categorias
+- Painel administrativo com gerenciamento de equipamentos, usuários, marcas e categorias
 - Cadastro de equipamentos com upload e remoção de fotos
+- Solicitação, acompanhamento e cancelamento de locações
+- Controle do status das locações pela equipe
+- Controle de manutenções (adicionar, iniciar, concluir e cancelar)
+- Promoções de equipamentos (adicionar, editar e excluir)
+- Gráficos com Chart.js, alimentados por uma API própria, com visões diferentes para a equipe e para o cliente
 - Edição de perfil
 - Controle de acesso por perfil (cliente, gerente e administrador)
 - Tema claro e escuro, com a cor de destaque mudando conforme o cargo
@@ -48,6 +53,7 @@ Tem acesso total ao painel em `/admin`. Gerencia equipamentos, usuários, marcas
 - **PHP** (procedural, com PDO para falar com o banco)
 - **MySQL**
 - **HTML, CSS e JavaScript** puros, sem framework
+- **Chart.js** para os gráficos
 - **Laragon** como ambiente de desenvolvimento local
 
 ---
@@ -56,18 +62,19 @@ Tem acesso total ao painel em `/admin`. Gerencia equipamentos, usuários, marcas
 
 ```
 ├── index.php          Ponto de entrada, redireciona para o login
-├── actions/           Scripts que processam os formulários (login, cadastro, fotos...)
+├── actions/           Scripts que processam os formulários, separados por assunto
+├── api/               Dados dos gráficos (admin e usuário)
 ├── assets/
-│   ├── css/           Um CSS por página, mais variáveis.css com as cores e temas
-│   └── js/            Scripts de cada tela (menu, tema, CEP, fotos, categorias...)
+│   ├── css/           Um CSS por página, mais variaveis.css com as cores e temas
+│   └── js/            Scripts de cada tela (menu, tema, CEP, fotos, gráficos...)
 ├── config/            Configuração geral e conexão com o banco
 ├── database/          Script de criação do banco e dados de exemplo
-├── includes/          Peças reaproveitadas: header, footer, autenticação e CSRF
+├── includes/          Peças reaproveitadas: header, footer, autenticação, CSRF...
 ├── pages/
-│   ├── admin/         Telas de administração
+│   ├── admin/         Telas de administração e gerência
 │   ├── errors/        Páginas 403, 404 e 500
 │   ├── public/        Login e cadastro
-│   └── user/          Home, catálogo e páginas de equipamento
+│   └── user/          Home, catálogo, equipamento, locações e perfil
 └── repositories/      Classes que fazem as consultas ao banco
 ```
 
@@ -82,7 +89,8 @@ O script `database/devisateconstrucao.sql` cria toda a estrutura. As tabelas pri
 - `usuarios` e `clientes`: contas de acesso e dados dos clientes
 - `categorias` e `equipamentos`: o catálogo
 - `imagem_equipamentos`: fotos dos equipamentos
-- `agendamentos`, `emprestimos` e `manutencoes`: base para as locações e a manutenção
+- `agendamentos`, `emprestimos` e `manutencoes`: locações e manutenção
+- `promocoes`: preços promocionais e período de validade
 
 O arquivo `database/insertsExemplo.sql` traz dados de teste para você não começar com o sistema vazio.
 
@@ -101,15 +109,25 @@ O banco de dados do projeto fica hospedado online e as credenciais ficam fora do
 4. Confira o `BASE_URL` em `config/app.php`. Se o projeto estiver numa subpasta, ela precisa aparecer ali. No servidor de produção ele fica vazio.
 5. Abra o projeto pelo navegador.
 
+### Usuários de demonstração
+
+O sistema disponibiliza alguns usuários pré-cadastrados para facilitar a avaliação das funcionalidades.
+
+**Senha padrão:** `123456`
+
+| E-mail | Perfil |
+|---|---|
+| admin@gmail.com | ADMIN |
+| gerente1@gmail.com | GERENTE |
+| cliente1@gmail.com | CLIENTE |
+
+Todas as contas teste utilizam a mesma senha (`123456`), armazenada no banco de dados por meio de hash.
+
 ---
 
-## O que ainda vem por aí
+## Painel em Java
 
-- Fluxo completo de locação (pedido, prazo, preço e controle de estoque)
-- Devoluções
-- Módulo de manutenção, com acesso do gerente
-- Relatórios para o administrador (locações, estoque, itens mais alugados, prazos vencidos)
-- Mais telas e funcionalidades para o gerente
+O Devisate também tem um painel desktop feito em **JavaFX**, mantido em um repositório separado. Ele é exclusivo para administradores, serve apenas para visualização (gráficos e tabelas) e se conecta ao mesmo banco MySQL do site.
 
 ---
 
