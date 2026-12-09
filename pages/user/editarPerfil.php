@@ -1,11 +1,12 @@
-
 <?php
 
 require_once __DIR__ . "/../../includes/auth.php";
 require_once __DIR__ . "/../../includes/csrf.php";
 require_once __DIR__ . "/../../repositories/ClienteRepository.php";
 
-$id = $_SESSION["usuario"]["id"];
+
+$ehAdmin = $_SESSION["usuario"]["perfil"] == "ADMIN" || $_SESSION["usuario"]["perfil"] == "SUPER-ADMIN";
+$id = ($ehAdmin ? (isset($_GET["id"]) ? $_GET["id"] : $_SESSION["usuario"]["id"]) : $_SESSION["usuario"]["id"]);
 
 $repository = new ClienteRepository();
 
@@ -30,57 +31,27 @@ $dados = [
     'estado' => $user['estado'] ?? ''
 ];
 
-// Processamento do formulário
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    if (!csrfValidar()) {
-        $erros[] = "Token de segurança inválido. Atualize a página e tente novamente.";
-    } else {
+$mensagens = [
+    "method" => "Requisição inválida.",
+    "token" => "Token de segurança inválido. Tente novamente.",
+    "campos" => "Preencha nome, e-mail, CPF/CNPJ e telefone.",
+    "email" => "Informe um e-mail válido.",
+    "documento" => "CPF/CNPJ inválido.",
+    "cep" => "O CEP deve ter 8 números.",
+    "estado" => "Use a sigla do estado, ex.: SP.",
+    "usuario" => "Usuário não encontrado.",
+    "banco" => "Não foi possível salvar. Verifique se o e-mail ou CPF/CNPJ já está cadastrado."
+];
 
-        foreach ($dados as $campo => $valor) {
-            $dados[$campo] = trim($_POST[$campo] ?? '');
-        }
+$status = $_GET["status"] ?? "";
+if (is_string($status) && isset($mensagens[$status])) {
+    $erros[] = $mensagens[$status];
+}
 
-        // Validações
-        if ($dados['nome'] === '') {
-            $erros[] = "Informe seu nome completo.";
-        }
-
-        if (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL)) {
-            $erros[] = "Informe um e-mail válido.";
-        }
-
-        if ($dados['cpf_cnpj'] === '') {
-            $erros[] = "Informe seu CPF/CNPJ.";
-        }
-
-        if ($dados['telefone'] === '') {
-            $erros[] = "Informe seu telefone.";
-        }
-
-        if (empty($erros)) {
-            try {
-
-                $repository->atualizar(
-                    $id,
-                    $dados['nome'],
-                    $dados['email'],
-                    $dados['cpf_cnpj'],
-                    $dados['telefone'],
-                    $dados['cep'],
-                    $dados['endereco'],
-                    $dados['cidade'],
-                    $dados['estado']
-                );
-
-                header("Location: " . BASE_URL . "/pages/user/perfil.php?sucesso=1");
-                exit;
-
-            } catch (PDOException $e) {
-                $erros[] = "Não foi possível atualizar seus dados. Verifique se o e-mail já está cadastrado.";
-            }
-        }
-    }
+if (isset($_SESSION["form_perfil"]) && $_SESSION["form_perfil"]["id"] === (int) $id) {
+    $dados = $_SESSION["form_perfil"]["dados"];
+    unset($_SESSION["form_perfil"]);
 }
 
 $cssExtra = [
@@ -100,7 +71,7 @@ require_once __DIR__ . "/../../includes/header.php";
     </div>
 
     <a href="<?= BASE_URL ?>/pages/user/perfil.php"
-       class="btn-voltar">
+        class="btn-voltar">
         Voltar
     </a>
 </div>
@@ -109,7 +80,7 @@ require_once __DIR__ . "/../../includes/header.php";
 
     <div class="card">
 
-        
+
 
         <?php if (!empty($erros)): ?>
             <div class="mensagem-erro">
@@ -119,14 +90,14 @@ require_once __DIR__ . "/../../includes/header.php";
             </div>
         <?php endif; ?>
 
-        <form method="POST" class="formulario-perfil">
+        <form method="POST" action="<?= BASE_URL ?>/actions/usuarios/atualizarPerfil.php" class="formulario-perfil">
+            <input type="hidden" name="id" value="<?= (int) $id ?>">
             <h3>Dados cadastrais</h3>
 
             <input
                 type="hidden"
                 name="csrf_token"
-                value="<?= htmlspecialchars(csrfToken()) ?>"
-            >
+                value="<?= htmlspecialchars(csrfToken()) ?>">
 
             <div class="grupo-formulario">
                 <label for="nome">Nome completo:</label>
@@ -136,8 +107,7 @@ require_once __DIR__ . "/../../includes/header.php";
                     name="nome"
                     value="<?= htmlspecialchars($dados['nome']) ?>"
                     maxlength="120"
-                    required
-                >
+                    required>
             </div>
 
             <div class="grupo-formulario">
@@ -148,8 +118,7 @@ require_once __DIR__ . "/../../includes/header.php";
                     name="email"
                     value="<?= htmlspecialchars($dados['email']) ?>"
                     maxlength="120"
-                    required
-                >
+                    required>
             </div>
 
             <div class="grupo-formulario">
@@ -159,9 +128,8 @@ require_once __DIR__ . "/../../includes/header.php";
                     id="cpf_cnpj"
                     name="cpf_cnpj"
                     value="<?= htmlspecialchars($dados['cpf_cnpj']) ?>"
-                    maxlength="14"
-                    required
-                >
+                    maxlength="18"
+                    required>
             </div>
 
             <div class="grupo-formulario">
@@ -171,8 +139,7 @@ require_once __DIR__ . "/../../includes/header.php";
                     id="telefone"
                     name="telefone"
                     value="<?= htmlspecialchars($dados['telefone']) ?>"
-                    required
-                >
+                    required>
             </div>
 
             <h3>Endereço</h3>
@@ -184,8 +151,7 @@ require_once __DIR__ . "/../../includes/header.php";
                     id="cep"
                     name="cep"
                     value="<?= htmlspecialchars($dados['cep']) ?>"
-                    maxlength="8"
-                >
+                    maxlength="9">
             </div>
 
             <div class="grupo-formulario">
@@ -194,8 +160,7 @@ require_once __DIR__ . "/../../includes/header.php";
                     type="text"
                     id="endereco"
                     name="endereco"
-                    value="<?= htmlspecialchars($dados['endereco']) ?>"
-                >
+                    value="<?= htmlspecialchars($dados['endereco']) ?>">
             </div>
 
             <div class="grupo-formulario">
@@ -204,8 +169,7 @@ require_once __DIR__ . "/../../includes/header.php";
                     type="text"
                     id="cidade"
                     name="cidade"
-                    value="<?= htmlspecialchars($dados['cidade']) ?>"
-                >
+                    value="<?= htmlspecialchars($dados['cidade']) ?>">
             </div>
 
             <div class="grupo-formulario">
@@ -215,14 +179,13 @@ require_once __DIR__ . "/../../includes/header.php";
                     id="estado"
                     name="estado"
                     value="<?= htmlspecialchars($dados['estado']) ?>"
-                    maxlength="2"
-                >
+                    maxlength="2">
             </div>
 
             <div class="acoes-formulario">
 
                 <a href="<?= BASE_URL ?>/pages/user/perfil.php"
-                   class="botao-secundario">
+                    class="botao-secundario">
                     Cancelar
                 </a>
 
